@@ -1,0 +1,2888 @@
+{
+  "schema": "d-math-ai/result-catalog/v1",
+  "generated_for": "Index to reports from September 2026. Status and scope refer to the original documents. Consult the results index for current claims.",
+  "source_root": "存档/2026-09/original-code-and-reports-20260929.zip",
+  "entry_count": 156,
+  "coverage_basis": "Union of work/organization/review_1..7_coverage.json and review_main_coverage.json. All 156 reports were marked fully_read=true. This does not imply that the proofs were revisited or the scripts rerun.",
+  "topics": [
+    {
+      "id": "foundations",
+      "title": "Basic methods and general bounds",
+      "document": "../00-problem-and-methods.md"
+    },
+    {
+      "id": "fixed_n_2_to_7",
+      "title": "Fixed dimensions from two to seven",
+      "document": "../02-fixed-dimension/when-dimension-matters.md"
+    },
+    {
+      "id": "integer_budget_n9",
+      "title": "Integer sums and the nine-dimensional case",
+      "document": "../02-fixed-dimension/integral-sums-and-integer-optimizers.md"
+    },
+    {
+      "id": "mixed_radicals_a6",
+      "title": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "document": "../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md"
+    },
+    {
+      "id": "steps_exact_score_multiplicity",
+      "title": "Plateaus, existence and counts of exact optimizers",
+      "document": "../02-fixed-dimension/dimensions-5-to-7.md"
+    },
+    {
+      "id": "frontiers_computation",
+      "title": "Candidate frontiers and computational methods",
+      "document": "../04-computations/corrections-through-one-trillion.md"
+    }
+  ],
+  "status_counts": {
+    "current": 108,
+    "history": 40,
+    "superseded": 8
+  },
+  "entries": [
+    {
+      "path": "research/FINAL_RESEARCH_RECORD_2026-08-19.md",
+      "evidence_id": "FINAL_RESEARCH_RECORD_2026-08-19.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The consolidated research record of 2026-08-19 harmonizes evidence grades A/B/C/D and presents the candidate frontier, fixed-dimensional results, open problems and an index of evidence.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_three_block_template_atlas.py",
+        "research/verify/fixed_n9_one_four_four_universal_audit.py",
+        "research/patterns/fixed_n9_layer_growth_forecast_fast.cpp",
+        "research/verify/fixed_n9_three_block_template_atlas.json",
+        "research/verify/fixed_n9_one_four_four_universal_audit.json",
+        "research/patterns/fixed_n9_layer_growth_forecast.json"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/OVERNIGHT_RUN_LOG_2026-08-19.md",
+      "evidence_id": "OVERNIGHT_RUN_LOG_2026-08-19.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "This 61-section chronological log records progress, corrections and the status of runs at the time. Earlier work in progress and conjectures do not establish the current state of the research.",
+      "supporting_artifacts": [
+        "research/common/fixed_n4_fast_candidates.cpp",
+        "research/common/fixed_n4_common_parallel.cpp"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/README.md",
+      "evidence_id": "README.md [research]",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The original English overview describes the mathematical problem and the roles of the five research directories.",
+      "supporting_artifacts": [],
+      "artifact_kind": "index",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/frontier/README.md",
+      "evidence_id": "README.md [frontier]",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Describes the search algorithm, commands, candidate restrictions and available files from the M≤10000 phase.",
+      "supporting_artifacts": [
+        "research/frontier/validate_generalized.py",
+        "research/frontier/validate_outputs.py"
+      ],
+      "artifact_kind": "index",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/frontier/REPORT_2026-08-19.md",
+      "evidence_id": "REPORT_2026-08-19.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the early candidate plateaus, families of constructions and limits of verification for M≤10000.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m100000000/M100M_COMPACT_REPORT.md",
+      "evidence_id": "M100M_COMPACT_REPORT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "superseded",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "This explicitly superseded report for 10^8 documents the omission of part 10 in the old d=80 search.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m100000000/SCALE_AUDIT_2026-08-19.json",
+        "research/frontier/merged_m100000000/final_compact_cap10/independent_exact_audit.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m1000000000/M1B_COMPACT_REPORT.md",
+      "evidence_id": "M1B_COMPACT_REPORT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "superseded",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The superseded v1 report for 10^9 used the old alphabet of allowed parts, which omitted part 10.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m1000000000/PELL_NEXT_COLLISIONS.json",
+        "research/frontier/merged_m1000000000/SCALE_AUDIT_2026-08-19.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m1000000000/M1B_COMPACT_REPORT_V2.md",
+      "evidence_id": "M1B_COMPACT_REPORT_V2.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Audits the candidates through 10^9 after restoring part 10 and identifies remaining limits on coverage.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m1000000000/D80_PART10_IMPACT.json",
+        "research/frontier/merged_m1000000000/SCALE_AUDIT_V2_2026-08-19.json",
+        "research/frontier/missing_single_part_m1000000000_cap6/summary.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m10000000000/M10B_COMPACT_REPORT.md",
+      "evidence_id": "M10B_COMPACT_REPORT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "This interim report records the merging of candidates through 10^10, stability under changes of the cap and the numerical audit.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m10000000000/SCALE_AUDIT_2026-08-19.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m100000000000/M100B_COMPACT_REPORT.md",
+      "evidence_id": "M100B_COMPACT_REPORT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports the size of the candidate set through 10^11, verification of the initial segment and predictions of Pell-type near collisions.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m100000000000/cap6_cap10_local_expansions.json",
+        "research/frontier/merged_m100000000000/SCALE_AUDIT_2026-08-19.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/frontier/merged_m1000000000000/M1T_COMPACT_REPORT.md",
+      "evidence_id": "M1T_COMPACT_REPORT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For M≤10^12 the existing high-precision audit covered the union of common-denominator candidates at cap=6 and the supplied mixed-radical candidates. There was no separate run at cap=10 or proof of the global frontier over arbitrary real vectors.",
+      "supporting_artifacts": [
+        "research/frontier/merged_m1000000000000/final_compact/independent_exact_audit.json",
+        "research/frontier/merged_m1000000000000/SCALE_AUDIT_2026-08-19.json"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/patterns/BACKBONE_ANALYSIS.md",
+      "evidence_id": "BACKBONE_ANALYSIS.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves that the homogeneous tail construction needs only denominators 1, 2, 3, 5, 6 and 7, and summarizes the large-scale merge and the status of d=7.",
+      "supporting_artifacts": [
+        "research/patterns/backbone_stream.py",
+        "research/patterns/d7_survival.py"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/patterns/DEFECT_TAIL_ANALYSIS.md",
+      "evidence_id": "DEFECT_TAIL_ANALYSIS.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Defines the defect, records a counterexample with defect=8 to the bound defect≤6 and specifies the scope of the uniform boundedness conjecture.",
+      "supporting_artifacts": [
+        "research/patterns/defect_tail_audit.py",
+        "research/patterns/defect_tail_t1000.csv",
+        "research/patterns/defect_tail_t2000.csv"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "D",
+      "evidence_scope_note": "An open conjecture or unresolved boundary case. No global theorem has been established."
+    },
+    {
+      "path": "research/patterns/FINDINGS.md",
+      "evidence_id": "FINDINGS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes early searches, the first mixed-radical discoveries, spectra on fixed lattices and algorithmic recommendations at that stage.",
+      "supporting_artifacts": [
+        "research/patterns/backbone_winners.py",
+        "research/patterns/parametric_families.py",
+        "research/patterns/mixed_radical_scan.py",
+        "research/patterns/multi_radical_scan.py",
+        "research/patterns/partition_spectrum.py",
+        "research/patterns/grid_search.cpp",
+        "research/patterns/spectrum_D5_L49.json",
+        "research/patterns/spectrum_D5_L60.json",
+        "research/patterns/parametric_t100_frontier.csv",
+        "research/patterns/xle2_audit_44.csv"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/patterns/MIXED_BEATTY_ANALYSIS.md",
+      "evidence_id": "MIXED_BEATTY_ANALYSIS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives objective formulas for two √5/√2 block families, with and without a single tail entry, Beatty phases for six denominators and necessary bounds on the smaller block. For the Pell lattice-point recurrence see PELL_COLLISION_ANALYSIS.md.",
+      "supporting_artifacts": [
+        "research/patterns/mixed_family_stream.py",
+        "research/patterns/mixed_family_t200.csv",
+        "research/patterns/mixed_family_t1000.csv"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/patterns/PELL_COLLISION_ANALYSIS.md",
+      "evidence_id": "PELL_COLLISION_ANALYSIS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Explains the recurrence for Pell residuals, observed near collisions and the scope of the lattice-point predictions.",
+      "supporting_artifacts": [
+        "research/patterns/pell_collision_predict.py",
+        "research/patterns/pell_collisions_t1000.csv"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/patterns/README.md",
+      "evidence_id": "README.md [patterns]",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Lists the early pattern-search programs and commands. The searches identify candidates without proving optimality.",
+      "supporting_artifacts": [
+        "research/patterns/family_envelope.py",
+        "research/patterns/analyze_grid.py",
+        "research/patterns/parametric_families.py",
+        "research/patterns/mixed_radical_scan.py",
+        "research/patterns/multi_radical_scan.py",
+        "research/patterns/backbone_winners.py",
+        "research/patterns/backbone_stream.py",
+        "research/patterns/mixed_family_stream.py",
+        "research/patterns/d7_survival.py",
+        "research/patterns/xle2_audit.py"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/patterns/XLE2_AUDIT.md",
+      "evidence_id": "XLE2_AUDIT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes 44 final_v2 plateaus used to test the restriction x_i≤2 and evidence that the restricted search falls short at M=38.",
+      "supporting_artifacts": [
+        "research/patterns/xle2_audit.py",
+        "research/patterns/xle2_audit_44.csv",
+        "research/patterns/spectrum_D6_L24_xle2.csv"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/A6_FIXED_COST_GAP.md",
+      "evidence_id": "A6_FIXED_COST_GAP.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives an analytic proof of the A6 spectrum at fixed sum in two square classes and handles the remaining small values of s.",
+      "supporting_artifacts": [
+        "research/results/a6_fixed_cost_gap.py",
+        "research/patterns/a6_fixed_cost_certificate.json",
+        "research/results/a6_fixed_cost_gap_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_EVEN_N_BALANCED_CUT_BOUND.md",
+      "evidence_id": "FIXED_EVEN_N_BALANCED_CUT_BOUND.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For even n≥4, averaging over balanced cuts and using the integrality of floored edge weights strengthens the continuous lower bound and proves g_n(C_na−1)=g_n(C_na)=n√a analytically.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_GRAPH_KKT_PSEUDOFOREST_THEOREM.md",
+      "evidence_id": "FIXED_GRAPH_KKT_PSEUDOFOREST_THEOREM.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves that the positive support of the KKT multipliers for a fixed integer demand graph is a pseudoforest.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N3_THEOREM.md",
+      "evidence_id": "FIXED_N3_THEOREM.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Optimizing a three-edge integer demand graph gives a closed form for g_3(M) by residue modulo 3, the optimal graph structure and the corresponding inverse formula for the forward function.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N4_CANDIDATE_10000.md",
+      "evidence_id": "FIXED_N4_CANDIDATE_10000.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Searches for or catalogs candidate constructions for FIXED_N4_CANDIDATE_10000. The search alone does not establish global optimality.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n4_fast_candidate_audit.py",
+        "research/common/fixed_n4_fast_candidates.cpp",
+        "research/results/fixed_n4_fast_audit_10000.json",
+        "research/results/fixed_n4_scan_43_52_terminal_checkpoint.json",
+        "research/results/fixed_n4_scan_53.json",
+        "research/results/fixed_n4_scan_54.json",
+        "research/results/fixed_n4_r4_family_identity_audit.json",
+        "research/results/fixed_n4_closed_form_audit_10000.json",
+        "research/results/fixed_n4_fast_candidates_10000.csv"
+      ],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/FIXED_N4_CLOSED_FORM_INDEPENDENT_AUDIT.md",
+      "evidence_id": "FIXED_N4_CLOSED_FORM_INDEPENDENT_AUDIT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_CLOSED_FORM_INDEPENDENT_AUDIT.",
+      "supporting_artifacts": [
+        "research/results/fixed_n4_r4_symmetric_global_certificate.py",
+        "research/results/fixed_n4_r4_formula_seed_export.py",
+        "research/results/fixed_n4_r4_nonsymmetric_counterexample_audit.py",
+        "research/results/fixed_n4_graph_tolerance_regression.py",
+        "research/results/fixed_n4_closed_form_independent.cpp",
+        "research/common/fixed_n4_graph_fast_search.cpp",
+        "research/results/fixed_n4_closed_form_independent_1e8.json",
+        "research/results/fixed_n4_r4_symmetric_global_certificate.json",
+        "research/results/fixed_n4_r4_nonsymmetric_counterexample_audit.json",
+        "research/results/fixed_n4_graph_tolerance_regression.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N4_EXPLORATION.md",
+      "evidence_id": "FIXED_N4_EXPLORATION.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Retains the early exploration or earlier audit criteria for FIXED_N4_EXPLORATION so that subsequent corrections can be traced.",
+      "supporting_artifacts": [
+        "research/common/fixed_n4_scan.py",
+        "research/results/fixed_n4_scan_30.json",
+        "research/results/fixed_n4_scan_31_42.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N4_QUADRATIC_GAP.md",
+      "evidence_id": "FIXED_N4_QUADRATIC_GAP.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_QUADRATIC_GAP.",
+      "supporting_artifacts": [
+        "research/results/fixed_n4_quadratic_gap_audit.py"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N5_BASIC_KKT_TOPOLOGY_ATLAS.md",
+      "evidence_id": "FIXED_N5_BASIC_KKT_TOPOLOGY_ATLAS.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reduces sparse KKT supports to nine topologies on five vertices and identifies the finite bounds and exact comparisons still needed.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/results/FIXED_N5_C5_TRANSLATION_OBSTRUCTION.md",
+      "evidence_id": "FIXED_N5_C5_TRANSLATION_OBSTRUCTION.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves an obstruction to translating a five-cycle construction with fixed edge offsets. Variable offsets and other topologies remain possible.",
+      "supporting_artifacts": [
+        "research/patterns/fixed_n5_c5_translation_obstruction_audit.py",
+        "research/patterns/fixed_n5_c5_asymptotic_residue_scan.cpp",
+        "research/patterns/fixed_n5_c5_translation_obstruction_audit.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N5_EVEN_FOUR_PLUS_ONE.md",
+      "evidence_id": "FIXED_N5_EVEN_FOUR_PLUS_ONE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Analyzes the even sum parameter and optimality within the family of four equal entries and one tail entry. This alone gives no global envelope.",
+      "supporting_artifacts": [
+        "research/results/fixed_n5_four_plus_one_certificate.py",
+        "research/results/fixed_n5_graph_stress.py",
+        "research/results/fixed_n5_graph_failure_resolve.py",
+        "research/results/fixed_n5_candidate_audit.py",
+        "research/common/fixed_graph_active_set.py",
+        "research/results/fixed_n5_four_plus_one_certificate.json",
+        "research/results/fixed_n5_graph_stress.json",
+        "research/results/fixed_n5_graph_failure_resolve.json",
+        "research/results/fixed_n5_candidates_m1000_d4000_k28.audit.json"
+      ],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/FIXED_N5_ODD_CYCLE_TEMPLATE.md",
+      "evidence_id": "FIXED_N5_ODD_CYCLE_TEMPLATE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives candidate templates based on odd cycles and their parametrizations, without a global classification theorem.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/FIXED_N5_ODD_PRODUCT_STEPS.md",
+      "evidence_id": "FIXED_N5_ODD_PRODUCT_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves a strict-step criterion for the odd-product subfamily and gives a finite census. The result does not cover all odd integers.",
+      "supporting_artifacts": [
+        "research/results/fixed_n5_odd_product_steps_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N5_ODD_TRIPLE_CORE.md",
+      "evidence_id": "FIXED_N5_ODD_TRIPLE_CORE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The 4+1 and three-core, two-tail envelopes give candidate sums. Separate analytic windows and finite witnesses prove a strict step at every odd M≥4049 in dimension five. Together with the even case this gave the earlier sufficient threshold 4048.",
+      "supporting_artifacts": [
+        "research/results/fixed_n5_triple_core_double_tail.py",
+        "research/results/fixed_n5_triple_known_witness_audit.py",
+        "research/results/fixed_n5_triple_step_certificate.py",
+        "research/results/fixed_n5_product_triple_m100000.json",
+        "research/results/fixed_n5_triple_step_certificate.json",
+        "research/results/fixed_n5_product_triple_m100000.csv",
+        "research/results/fixed_n5_candidates_m1000_d4000_k28.csv"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "The restricted envelope gives an upper bound on the minimum sum. A separate lower bound at the next level certifies a strict step. This does not determine the exact minimum sum for general M."
+    },
+    {
+      "path": "research/results/FIXED_N6_THREE_LEVEL_SINGLE_TAIL_SPLIT.md",
+      "evidence_id": "FIXED_N6_THREE_LEVEL_SINGLE_TAIL_SPLIT.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For arbitrary a≥2, constructs six-dimensional vectors of equal sum with objective values M_a−2 through M_a. Global optimality for general a was still unproved.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/FIXED_N7_K32_CERTIFICATE.md",
+      "evidence_id": "FIXED_N7_K32_CERTIFICATE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives a complete proof excluding open tail cells for n=7, K=32, including the exceptional classes.",
+      "supporting_artifacts": [
+        "research/results/fixed_n7_k32_certificate.py",
+        "research/results/fixed_n7_k32_certificate.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N7_K32_PREFILTER.md",
+      "evidence_id": "FIXED_N7_K32_PREFILTER.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "superseded",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records the preliminary filtering checkpoint before the proof for K=32. The formal K32 certificate supersedes it.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N7_K35_CERTIFICATE.md",
+      "evidence_id": "FIXED_N7_K35_CERTIFICATE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Excludes open tail cells for n=7, K=35 by enumeration in layers and analytic lower bounds for each class.",
+      "supporting_artifacts": [
+        "research/results/fixed_n7_k35_certificate.py"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N7_K38_CERTIFICATE.md",
+      "evidence_id": "FIXED_N7_K38_CERTIFICATE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Excludes open tail cells for n=7, K=38 by classifying cases on five, six and seven vertices and applying cross-edge weights.",
+      "supporting_artifacts": [
+        "research/results/fixed_n7_k38_certificate.py",
+        "research/results/fixed_n7_k38_prefilter.cpp",
+        "research/results/fixed_n7_k38_r6_high_prefilter.json",
+        "research/results/fixed_n7_k38_prefilter.exe"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N7_K41_CERTIFICATE.md",
+      "evidence_id": "FIXED_N7_K41_CERTIFICATE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Excludes open tail cells for n=7, K=41 using rational AM–GM certificates and ruling out equality in the critical cases.",
+      "supporting_artifacts": [
+        "research/results/fixed_n7_k41_certificate.py",
+        "research/results/fixed_n7_k41_prefilter.cpp",
+        "research/results/fixed_n7_k41_prefilter.exe"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/results/FIXED_N7_MISSING_RESIDUE_CONJECTURE.md",
+      "evidence_id": "FIXED_N7_MISSING_RESIDUE_CONJECTURE.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proposes a global flooring-defect conjecture for seven variables in residue class 2 and gives a family attaining the boundary exactly, with finite and randomized evidence.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "D",
+      "evidence_scope_note": "An open conjecture or unresolved boundary case. No global theorem has been established."
+    },
+    {
+      "path": "research/results/FIXED_N7_MULTITAIL_K2_OBSTRUCTION.md",
+      "evidence_id": "FIXED_N7_MULTITAIL_K2_OBSTRUCTION.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Analytically excludes K=2 and K=5 for any number of tail entries and records the earlier finite search for K=8. A subsequent general criterion resolved K=8 analytically.",
+      "supporting_artifacts": [
+        "research/results/fixed_n7_multitail_k2_search.cpp",
+        "research/results/fixed_n7_multitail_k8_search.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N_ARITHMETIC_STEPS.md",
+      "evidence_id": "FIXED_N_ARITHMETIC_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves that for every fixed n, all sufficiently large multiples of d_n are genuine steps, where d_n=gcd(C_n,n−1).",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_CLIQUE_TAIL_RESIDUES.md",
+      "evidence_id": "FIXED_N_CLIQUE_TAIL_RESIDUES.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives an open energy criterion for a unit-weight complete graph on q tail vertices and precisely classifies the additional residue 3 for n=6, 8.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/results/FIXED_N_EQUAL_WEIGHT_CLIQUE_TAIL_CELLS.md",
+      "evidence_id": "FIXED_N_EQUAL_WEIGHT_CLIQUE_TAIL_CELLS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Extends equal-weight complete tail graphs to arbitrary positive values of the common edge weight and proves that for n≥4 the high-weight branch yields only known residues. The result overlaps the more general clique classification.",
+      "supporting_artifacts": [
+        "research/patterns/fixed_n_equal_weight_clique_tail_cells.py"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N_GENERAL_BASELINE.md",
+      "evidence_id": "FIXED_N_GENERAL_BASELINE.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Establishes the continuous lower bound in fixed dimension, an equality construction and a baseline asymptotic error estimate, and identifies the uniqueness of the equality case.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_INTEGER_BUDGET_BALANCING_CONJECTURE.md",
+      "evidence_id": "FIXED_N_INTEGER_BUDGET_BALANCING_CONJECTURE.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The balancing conjecture for real vectors of prescribed integer sum remained open for general n, k. This report proves the small-sum case k≤n and cites the general theorem for r(n−r)≤2n and ten finite certificates for the difficult residues in dimension nine with q=1…5.",
+      "supporting_artifacts": [
+        "research/patterns/fixed_n9_integer_budget_probe.cpp"
+      ],
+      "artifact_kind": "candidate",
+      "evidence_level": "D",
+      "evidence_scope_note": "An open conjecture or unresolved boundary case. No global theorem has been established."
+    },
+    {
+      "path": "research/results/FIXED_N_INTEGER_BUDGET_EXACT.md",
+      "evidence_id": "FIXED_N_INTEGER_BUDGET_EXACT.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For fixed n and integer sum k, the balanced integer vector is globally optimal among nonnegative real vectors if r(n-r)≤2n. This covers every residue for n≤8, leaving r=4, 5 for n=9 outside the theorem.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_NEAR_EQUALITY_RANK_ONE_LEMMA.md",
+      "evidence_id": "FIXED_N_NEAR_EQUALITY_RANK_ONE_LEMMA.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Bounds the total fractional error near equality in the continuous bound, gives conditions forcing an integer rank-one structure and applies them to candidate certificates in dimension five.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_OPEN_TAIL_CELL_THEOREM.md",
+      "evidence_id": "FIXED_N_OPEN_TAIL_CELL_THEOREM.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves that an open tail cell for the floor constraints with strictly positive energy slack yields steps at every sufficiently large target congruent to K mod d_n.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_QUADRATIC_STEPS.md",
+      "evidence_id": "FIXED_N_QUADRATIC_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Constructs quadratic families of steps in fixed dimension and completely classifies two-valued integer deviation vectors for which the difference of the sums of squares is less than 2n.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/results/FIXED_N_SINGLE_TAIL_EXACT_PREDECESSOR.md",
+      "evidence_id": "FIXED_N_SINGLE_TAIL_EXACT_PREDECESSOR.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For single-tail constructions with n≥3, positive integer a and integer −a+1≤s≤a−1, integer shifts attain M−1 and a consecutive range of preceding objective values at the same sum. This is a feasibility result.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_STEP_DENSITY_BASELINE.md",
+      "evidence_id": "FIXED_N_STEP_DENSITY_BASELINE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "superseded",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Derives baseline density and maximum-gap bounds from the single family of steps congruent to 0 mod d_n. The two-tail theorem subsequently improved the bounds.",
+      "supporting_artifacts": [
+        "research/results/fixed_n_step_density_audit.py"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_N_TWO_TAIL_ARITHMETIC_STEPS.md",
+      "evidence_id": "FIXED_N_TWO_TAIL_ARITHMETIC_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Uses a two-tail window to prove that all sufficiently large targets in classes 0 and 1 mod d_n are steps, and gives density and gap bounds plus a finite extension for n=5.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_N_UNIT_CLIQUE_TAIL_CELLS.md",
+      "evidence_id": "FIXED_N_UNIT_CLIQUE_TAIL_CELLS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "superseded",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Classifies residues of unit-weight clique tail cells. The more general q-tail clique and equal-weight classifications cover the main conclusions.",
+      "supporting_artifacts": [
+        "research/patterns/fixed_n_unit_clique_tail_cells.py",
+        "research/patterns/fixed_n_unit_clique_tail_cells.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/FIXED_ODD_N_ARITHMETIC_STEPS.md",
+      "evidence_id": "FIXED_ODD_N_ARITHMETIC_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves that for every odd n, all sufficiently large M≡0 mod (n−1)/2 are genuine steps. Combining this with finite results covers every even target for n=5.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_full_enum_1_21_audit.json",
+        "research/results/fixed_n5_even_family_audit.json"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_ODD_N_TWO_TAIL_EVENTUAL_STEPS.md",
+      "evidence_id": "FIXED_ODD_N_TWO_TAIL_EVENTUAL_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Uses a two-tail window to establish a second eventual residue class for odd dimensions, with thresholds for odd dimensions and a finite extension for n=5.",
+      "supporting_artifacts": [
+        "research/results/fixed_odd_n_two_tail_eventual_steps.py"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FIXED_TAIL_FLOOR_CELL_CRITERION.md",
+      "evidence_id": "FIXED_TAIL_FLOOR_CELL_CRITERION.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the link from open tail cells to steps, the successive n=7 certificates from K=2 through 41, new residue classes for n=6 and 8 and the scope of the unified defect conjecture.",
+      "supporting_artifacts": [
+        "research/results/fixed_n_tail_floor_template_probe.py",
+        "research/results/fixed_even_n_q3_residue_thresholds.py",
+        "research/results/fixed_n7_k20_certificate.py",
+        "research/results/fixed_n7_k23_certificate.py",
+        "research/results/fixed_n7_k26_certificate.py",
+        "research/results/fixed_n7_k29_certificate.py",
+        "research/results/fixed_n7_k38_prefilter.cpp",
+        "research/results/fixed_n7_k41_prefilter.cpp",
+        "research/results/fixed_n_tail_floor_template_probe.json",
+        "research/results/fixed_n_tail_floor_template_probe_signed.json"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/FRACTIONAL_MATCHING_HUB_CORE_TEMPLATE_THEOREM.md",
+      "evidence_id": "FRACTIONAL_MATCHING_HUB_CORE_TEMPLATE_THEOREM.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Proves an equivalence theorem for the hub-and-core template for fractional matching defects.",
+      "supporting_artifacts": [
+        "research/results/fractional_matching_hub_core_template_audit.py"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/MIXED_ADJACENCY_HOLES_FINAL.md",
+      "evidence_id": "MIXED_ADJACENCY_HOLES_FINAL.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives the final mixed-radical overview and the correction for part 10 in B4.",
+      "supporting_artifacts": [
+        "research/patterns/x4_d2_adjacency_predict.py",
+        "research/patterns/mixed_adjacency_systematic_audit.py",
+        "research/patterns/reverse_bk_hidden_tail_audit.py",
+        "research/patterns/mixed_fixed_cost_spectra.py",
+        "research/patterns/mixed_template_family_classifier.py",
+        "research/patterns/mixed_squareclass_template_scan.py",
+        "research/patterns/x4_d2_adjacency_predict.json",
+        "research/patterns/mixed_adjacency_systematic_audit.json",
+        "research/patterns/reverse_bk_hidden_tail_audit.json",
+        "research/patterns/mixed_fixed_cost_spectra.json"
+      ],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/results/MIXED_COST_SQUARECLASS_RIGIDITY.md",
+      "evidence_id": "MIXED_COST_SQUARECLASS_RIGIDITY.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Compares square-class coefficients of positive multipliers only when the respective minimum sums for fixed integer graphs agree exactly. It neither excludes smaller-sum vectors nor constrains nonminimizing vectors on the same graph.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/results/MIXED_FAMILY_ASYMPTOTICS.md",
+      "evidence_id": "MIXED_FAMILY_ASYMPTOTICS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Classifies asymptotic gaps for families with one growing block on the old frontier.",
+      "supporting_artifacts": [
+        "research/results/mixed_family_asymptotics.py",
+        "research/results/mixed_family_asymptotics.json"
+      ],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/MIXED_PLATFORM_HOLE_PATTERNS.md",
+      "evidence_id": "MIXED_PLATFORM_HOLE_PATTERNS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes holes in the mixed-radical results, the status of d=7 and plateau counts at the M≤10⁸ stage.",
+      "supporting_artifacts": [
+        "research/patterns/mixed_platform_hole_patterns.py",
+        "research/patterns/mixed_fixed_cost_spectra.py",
+        "research/patterns/mixed_family_predecessors.py",
+        "research/patterns/current_scaling_d7_analysis.py",
+        "research/patterns/a6_visibility_s1m.json",
+        "research/patterns/mixed_fixed_cost_spectra.json",
+        "research/patterns/mixed_family_predecessors_m100m.json",
+        "research/patterns/current_scaling_d7_analysis.json",
+        "research/frontier/merged_m100000000_bounded_cap6_cap10_comparison.json",
+        "research/patterns/a6_visibility_s1m.csv"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/MIXED_TEMPLATE_FAMILY_ATLAS.md",
+      "evidence_id": "MIXED_TEMPLATE_FAMILY_ATLAS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Classifies the 3512 mixed-radical states through M≤10⁹ into eight families.",
+      "supporting_artifacts": [
+        "research/patterns/mixed_template_family_classifier.py",
+        "research/patterns/mixed_template_family_classifier.json"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/SQUARECLASS_TEMPLATE_SCAN_A200.md",
+      "evidence_id": "SQUARECLASS_TEMPLATE_SCAN_A200.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Scans templates in restricted squarefree classes through M≤10¹⁰.",
+      "supporting_artifacts": [
+        "research/patterns/mixed_squareclass_template_scan.py",
+        "research/patterns/mixed_squareclass_template_scan.json"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/results/THRESHOLD_GAP_MECHANISM.md",
+      "evidence_id": "THRESHOLD_GAP_MECHANISM.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives an early audit of gaps adjacent to X4 through M≤10⁸.",
+      "supporting_artifacts": [
+        "research/results/threshold_gap_mechanism.py",
+        "research/results/threshold_gap_mechanism.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/results/X4_D2_BEATTY_PREDICTION.md",
+      "evidence_id": "X4_D2_BEATTY_PREDICTION.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Describes the X4→√2 Beatty window and reports 29/29 successful checks.",
+      "supporting_artifacts": [
+        "research/patterns/x4_d2_adjacency_predict.py",
+        "research/patterns/x4_d2_adjacency_predict.json",
+        "research/patterns/x4_d2_adjacency_to_1e9.csv"
+      ],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/A6_EXTRA_RADICAL_SEARCH.md",
+      "evidence_id": "A6_EXTRA_RADICAL_SEARCH.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For the listed s, checks 722,910 pure-radical constructions within the A6 sum bound. The new square class was restricted to √3 or √6, with its multiplicity and that of √5 both at most 12. None attained S₀−1.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/A6_EXTRA_TAIL_LARGE_S_LEMMA.md",
+      "evidence_id": "A6_EXTRA_TAIL_LARGE_S_LEMMA.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Uses a factor argument to exclude the bounded family with a single tail entry in a third square class for all sufficiently large s.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/verify/A6_EXTRA_TAIL_RADICAL_SEARCH.md",
+      "evidence_id": "A6_EXTRA_TAIL_RADICAL_SEARCH.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the A6 search for a single tail entry in a third square class with a≤50.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/A6_FAMILY_GAP_AUDIT.md",
+      "evidence_id": "A6_FAMILY_GAP_AUDIT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes an independent check of the analytic A6 theorem for fixed sum.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/verify/A6_FINE_EXCLUSION_CURRENT_BOUNDARY.md",
+      "evidence_id": "A6_FINE_EXCLUSION_CURRENT_BOUNDARY.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Indexes the cases resolved at that stage of the A6 refinement and the mechanisms still open.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_0_K2_0_SCALES_2x2.md",
+      "evidence_id": "A6_FINE_GRID_K5_0_K2_0_SCALES_2x2.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Examines the minimal 2×2 fine-lattice slice for A6.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_1_K2_3_SCALES_1x4_1x5_1x6.md",
+      "evidence_id": "A6_FINE_GRID_K5_1_K2_3_SCALES_1x4_1x5_1x6.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Checks local replacements for A6 at scales 1×4, 1×5 and 1×6.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_2_K2_10_SCALES_4x1.md",
+      "evidence_id": "A6_FINE_GRID_K5_2_K2_10_SCALES_4x1.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports replacements at scale 4×1 with K5≤2 and K2≤10.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_2_K2_10_SCALES_5x1.md",
+      "evidence_id": "A6_FINE_GRID_K5_2_K2_10_SCALES_5x1.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports replacements at scale 5×1 with K5≤2 and K2≤10.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_2_K2_1_SCALES_4x1_5x1_6x1.md",
+      "evidence_id": "A6_FINE_GRID_K5_2_K2_1_SCALES_4x1_5x1_6x1.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Checks replacements at scales 4×1, 5×1 and 6×1 with K2≤1.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_2_K2_4.md",
+      "evidence_id": "A6_FINE_GRID_K5_2_K2_4.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Enumerates local configurations at multiple scales with K5≤2 and K2≤4.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_3_K2_6.md",
+      "evidence_id": "A6_FINE_GRID_K5_3_K2_6.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Enumerates local configurations at multiple scales with K5≤3 and K2≤6.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_3_K2_8_SCALES_2x2.md",
+      "evidence_id": "A6_FINE_GRID_K5_3_K2_8_SCALES_2x2.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Checks only scale 2×2 for s=233, 2075 with K₅≤3 and K₂≤8. None of the 93,575,592 left–right combinations across 72 checkpoints attained S₀−1.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_4_K2_10_SCALES_3x1.md",
+      "evidence_id": "A6_FINE_GRID_K5_4_K2_10_SCALES_3x1.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports replacements at scale 3×1 with K5≤4 and K2≤10.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_FINE_GRID_K5_4_K2_8_SCALES_1x3.md",
+      "evidence_id": "A6_FINE_GRID_K5_4_K2_8_SCALES_1x3.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports replacements at scale 1×3 with K5≤4 and K2≤8.",
+      "supporting_artifacts": [],
+      "artifact_kind": "test",
+      "evidence_level": "auxiliary",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/A6_S14_EXCEPTION_AUDIT.md",
+      "evidence_id": "A6_S14_EXCEPTION_AUDIT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Compares two examples at s=14 in the bounded A6 family with a third square class against the frontier.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/verify/A6_SCALE_SYMBOLIC_CONSTRAINTS.md",
+      "evidence_id": "A6_SCALE_SYMBOLIC_CONSTRAINTS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives scale-independent symbolic constraints for one-sided and simultaneous refinements of A6.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/A6_SIMULTANEOUS_FINITE_REDUCTION.md",
+      "evidence_id": "A6_SIMULTANEOUS_FINITE_REDUCTION.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Assuming the right side is already forced onto the coarse lattice, with right extraction K≤10 and left L≤4, excludes L=1, 2, 3. Reduces L=4 to 10 cells and 41 integer patterns. A later report handles the remaining fractional degrees of freedom within each pattern.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/A6_SIMULTANEOUS_L4_EXACT_CLOSURE.md",
+      "evidence_id": "A6_SIMULTANEOUS_L4_EXACT_CLOSURE.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Resolves all 41 integer patterns for L=4 independently of scale.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/B4_R18949_FIXED_COST_AUDIT.md",
+      "evidence_id": "B4_R18949_FIXED_COST_AUDIT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "superseded",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives an interim fixed-sum audit of B4 for K≤12.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/B4_R18949_FULL_GRID_PROOF.md",
+      "evidence_id": "B4_R18949_FULL_GRID_PROOF.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Determines the spectrum for all K on the fixed coarse pair of integer lattices for B4(r=18949), partitioning 5r on the left and 8 on the right. The maximum 897841530 is unique, S−1 is unattainable and S−2 is attainable. A separate d=80 construction attains S−1 at a smaller sum.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/BLOCK_TEMPLATE.md",
+      "evidence_id": "BLOCK_TEMPLATE.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives formulas for the objective and sum of two-level single-radical blocks, necessary and sufficient KKT criteria for a fixed graph, and certificates for combining blocks.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/BOUND_AUDIT.md",
+      "evidence_id": "BOUND_AUDIT.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Derives a general lower bound from the triangular-number envelope and its equality conditions, and lists the gaps between mixed-radical candidates and that bound.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/EVEN_N_BALANCED_CUT_PLATEAU_THEOREM.md",
+      "evidence_id": "EVEN_N_BALANCED_CUT_PLATEAU_THEOREM.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for EVEN_N_BALANCED_CUT_PLATEAU_THEOREM.",
+      "supporting_artifacts": [
+        "research/verify/even_n_balanced_cut_plateau_audit.py"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/EXTENDED_GRID_RESULTS.md",
+      "evidence_id": "EXTENDED_GRID_RESULTS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes targeted multiplicity checks on common-denominator lattices for M>100 and marks the M=381 candidate as superseded by a construction of smaller sum.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/FINAL_V3_MIXED_HOLE_SCAN.md",
+      "evidence_id": "FINAL_V3_MIXED_HOLE_SCAN.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports 58324 as a candidate hole in exact attainment on the final_v3 mixed-radical plateaus and specifies the scope of the proof on a fixed lattice with two square classes.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/FINAL_V3_MULTIPLICITY_GAPS.md",
+      "evidence_id": "FINAL_V3_MULTIPLICITY_GAPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "candidate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Combines final_v3 tail-signature multiplicities with gaps between adjacent sums, highlighting near collisions with high multiplicity.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/FINAL_V3_TAIL_SIGNATURE.md",
+      "evidence_id": "FINAL_V3_TAIL_SIGNATURE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the unified tail-signature families for final_v3 common-denominator plateaus, lower bounds on multiplicity within the window and regression checks for M≤10000.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/FIXED_N4_FULL_ENUM_1_100.md",
+      "evidence_id": "FIXED_N4_FULL_ENUM_1_100.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_FULL_ENUM_1_100.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n4_full_enum_1_42_audit.json",
+        "research/verify/fixed_n4_full_enum_43_54_audit.json",
+        "research/verify/fixed_n4_full_enum_55_100_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N4_FULL_ENUM_43_54.md",
+      "evidence_id": "FIXED_N4_FULL_ENUM_43_54.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_FULL_ENUM_43_54.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n4_full_enum_55_100_audit.py",
+        "research/verify/fixed_n4_cut_prune_43_54.json",
+        "research/verify/fixed_n4_cut_survivor_solve_43_54.json",
+        "research/verify/fixed_n4_full_enum_43_54_audit.json",
+        "research/verify/fixed_n4_cut_prune_1_42.json",
+        "research/verify/fixed_n4_cut_survivor_solve_1_42.json",
+        "research/verify/fixed_n4_full_enum_1_42_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N4_FULL_ENUM_55_100.md",
+      "evidence_id": "FIXED_N4_FULL_ENUM_55_100.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_FULL_ENUM_55_100.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n4_cut_scan_runner.py",
+        "research/verify/fixed_n4_cut_survivor_solve.py",
+        "research/verify/fixed_n4_prune_probe.cpp",
+        "research/verify/fixed_n4_cut_prune_55_100.json",
+        "research/verify/fixed_n4_cut_survivor_solve_55_100.json",
+        "research/verify/fixed_n4_cut_survivors_M55.csv",
+        "research/verify/fixed_n4_cut_survivors_M100.csv"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N4_R4_MULTIPLICITY_AUDIT.md",
+      "evidence_id": "FIXED_N4_R4_MULTIPLICITY_AUDIT.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "候选"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Searches for or catalogs candidate constructions for FIXED_N4_R4_MULTIPLICITY_AUDIT. The search alone does not establish global optimality.",
+      "supporting_artifacts": [],
+      "artifact_kind": "candidate",
+      "evidence_level": "C",
+      "evidence_scope_note": "A candidate or search finding. No global conclusion follows while competing vectors outside the search range remain possible."
+    },
+    {
+      "path": "research/verify/FIXED_N4_R5_EXACT_SCORE_FAMILY.md",
+      "evidence_id": "FIXED_N4_R5_EXACT_SCORE_FAMILY.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N4_R5_EXACT_SCORE_FAMILY.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n4_r5_exact_score_family_audit.py"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_BASIC_TOPOLOGY_BATCH_STEPS.md",
+      "evidence_id": "FIXED_N5_BASIC_TOPOLOGY_BATCH_STEPS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records an early batch of steps classified by topology and an interim threshold for the tail. The general classification later updated these results.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_odd_cycle_batch_w20_90.json",
+        "research/verify/fixed_n5_odd_cycle_batch_w20_90_audit.json",
+        "research/verify/fixed_n5_triangle_tail_batch_w30_70_audit.json",
+        "research/verify/fixed_n5_triangle_tail_batch_w15_60_audit.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_COMPLETE_STEP_AND_EXACT_SCORE_THEOREM.md",
+      "evidence_id": "FIXED_N5_COMPLETE_STEP_AND_EXACT_SCORE_THEOREM.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The main reference at that stage claims a complete list of plateaus, strict steps at all remaining integers and a proof of the existence of exact optimizers.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_complete_step_classification_audit.py",
+        "research/verify/fixed_n5_complete_step_classification_audit.json",
+        "research/verify/fixed_n5_full_enum_1_49_audit.json",
+        "research/verify/fixed_n5_platform_multiplicity_census.csv"
+      ],
+      "artifact_kind": "report",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_EVEN_SPLIT_MULTIPLICITY.md",
+      "evidence_id": "FIXED_N5_EVEN_SPLIT_MULTIPLICITY.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Describes the relationship between multiplicities and solution orbits in families arising from even splits.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/FIXED_N5_FULL_ENUM_1_35.md",
+      "evidence_id": "FIXED_N5_FULL_ENUM_1_35.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports the baseline enumeration of all ten-edge graphs for M≤35 and combines it with analytic constructions to prove strict steps at all positive even integers.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_cut_scan_runner.py",
+        "research/verify/fixed_n5_cut_survivor_solve.py",
+        "research/verify/fixed_n5_prune_probe.cpp",
+        "research/verify/fixed_n5_full_enum_1_35_audit.json",
+        "research/verify/fixed_n5_cut_prune_1_20.json",
+        "research/verify/fixed_n5_cut_prune_21_21.json",
+        "research/verify/fixed_n5_cut_prune_22_23.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_FULL_ENUM_36_39.md",
+      "evidence_id": "FIXED_N5_FULL_ENUM_36_39.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Extends the exact audit over all graphs to M=36–39.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_full_enum_1_39_audit.json",
+        "research/verify/fixed_n5_cut_prune_36_37.json",
+        "research/verify/fixed_n5_cut_prune_38_39.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_FULL_ENUM_40_49.md",
+      "evidence_id": "FIXED_N5_FULL_ENUM_40_49.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Extends the exact audit over all graphs to M=40–49, establishing the baseline for small targets at that stage.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_cut_prune_40_41.json",
+        "research/verify/fixed_n5_cut_prune_42_43.json",
+        "research/verify/fixed_n5_cut_prune_44_45.json",
+        "research/verify/fixed_n5_cut_prune_46_47.json",
+        "research/verify/fixed_n5_cut_prune_48_49.json",
+        "research/verify/fixed_n5_full_enum_1_49_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M1248_STABILITY.md",
+      "evidence_id": "FIXED_N5_M1248_STABILITY.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Resolves the earlier gap in the proof of strict steps near M=1248. Retained as a single-target certificate.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M131_161_CLASSIFICATION.md",
+      "evidence_id": "FIXED_N5_M131_161_CLASSIFICATION.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records the earlier classification for 131–161, subsequently covered by the global summary.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M179_229_CLASSIFICATION.md",
+      "evidence_id": "FIXED_N5_M179_229_CLASSIFICATION.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records the earlier classification of 179–229 and the status of each target.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M307_347_STEP_BLOCK.md",
+      "evidence_id": "FIXED_N5_M307_347_STEP_BLOCK.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Collects certificates establishing steps at some targets in 307–347.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M357_PLATFORM_THEOREM.md",
+      "evidence_id": "FIXED_N5_M357_PLATFORM_THEOREM.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Establishes the plateau at 357 using an explicit vector, a variance bound and a finite enumeration over nine topologies.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_m357_connected_basic_exact_w22_52.json",
+        "research/verify/fixed_n5_m357_disconnected_basic_exact_w22_52.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M367_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M367_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives a single-target certificate for a strict step at M=367 from an earlier stage of the threshold analysis.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M4047_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M4047_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Resolves the remaining high-target case M=4047 exactly. A later, lower threshold superseded its role in the proof for the tail.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_m4047_common3_search.cpp"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M565_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M565_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "A five-cycle of tight edges yields an explicit vector with objective 565 whose squared sum is strictly below the continuous lower bound for the squared sum at 566. This certificate lowered the then sufficient threshold in dimension five from 566 to 565.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M575_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M575_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Resolves the gap at M=575 preceding the old common-tail threshold.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M687_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M687_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Gives stability and finite-enumeration evidence for a step at M=687, subsequently superseded by the threshold 358.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M717_EQUAL_COST_EXACT.md",
+      "evidence_id": "FIXED_N5_M717_EQUAL_COST_EXACT.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Constructs an exact predecessor at the same sum for M=717. The construction alone does not prove that 717 is a step.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_M717_STEP_CERTIFICATE.md",
+      "evidence_id": "FIXED_N5_M717_STEP_CERTIFICATE.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Separately certifies a strict step at M=717, distinguishing the step property from the existence of an exact predecessor.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_PLATFORM_MULTIPLICITY_CENSUS.md",
+      "evidence_id": "FIXED_N5_PLATFORM_MULTIPLICITY_CENSUS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the complete orbit census on low plateaus and lower bounds for predecessors on high plateaus, noting the limited scope of the multiplicity results.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_complete_step_classification_audit.json",
+        "research/verify/fixed_n5_full_enum_1_49_audit.json",
+        "research/verify/fixed_n5_platform_multiplicity_census.csv"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_PRODUCT_PREDECESSOR_MULTIPLICITY.md",
+      "evidence_id": "FIXED_N5_PRODUCT_PREDECESSOR_MULTIPLICITY.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Analyzes solution orbits and lower bounds for product and predecessor constructions. The results do not classify multiplicities on all plateaus.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_SHARP_EVENTUAL_THRESHOLD_358.md",
+      "evidence_id": "FIXED_N5_SHARP_EVENTUAL_THRESHOLD_358.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The synthesis claims that all M≥358 are steps and 357 lies on a plateau, identifying the sharp eventual threshold.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N5_TAIL_COMMON3_CERTIFICATES.md",
+      "evidence_id": "FIXED_N5_TAIL_COMMON3_CERTIFICATES.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "superseded",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Preserves the earlier constructions and search limits from the threshold-565 stage, explicitly superseded by 358.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n5_m4047_common3_search.cpp",
+        "research/verify/fixed_n5_tail_common3_D5000.json",
+        "research/verify/fixed_n5_tail_common221_D5000.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FIXED_N6_FIRST_DIMENSION_GAP.md",
+      "evidence_id": "FIXED_N6_FIRST_DIMENSION_GAP.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N6_FIRST_DIMENSION_GAP.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n6_full_enum_1_29_audit.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N6_FULL_GRAPH_BASELINE_1_33.md",
+      "evidence_id": "FIXED_N6_FULL_GRAPH_BASELINE_1_33.md",
+      "topic_id": "fixed_n_2_to_7",
+      "topic": "Fixed dimensions from two to seven",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For fixed n=6 the minimum sums are determined through 33, but the step and plateau classification extends only through 32. The minimum sum for M=33 follows from the complete equality case.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n6_cut_scan_runner.py",
+        "research/verify/fixed_n6_cut_survivor_solve.py",
+        "research/verify/fixed_n6_222_prune_regression.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_FIFTH_K49_INTEGER_BUDGET.md",
+      "evidence_id": "FIXED_N9_FIFTH_K49_INTEGER_BUDGET.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N9_FIFTH_K49_INTEGER_BUDGET.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_q5_k49_cut_residual.bin",
+        "research/verify/fixed_n9_q5_k49_witness.npy",
+        "research/verify/fixed_n9_q5_k49_cut_generator.log"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_FIFTH_K50_INTEGER_BUDGET.md",
+      "evidence_id": "FIXED_N9_FIFTH_K50_INTEGER_BUDGET.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For fixed n=9 and k=50, a finite certificate using integer demand graphs establishes the optimum over all real vectors. It covers only this single sum with q=5.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_three_block_scan_generic.py",
+        "research/verify/fixed_n9_q5_k50_cut_residual.bin",
+        "research/verify/fixed_n9_q5_k50_witness.npy",
+        "research/verify/fixed_n9_q5_k50_cut_generator.log"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_FIRST_UNRESOLVED_INTEGER_BUDGETS.md",
+      "evidence_id": "FIXED_N9_FIRST_UNRESOLVED_INTEGER_BUDGETS.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N9_FIRST_UNRESOLVED_INTEGER_BUDGETS.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_first_unresolved_integer_budgets.py",
+        "research/verify/fixed_n9_first_unresolved_integer_budgets.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_FOURTH_UNRESOLVED_INTEGER_BUDGETS.md",
+      "evidence_id": "FIXED_N9_FOURTH_UNRESOLVED_INTEGER_BUDGETS.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N9_FOURTH_UNRESOLVED_INTEGER_BUDGETS.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_q4_shifted_cut_generator.cpp",
+        "research/verify/fixed_n9_q4_cut_residual.bin",
+        "research/verify/fixed_n9_q4_witness_40.npy",
+        "research/verify/fixed_n9_q4_witness_41.npy",
+        "research/verify/fixed_n9_q4_cut_generator.log",
+        "research/verify/fixed_n9_q4_shifted_cut_generator.exe"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_ONE_FOUR_FOUR_QUOTIENT_PATTERN.md",
+      "evidence_id": "FIXED_N9_ONE_FOUR_FOUR_QUOTIENT_PATTERN.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For the eight sums 22, 23, 31, 32, 40, 41, 49 and 50 (q=2..5) only, each cut residual matrix can be certified using one of the 315 partitions of type 1+4+4. The result does not cover 13, 14 or arbitrary q.",
+      "supporting_artifacts": [],
+      "artifact_kind": "report",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_SECOND_UNRESOLVED_INTEGER_BUDGETS.md",
+      "evidence_id": "FIXED_N9_SECOND_UNRESOLVED_INTEGER_BUDGETS.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N9_SECOND_UNRESOLVED_INTEGER_BUDGETS.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_second_unresolved_integer_budgets.py",
+        "research/verify/fixed_n9_second_unresolved_integer_budgets.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N9_THIRD_UNRESOLVED_INTEGER_BUDGETS.md",
+      "evidence_id": "FIXED_N9_THIRD_UNRESOLVED_INTEGER_BUDGETS.md",
+      "topic_id": "integer_budget_n9",
+      "topic": "Integer sums and the nine-dimensional case",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Presents or develops the analytic proof and evidence from exact enumeration or KKT conditions for FIXED_N9_THIRD_UNRESOLVED_INTEGER_BUDGETS.",
+      "supporting_artifacts": [
+        "research/verify/fixed_n9_third_unresolved_integer_budgets.py",
+        "research/verify/fixed_n9_third_unresolved_integer_budgets.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FIXED_N_EXACT_SCORE_STATUS.md",
+      "evidence_id": "FIXED_N_EXACT_SCORE_STATUS.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "当前"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the scope of evidence, proved results and unresolved cases in FIXED_N_EXACT_SCORE_STATUS at that stage.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/FIXED_N_TWO_TAIL_CROSS_AUDIT.md",
+      "evidence_id": "FIXED_N_TWO_TAIL_CROSS_AUDIT.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "测试"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Independently checks the objective, strict-step criterion, integer window and congruence coverage for two-tail arithmetic classes. The interim sufficient threshold 1248 in dimension five also relies on finitely many two-tail and common-denominator witnesses.",
+      "supporting_artifacts": [],
+      "artifact_kind": "mixed-report",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "This combined report contains several kinds of proofs, finite certificates or candidate results. The one-sentence summary in this catalog leaves the status of each claim unchanged. Consult the original report for the parameter range of each conclusion."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_ADJACENCY.md",
+      "evidence_id": "FRONTIER10000_ADJACENCY.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Lists exact differences of squares between adjacent common-denominator sums in final_v2 and the gaps from the general lower bound.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_ALPHABET.md",
+      "evidence_id": "FRONTIER10000_ALPHABET.md [verify]",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes exhaustive searches within the existing numerator alphabet for final_v2 plateaus with sum greater than 50.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_AUGMENTED.md",
+      "evidence_id": "FRONTIER10000_AUGMENTED.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records new types of final_v2 constructions from the expanded numerator alphabet at large sums and the results within the finite alphabet.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_AUGMENTED_SPLIT.md",
+      "evidence_id": "FRONTIER10000_AUGMENTED_SPLIT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Records the closure under local splits within a single radical class for seeds from the expanded alphabet, together with the search limits.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_FULL_SMALL_M9640.md",
+      "evidence_id": "FRONTIER10000_FULL_SMALL_M9640.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Reports a complete audit of multiplicity vectors for M=9640 on the fixed d=12 lattice with numerators 1..6.",
+      "supporting_artifacts": [
+        "research/verify/frontier10000_full_small_M9640.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_LOWCOST.md",
+      "evidence_id": "FRONTIER10000_LOWCOST.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the 170 final_v2 common-denominator plateaus with sum at most 50 and equivalent scaled partitions within the specified bounds.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_LOWCOST_SPLIT.md",
+      "evidence_id": "FRONTIER10000_LOWCOST_SPLIT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes closure under rational splits within a single radical class on low-sum plateaus and the parameter cutoffs.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_MASTER.md",
+      "evidence_id": "FRONTIER10000_MASTER.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Consolidates the 508 candidate plateaus from the third round of final_v2 for M≤10000 and the limits of the evidence at each level.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_SPLIT.md",
+      "evidence_id": "FRONTIER10000_SPLIT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the new types obtained by local splits within a single radical class on high-sum final_v2 plateaus and the limits of the closure.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/FRONTIER10000_TAIL_LOCAL.md",
+      "evidence_id": "FRONTIER10000_TAIL_LOCAL.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes exhaustive checks over the small numerator alphabet on d=6, 12, 36, 80 plateaus within the specified window of core shifts.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/G3_THEOREM_AUDIT.md",
+      "evidence_id": "G3_THEOREM_AUDIT.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Independently reviews the theorem for three variables, identifying and repairing a gap in the smoothing argument and clarifying the boundary conditions.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "A",
+      "evidence_scope_note": "An analytic result. The proposition summary and the original report specify its parameter range."
+    },
+    {
+      "path": "research/verify/KKT_RESULTS.md",
+      "evidence_id": "KKT_RESULTS.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes exact rational KKT certificates for the M≤100 constructions on their respective fixed demand graphs.",
+      "supporting_artifacts": [
+        "research/verify/kkt_results.json"
+      ],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/MIXED_EIGHT_FAMILY_HIGH_FIXED_COST_AUDIT.md",
+      "evidence_id": "MIXED_EIGHT_FAMILY_HIGH_FIXED_COST_AUDIT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Checks the last exposed high-parameter case in each of eight mixed-radical families. The four forward families use a recomputation of the parametrized fixed two-lattice theorem. The four reverse families use exhaustive searches on the coarse lattice pairs at the listed high points. Seven families also admit a smaller-sum construction for S−1. A6 remained a candidate.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/MIXED_HOLE.md",
+      "evidence_id": "MIXED_HOLE.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "superseded",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The early two-lattice window audit at s=233 extended repartitioning of R through K=30 without finding 58324. It left K>30 unresolved, so the observation was only a historical indication of a possible hole.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/MIXED_HOLE_FULL_INTEGER_PROOF.md",
+      "evidence_id": "MIXED_HOLE_FULL_INTEGER_PROOF.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "The complete integer repartitioning on two lattices with s=233, sum(P)=30 and sum(R)=466 cannot attain 58324. This leaves open finer rational lattices, other square classes, arbitrary real coordinates and smaller-sum constructions.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/MIXED_SUPPORT.md",
+      "evidence_id": "MIXED_SUPPORT.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "history",
+      "source_categories": [
+        "历史"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Searches for smaller supports at fixed sum in two square classes for M=786, 1893, 4971, 6007 and 9901. The √5 side uses all partitions. The √2 side restricts numerators to 1…6, extending to 1…8 near the given support. None of the five searches found an alternative with the same objective.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/MULTIRADICAL_RESULTS.md",
+      "evidence_id": "MULTIRADICAL_RESULTS.md",
+      "topic_id": "mixed_radicals_a6",
+      "topic": "Mixed radicals and the construction with six copies of √5 (A6)",
+      "status": "current",
+      "source_categories": [
+        "证书"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "For ten refined candidates involving multiple radicals, including M=213, 381 and 58325, checks the exact objective, algebraic sum and ordering relative to neighbors. Gives KKT certificates on the respective fixed demand graphs and rules out a single lossless split.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/PRIORITY_IDENTITY.md",
+      "evidence_id": "PRIORITY_IDENTITY.md",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Compares evidence from numerator alphabets, splits and available complete lattice checks at eight candidates where the identity of the optimizer matters.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/README.md",
+      "evidence_id": "README.md [verify]",
+      "topic_id": "foundations",
+      "topic": "Basic methods and general bounds",
+      "status": "current",
+      "source_categories": [
+        "current"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Indexes the verification directory, summarizing the scope of the M≤100, final_v2 and final_v3 results, reproduction commands and limits of the evidence.",
+      "supporting_artifacts": [
+        "research/verify/tail_signature_enumerator.py",
+        "research/verify/verify_frontier.py",
+        "research/verify/scan_scaled_grids.py",
+        "research/verify/scan_targeted_scales.py",
+        "research/verify/kkt_audit.py",
+        "research/verify/split_closure.py",
+        "research/verify/frontier10000_lowcost_audit.py",
+        "research/verify/frontier10000_alphabet_audit.py",
+        "research/verify/frontier10000_split_audit.py",
+        "research/verify/frontier10000_adjacency_audit.py"
+      ],
+      "artifact_kind": "index",
+      "evidence_level": "mixed",
+      "evidence_scope_note": "An index and summary of the verification directory, citing analytic criteria, fixed-graph certificates, finite lattice enumerations and candidate searches separately. Interpret each result within the parameter range of its cited report."
+    },
+    {
+      "path": "research/verify/RESULTS.md",
+      "evidence_id": "RESULTS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes objective values and multiplicities on the candidate frontier for M≤100 within the specified integer lattice of least common denominator.",
+      "supporting_artifacts": [
+        "research/verify/results.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/SCALED_RESULTS.md",
+      "evidence_id": "SCALED_RESULTS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the bounded scan over the union of rescaled lattices giving the same candidate sums for M≤100.",
+      "supporting_artifacts": [
+        "research/verify/scaled_results.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/SPLIT_ALL_RESULTS.md",
+      "evidence_id": "SPLIT_ALL_RESULTS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes the types obtained for constructions at every target M≤100 by closing under lossless rational splits within a single radical class with bounded denominators.",
+      "supporting_artifacts": [
+        "research/verify/split_results.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/SPLIT_RESULTS.md",
+      "evidence_id": "SPLIT_RESULTS.md",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Summarizes closure under lossless rational splits within a single radical class for candidate steps with M≤100.",
+      "supporting_artifacts": [
+        "research/verify/split_results.json"
+      ],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    },
+    {
+      "path": "research/verify/TAIL_MULTIPLICITY_IDENTITIES.md",
+      "evidence_id": "TAIL_MULTIPLICITY_IDENTITIES.md",
+      "topic_id": "steps_exact_score_multiplicity",
+      "topic": "Plateaus, existence and counts of exact optimizers",
+      "status": "current",
+      "source_categories": [
+        "certificate"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Explains the objective identity for a core plus tail and four families of sixfold signatures, and specifies the limits of their global implications.",
+      "supporting_artifacts": [],
+      "artifact_kind": "certificate",
+      "evidence_level": "B",
+      "evidence_scope_note": "A finite certificate or one restricted to a particular class. It covers only the domain specified in the proposition summary and does not extend beyond it."
+    },
+    {
+      "path": "research/verify/alphabet_smoke/FRONTIER10000_ALPHABET.md",
+      "evidence_id": "FRONTIER10000_ALPHABET.md [alphabet_smoke]",
+      "topic_id": "frontiers_computation",
+      "topic": "Candidate frontiers and computational methods",
+      "status": "history",
+      "source_categories": [
+        "history"
+      ],
+      "fully_read": true,
+      "core_proposition_scope": "Retains smoke-test examples of numerator-alphabet scans on five plateaus with sum greater than 140.",
+      "supporting_artifacts": [],
+      "artifact_kind": "historical-report",
+      "evidence_level": "historical",
+      "evidence_scope_note": "An auxiliary index, test or generation record. It does not establish a mathematical theorem on its own."
+    }
+  ],
+  "artifact_kind_counts": {
+    "candidate": 12,
+    "certificate": 48,
+    "historical-report": 46,
+    "index": 3,
+    "mixed-report": 15,
+    "report": 22,
+    "test": 10
+  },
+  "evidence_level_counts": {
+    "A": 21,
+    "B": 38,
+    "C": 17,
+    "D": 3,
+    "auxiliary": 10,
+    "historical": 48,
+    "mixed": 19
+  }
+}

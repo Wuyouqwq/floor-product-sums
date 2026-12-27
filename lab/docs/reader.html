@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="source-digest" content="@@DIGEST@@">
+<title>Extremal sums of floored pairwise products</title>
+<style>
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#192e2c;--dim:#53675f;--light:#d6ddd3;--a:#096057;--pale:#deeee7;--rust:#99451e;--wash:#f9ebdd;--sans:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;--serif:Georgia,Cambria,"Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,select,input{font:inherit;color:inherit;background:var(--paper);border:1px solid #b4c6bd;border-radius:5px;padding:6px 12px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:var(--pale)}:focus-visible{outline:3px solid #d58c47;outline-offset:3px}h1,h2,h3,p{margin:0 0 .75em}h1,h2{font-family:var(--serif);letter-spacing:.02em;line-height:1.42}h1{font-size:clamp(26px,3.2vw,42px);margin:.4em 0}h2{font-size:25px;margin:1.4em 0 .6em}h3{font-size:17px}p:last-child{margin-bottom:0}
+.wrap{width:min(1190px,92%);margin:auto}header{background:#153c37;color:white;border-top:4px solid #c7a069}header .wrap,nav,.line,.choices,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header .wrap{justify-content:space-between;min-height:76px}header a{color:#deebe6}header .brand{font:700 21px var(--serif);color:#fff}header .brand span{font:12px sans-serif;letter-spacing:.08em;color:#f4d6a3;display:inline-block;margin-left:12px}nav{gap:18px}nav a{font-size:15px;line-height:3.15;border-bottom:3px solid transparent}nav a.on{border-color:#e3bd85;color:white;font-weight:bold}nav a:hover{text-decoration:none;border-color:#8bb8ab}main{padding:36px 0 54px;min-height:76vh}
+.kicker{font:bold 13px/1.8 "Microsoft YaHei",sans-serif;color:var(--a);letter-spacing:.11em}.dim,small,footer{color:var(--dim);font-size:14px;line-height:1.7}.intro{font-size:18px;max-width:48em}.box,article{border:1px solid var(--light);background:var(--paper);border-radius:8px;padding:22px 26px}.split{display:grid;grid-template-columns:minmax(272px, 32%) minmax(0,1fr);gap:clamp(22px,3vw,52px);align-items:start}.tree{font-size:15px;border-right:1px solid var(--light);padding-right:20px}.tree a{color:#35554d;display:block;padding:4px 10px 4px 14px;border-left:3px solid transparent;line-height:1.65}.tree a.on,.tree a:hover{color:var(--a);border-color:var(--a);background:var(--pale);text-decoration:none}.tree strong{display:block;margin:11px 0 3px}.tree strong span{color:var(--rust);font:14px Georgia,serif;padding-right:10px}.tree .on{font-weight:bold}.tree .kicker{font-size:14px;letter-spacing:.04em}.tree .dim{margin-top:15px}.tree details.tocGroup{display:block;margin:0;border-bottom:1px solid var(--light);padding:0 0 3px}
+.tree details.tocGroup[hidden],.shortcuts[hidden]{display:none}
+.seven{border:1px solid var(--light);border-radius:8px;padding:16px 18px;margin:1.2em 0;background:#f8faf6;font-size:15px;line-height:1.65}
+.seven p{margin:.45em 0}.seven strong,.seven .adjust span{color:var(--a);font-weight:bold}
+.seven .pairs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;margin:.8em 0 .45em;font-variant-numeric:tabular-nums}
+.seven .pairs span{display:grid;align-content:end;text-align:center;gap:5px;font-size:14px;min-width:0}
+.seven .pairs i{display:block;background:#81b7a8;border-radius:3px 3px 0 0}.seven .pairs span:nth-last-child(-n+2) i{background:var(--rust)}
+.seven .adjust{display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;margin:.65em 0}.seven input[type=range]{display:block;width:100%;accent-color:var(--a);min-width:0;padding:0;margin:5px 0}
+.seven .adjust label{min-width:0}.seven .totals{border-top:1px solid var(--light);padding-top:9px}
+@media(max-width:480px){.seven{padding:12px}.seven .adjust{grid-template-columns:1fr}}
+#trialBars{display:flex;height:12px;overflow:hidden;border-radius:4px;margin:.7em 0}#trialBars i{flex:0 0 0;background:var(--a)}#trialBars i:nth-child(2){background:#79a89c}#trialBars i:last-child{background:var(--rust)}#trialBound summary{cursor:pointer;color:var(--a)}
+.tocGroup summary{font-size:14px;font-weight:bold;line-height:1.5;padding:9px 3px;cursor:pointer;color:var(--a)}
+.tocGroup summary strong{margin:0;display:inline}.tocGroup summary strong span{display:inline-block;min-width:42px;font-size:13px}
+.tocGroup summary small{float:right;min-width:20px;text-align:right;font-size:12px;font-weight:normal}
+.tocGroup[open]{padding-bottom:7px}.tocGroup[open] summary{color:var(--ink)}
+.treeBreak{color:var(--dim);font-size:12px;font-weight:bold;letter-spacing:.1em;padding:19px 4px 4px}
+article h1{font-size:clamp(26px,2.4vw,34px)}.note{background:#e8f2ec;border-left:3px solid #27776b;padding:15px 20px;margin:20px 0}.note.warm{background:var(--wash);border-color:#bb7440}.minor{font-size:14px;color:var(--dim);margin:12px 0}.action,button.primary{display:inline-block;padding:6px 14px;border-radius:5px;background:var(--a);color:white;border:1px solid var(--a);font-size:15px}.action:hover,button.primary:hover{background:#063f38;text-decoration:none}.alt,.tag{display:inline-block;font-size:14px;padding:4px 11px;border:1px solid #b8cec6;border-radius:5px;background:var(--paper)}.alt:hover,.alt.on{background:var(--pale);text-decoration:none;border-color:#42796e}.alt.on{font-weight:bold}.tag{font-size:13px;border:none;color:var(--a);background:var(--pale);white-space:nowrap;padding:2px 9px}.warn{color:var(--rust);background:var(--wash)}.rule{border-top:1px solid var(--light);margin:24px 0 16px}.choices{margin:12px 0;gap:7px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair{border-top:2px solid var(--a);padding:13px 0 6px}.pair strong{display:block;margin-bottom:3px}.pair a{display:block;font-size:15px}.example{font-family:Cambria,Georgia,var(--serif);font-size:21px;word-break:normal}.equ{display:flex;justify-content:space-around;text-align:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--light);border-bottom:1px solid var(--light);margin:18px 0}.equ b{font-size:23px;font-family:Georgia,var(--serif);color:var(--a)}.equ span{display:block;font-size:14px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-top:8px}.legend i{display:inline-block;width:11px;height:11px;background:var(--pale);border:1px solid #7ca899;margin-right:5px}.legend i.cand{background:var(--wash);border-color:#d3a47f}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0}.nums a{display:block;text-align:center;background:var(--pale);color:#174f43;padding:5px 0;border-radius:4px;font:15px/1.45 Cambria,Georgia,serif}.nums a.cand{background:var(--wash);color:var(--rust)}.nums a.on,.nums a:hover{background:var(--a);color:white;text-decoration:none}.scorehead{display:flex;gap:20px;align-items:start;justify-content:space-between;flex-wrap:wrap}.scorehead h1{margin:0;font-size:30px}.result{background:var(--paper);border-block:1px solid var(--light);display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 8px;padding:15px 18px}.result b{display:block;font:700 31px/1.5 Cambria,Georgia,var(--serif);color:var(--a)}.result.cand b{color:var(--rust)}.result span{font-size:14px}.solution{padding:13px 0;border-bottom:1px solid var(--light);display:grid;grid-template-columns:60px minmax(0,1fr) 64px;gap:7px;align-items:center}.solution summary{color:var(--a);font:18px/1.6 Cambria,Georgia,var(--serif);cursor:pointer;overflow-wrap:anywhere}.solution details[open],.detail{font-size:14px}.solution small{text-align:right}summary{cursor:pointer}details.extra{margin:14px 0}details.extra>summary{font-weight:bold;color:var(--a)}details.extra>p{margin-top:10px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--light);padding:14px 12px;text-align:left;vertical-align:top}th{font-size:14px;background:#e7ece5;color:#254f45}td:first-child{font-weight:600}td .dim{margin:3px 0 0}td a{display:block}tr:hover td{background:#fffefa}.scroll{overflow-x:auto}td:first-child.scope{min-width:8em}td:last-child{min-width:8em}.catalog{border-top:1px solid var(--light);padding:12px 0;overflow-wrap:anywhere}.catalog summary{font-size:15px}.catalog p{margin:7px 0 0}.catalog code,code{overflow-wrap:anywhere;color:#43574e}.catalog summary small{font-weight:normal}.search{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.search input{flex:1 1 250px}.cap{max-width:870px}.center{max-width:910px;margin:0 auto}footer{padding:18px 0 30px;justify-content:space-between;border-top:1px solid var(--light)}.mobile{display:none}
+@media(max-width:950px){header .wrap{gap:4px;padding:15px 0 0}nav a{font-size:14px;line-height:2.6}nav{gap:15px}.split{grid-template-columns:minmax(255px,33%) minmax(0,1fr);gap:18px}.tree{padding-right:8px}article,.box{padding:18px}.nums{gap:2px}.nums a{font-size:14px}.nums a:last-child{font-size:12px}}
+@media(max-width:760px){.wrap{width:92%}header .wrap{display:block}nav{gap:6px 15px;margin-top:6px}nav a{font-size:14px}.split,.twocol{display:block}.split>aside{margin-bottom:18px}.tree{border-right:0;padding:0}.tree.tucked{display:none}.mobile{display:block}.nums{gap:4px}.nums a{padding:5px 0}main{padding:22px 0}h2{font-size:22px}.intro{font-size:16px}.solution{grid-template-columns:51px minmax(0,1fr) 45px}.solution summary{font-size:16px}.scorehead{gap:4px}.result{gap:10px;padding:10px}.result b{font-size:26px}.note{padding:13px}.twocol .pair{margin-top:14px}.equ b{font-size:20px}.box,article{padding:17px 15px}.tree a{padding-top:7px;padding-bottom:7px}.scroll table{min-width:560px}.brand span{margin-left:4px}.nums a:last-child{font-size:14px}.result span{font-size:13px}}
+@media print{nav,.tree,.search,.mobile,footer,header,.action{display:none}main{padding:0}.split,.twocol{display:block}body,.box,article{background:white;border:0;color:#000}.note,tr,.solution{break-inside:avoid}}
+article{min-width:0;padding:clamp(18px,2.5vw,34px);font-size:17px;line-height:1.95}article p{margin:.84em 0}article h1{font-size:clamp(25px,2.35vw,34px);margin-top:.42em}article h2{scroll-margin-top:16px;border-top:1px solid var(--light);padding-top:1.1em;margin-top:1.5em}article h3{font-size:19px;color:#255f54;line-height:1.6;margin-top:1.5em}article h4{font-size:17px}article a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#a8c2b7;text-underline-offset:4px}article a:hover{color:var(--rust)}article .alt,article .action{text-decoration:none}article ul,article ol{padding-left:1.65em}article li{margin:.52em 0}article td a{display:inline}article th,article td{padding:10px 9px}article th{white-space:nowrap}article td:last-child{min-width:unset}article .scroll{margin:1em 0}article code{font-size:14px;line-height:1.52;background:#f0f2ec;padding:1px 3px}article pre{overflow-x:auto;padding:12px 16px;background:#f0f2ec;tab-size:4;line-height:1.5}article pre code{padding:0}article blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--a)}article math,td math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.08em}article math[display=block]{display:block math;margin:1em 0;padding:7px 1px;max-width:100%;overflow:auto;font-size:1.12em}article .wideq{padding:0 3px;max-width:100%;overflow:auto}
+article *{overflow-wrap:anywhere}article math *{overflow-wrap:normal}.shortcuts{font-size:14px;display:flex;flex-wrap:wrap;gap:5px 15px;padding:10px 0}.shortcuts a{color:var(--dim);text-decoration:none}.shortcuts a:hover{color:var(--a);text-decoration:underline}.tree{max-height:calc(100vh - 36px);position:sticky;top:15px;overflow:auto}.split:has(.tree)>aside{position:sticky;top:14px}article .chapter-start{display:inline-block;border-bottom:1px solid #d3dbd4;padding-bottom:6px}.box h2:first-child{margin-top:0}.witness{padding:18px 22px;border-top:2px solid var(--a);background:var(--paper);margin-top:18px;overflow-wrap:anywhere}.witness .example{font-size:21px;line-height:1.55}.line input{width:12em;min-width:0}.amount{display:block;font-family:Cambria,"Times New Roman",serif;font-size:22px;color:#28594d}.scPanel h2{font-size:22px}.scPanel .note{margin:15px 0}.result b{overflow-wrap:anywhere}.related-item{border-bottom:1px solid var(--light);padding:14px 2px;display:grid;grid-template-columns:9em 1fr;gap:20px}.related-item p{margin:4px 0 8px}.related-item small{display:block}.related-item .topic{font-weight:bold}.related-item a{font-size:14px}.related-item .meta{font-size:14px;color:var(--dim)}
+.big-tag{font-size:13px;letter-spacing:.08em;color:#63766d}p#loadNotice:empty{display:none}#toTop{position:fixed;bottom:16px;right:12px;display:none;font-size:15px;background:#153c37;color:#fff;border-radius:50%;width:41px;height:41px;padding:0;box-shadow:0 4px 16px #1227}
+@media(max-width:760px){article{font-size:16px;line-height:1.85}.split:has(.tree)>aside,.tree{position:static;max-height:none}.tree{margin:10px 0}article .scroll table{min-width:initial;width:max-content;max-width:900px}article .scroll td{max-width:min(275px,75vw);min-width:4em;white-space:normal}article .scroll th{white-space:normal}article h2{font-size:21px}.related-item{display:block}.related-item .meta{display:flex;gap:10px;margin-bottom:4px}.scPanel h1{font-size:28px}.line input{flex:1}article math[display=block]{font-size:1.02em}nav{gap:0 14px}.solution small{font-size:12px}.scorehead h1{overflow-wrap:anywhere}}
+.mathWide,.mathInline{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mathWide{display:block;width:100%;margin:.8em 0}.mathInline{display:inline-block;vertical-align:middle;padding:3px 0}
+article .mathWide math[display=block]{width:max-content;min-width:100%;max-width:none;overflow:visible;margin:0;padding:7px 1px}
+.scoreList>summary{color:var(--a);font-size:15px;font-weight:bold;padding:5px 0}
+@media(min-width:761px){.scoreList>summary{display:none}}
+@media(max-width:760px){.scoreList{border-block:1px solid var(--light);padding:4px 0;margin-bottom:16px}}
+@media print{#toTop {display:none!important}.split>aside{display:none!important}article{font-size:12pt}.scroll{overflow:visible}article table{font-size:10.5pt}h2,h3{break-after:avoid}}
+.askScore,.scPanel,.scPanel .scorehead>div,.result>div{min-width:0;overflow-wrap:anywhere}
+.result{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:5px}
+.result b{font-variant-numeric:tabular-nums;font-size:clamp(20px,2.05vw,29px)}
+.band{padding:18px 0 6px}.band h3{margin-bottom:.45em}.barWrap{max-width:100%;overflow-x:auto;padding:4px 0}
+.bars{display:flex;min-width:max-content;align-items:flex-end;gap:4px}
+.bar{display:flex;align-items:center;flex-direction:column;min-width:34px;line-height:1.5;border-radius:4px;padding:3px 4px}
+.bar:hover,.bar.on{background:var(--pale);text-decoration:none}
+.bar i{display:block;background:#84b3a7;width:20px;border-radius:2px 2px 0 0;margin:3px 0}
+.bar.on i,.bar:hover i{background:var(--a)}.bar b{font-size:13px}.bar.on small{font-weight:bold;color:var(--a)}
+.check th,.check td{padding:7px 9px;font-variant-numeric:tabular-nums}.check td:last-child{min-width:0}
+.scPanel pre{overflow-x:auto;padding:10px;background:var(--paper);font-size:14px}
+.askScore .choices{margin-bottom:22px}.askScore .alt{font-variant-numeric:tabular-nums}
+.scPanel h1{overflow-wrap:anywhere}.witness .example span{display:inline-block}
+.tree>a{font-size:14px}.tree strong{margin-top:15px}.tree a.on{font-weight:bold}
+article .scroll table td:first-child{font-variant-numeric:tabular-nums}
+#findings math{font-family:"Cambria Math",math}
+@media(max-width:570px){.result{grid-template-columns:1fr}.line input{width:0;flex-grow:1}.askScore{margin-bottom:10px}.witness{padding:15px}.result b{font-size:23px}.scoreList .alt{font-size:14px}.check td:first-child{white-space:nowrap}}
+.choice{border-top:1px solid var(--light);padding:16px 0}.choice .minor{margin-bottom:6px}.choice .minor b{color:var(--a)}.choice .extra{margin:6px 0 0;font-size:14px}.pickArea .search select{max-width:100%}.pickArea .search button[aria-pressed=true]{color:white;background:var(--a)}
+.dist{margin:15px 0;padding:17px 20px;background:#fbfcf9;border-left:3px solid var(--a);overflow-wrap:anywhere}.dist h3{margin:0 0 7px}.dist label{font-size:14px}.dist input{width:100%;accent-color:var(--a);min-height:24px;padding:0;cursor:pointer}.meter{height:6px;border-radius:4px;background:#e0e8e1;overflow:hidden;margin:.5em 0}.meter i{display:block;background:var(--a);height:100%;border-radius:4px}.kindRow{margin:0 0 18px;padding:8px 0;border-bottom:1px solid var(--light);font-size:15px}.kindRow p{margin:4px 0}.result b,.kindRow{overflow-wrap:anywhere}.result>div{min-width:0}
+.turnplot .drawctrl{margin-top:10px}
+.turnplot .markers{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.turnplot .pfig{display:flex;overflow:hidden;border-radius:5px;margin:14px 0 9px;height:22px;position:relative;background:#e6ece8}
+.turnplot .pfig i{height:100%}
+.turnplot .pfig:after{position:absolute;top:0;height:100%;left:50%;width:2px;margin-left:-1px;background:white;content:"";box-shadow:0 0 0 1px #18304233}
+.turnplot .infoRow{display:flex;justify-content:space-between;gap:3px;line-height:1.5;margin:6px 0 10px}
+.turnplot .infoRow span{font-size:14px;min-width:0}
+.turnplot .infoRow b{display:block;font-variant-numeric:tabular-nums;font-size:17px}
+.turnplot .infoRow small{display:block;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.turnplot .drawrates {margin-top:14px;text-align:center}
+.turnplot .drawrates b{font-size:23px}
+.turnplot .drawrates div+div{border-left:1px solid var(--light)}
+.turnplot .note{font-weight:600;font-size:15px;line-height:1.65;margin:8px 0 0}
+.turnplot .tag{display:inline-block;font-size:13px;padding:1px 6px;color:var(--a);background:#e1efe9;border-radius:4px;vertical-align:2px;margin-right:8px;font-weight:600}
+.turnplot .poolAxis{display:flex;justify-content:space-between;gap:5px;line-height:1.5;margin:0 0 6px;font-size:14px;font-variant-numeric:tabular-nums}
+.turnplot .poolAxis strong{font-size:17px}
+.turnplot .poolAxis span:last-child{text-align:right}
+.turnplot .poolAxis b{display:block}
+.turnplot .drawfoot em{font-style:normal;font-weight:bold;color:var(--a)}
+@media(max-width:520px){.turnplot .infoRow b{font-size:15px}.turnplot .infoRow span,.turnplot .infoRow small{font-size:12px}.turnplot .drawrates b{font-size:20px}.turnplot .drawrates span{font-size:12px}.turnplot .drawctrl select{width:149px}.turnplot .poolAxis strong{font-size:16px}.turnplot .markers button{font-size:13px;padding:4px 7px}.turnplot h3{line-height:1.6;font-size:17px}}
+.ticketFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:10px 24px;margin-top:14px;font-size:15px}
+.ticketFields b{font-variant-numeric:tabular-nums}
+.lottery .ticketFields input[type=range]{display:block;margin:5px 0 7px}
+.ticketBar{display:flex;gap:3px;margin:12px 0 3px;overflow:hidden;border-radius:5px}
+.ticketBar span{height:16px;background:#bac9c9;flex-basis:0}
+.ticketBar span:nth-child(2){background:#126959}
+.lottery .drawrates{text-align:center;margin-bottom:6px;border-top:0;line-height:1.45}
+.lottery .drawrates b{font-size:clamp(14px,2.4vw,20px);white-space:nowrap}
+.lottery .drawrates div:nth-child(2),.lotResult strong{color:#126959}
+.lotResult{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600;font-size:16px}
+.lotResult strong{font-size:25px;font-variant-numeric:tabular-nums}
+.lottery .line{gap:5px}
+@media(max-width:520px){.lottery button{font-size:13px;padding:4px 6px}.lottery .drawrates b{font-size:14px}}
+.drawtool{background:#f9faf5;border:1px solid var(--light);padding:18px;margin:20px 0;border-radius:10px;font-family:inherit}
+.drawtool h3{margin:0 0 10px;font-size:19px}.drawtool .drawctrl{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.drawctrl select,.drawctrl input{background:#fff;font:inherit;font-size:15px;min-width:0;max-width:100%;padding:7px;border-radius:5px}
+.drawctrl input{width:80px}.drawtool .drawctrl label{font-weight:600;font-size:14px}
+.drawtool input[type=range]{width:100%;margin:15px 0 4px;accent-color:var(--a);padding:0;cursor:pointer}
+.drawtool button{font-size:14px;padding:4px 11px}.drawtool button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:white}
+.drawtool .drawsummary{font-size:14px;color:var(--dim);margin:11px 0 9px}
+.drawrates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid var(--light);padding:12px 0;margin:0 0 14px}
+.drawrates span{font-size:14px;display:block;line-height:1.5}.drawrates b{display:block;font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums}
+.drawrates i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}
+.drawtool svg{width:100%;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}.drawtool .drawfoot{font-size:13px;line-height:1.65;margin:8px 0 0;color:var(--dim)}
+@media(max-width:520px){.drawtool{padding:13px 10px}.drawrates span{font-size:13px}.drawrates{gap:4px}.drawrates i{width:6px;height:6px}.drawctrl select,.drawctrl input{padding:5px}.drawctrl label{display:flex;flex-direction:column}.drawtool button{padding:4px 8px}}
+.shortlist{display:flex;flex-wrap:wrap;gap:3px 21px;align-items:baseline;padding:8px 0 3px}
+.shortlist b{font-size:17px;color:var(--a)}.shortlist a{font-size:14px}
+#nearby{margin:0 0 1.1em;background:var(--paper);border:1px solid var(--light);border-radius:8px;overflow:hidden}
+#nearby summary{cursor:pointer;padding:13px 17px;font-weight:bold;color:var(--a);font-size:16px}
+#nearby[open] summary{border-bottom:1px solid var(--light)}
+#nearby .inside{padding:14px 17px;font-size:14px}#nearby .line{gap:6px;margin-bottom:.6em}
+#nearby button{font-size:14px;padding:4px 10px}#nearby button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:white}
+#nearby .nf{display:grid;grid-template-columns:minmax(138px,1.3fr) 1.35fr 1fr;gap:12px;line-height:2.22;font-size:14px;font-variant-numeric:tabular-nums;padding:0 7px;align-items:center}
+#nearby .key{font-size:13px;color:var(--dim);border-bottom:1px solid var(--light);font-weight:bold}
+#nearby .key span:nth-child(2){color:var(--a)}#nearby .key span:nth-child(3){color:var(--rust)}
+#nearby .nf>span:not(:first-child){text-align:right;position:relative}
+#nearby .nf b{font-weight:normal;position:relative;padding-right:4px}
+#nearby .nf i{position:absolute;left:0;top:16%;height:68%;border-radius:2px;background:#cce6dc}
+#nearby .nf .exc i{background:#f5dcbf}
+#nearby .nf:not(.key)>span:not(:first-child){color:var(--ink)}
+#nearby a.nf:hover{background:#f4f6f1;text-decoration:none}
+#nearby a.nf:hover>span:first-child{text-decoration:underline}
+#nearby .nf.here{background:#f0f4ec;box-shadow:inset 3px 0 var(--a)}
+#nearby .nf.here b,#nearby .nf.here>span:first-child{font-weight:bold}
+#nearby .priceTag{color:var(--dim);font-size:13px;background:var(--bg);margin:5px 0;padding:3px 7px}
+#nearby p{margin:9px 0 0}
+@media(max-width:510px){#nearby .inside{padding:12px 10px}#nearby .nf{grid-template-columns:minmax(108px,1.6fr) 1.2fr 1fr;gap:4px;font-size:12px;line-height:2.5;padding:0 4px}#nearby summary{font-size:15px;padding:11px 12px}#nearby .key{font-size:12px}}
+.trade{background:var(--paper);border:1px solid var(--light);border-radius:8px;margin:.85em 0 1.25em;padding:17px 20px;font-size:15px;overflow-wrap:anywhere}
+.trade h3{margin-bottom:5px}.trade p{margin:3px 0 8px}
+.tradeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}
+.tradeGrid button{padding:8px 4px;line-height:1.55;font-size:14px}
+.tradeGrid button span,.tradeGrid button strong{display:block}
+.tradeGrid button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:white}
+.tradeGrid button:disabled{cursor:default;color:var(--dim);background:#f1f2ed;border-color:var(--light)}
+.tradePick{padding:10px 0 5px}.tradePick .extra,.pairlist .extra{margin:2px 0}
+.pairlist{border-top:1px solid var(--light);padding-top:9px;margin-top:11px}
+.pairlist>div{border-top:1px dashed var(--light);margin:8px 0;padding-top:8px}
+.pairlist>summary{cursor:pointer;font-weight:bold;color:var(--a)}
+.twins .twinrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;border:0;padding-top:2px}
+.twinrow>div{min-width:0;background:#f4f6ef;padding:13px 15px;border-radius:5px}
+.twinrow>div>b{font-size:14px;color:var(--a)}.twinrow p{margin:6px 0 9px}
+
+@media(max-width:540px){.tradeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.trade{padding:14px 13px}}
+.shares{margin:14px 0;padding:15px 20px;background:var(--paper);border:1px solid var(--light);border-radius:8px}.shares .line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}.shares a,.sharevalues{font-size:14px}.sharebar{display:flex;background:#b35426;border-radius:4px;overflow:hidden;height:10px;margin:13px 0 9px}.sharebar span{background:var(--a)}.sharevalues{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sharevalues b{display:block;color:var(--a);overflow-wrap:anywhere;font-size:16px;font-variant-numeric:tabular-nums}.sharevalues div+div{text-align:right}.sharevalues div+div b{color:var(--rust)}.sharevalues small{font-variant-numeric:tabular-nums;display:inline-block}
+@media(max-width:480px){.sharevalues small{display:block}.sharevalues{font-size:13px;line-height:1.55;gap:6px}.sharevalues b{font-size:14px}.shares{padding:11px}}
+.tree .tocGroup a{font-size:14px}.tree .sectionName{font-size:12px;color:var(--dim);font-weight:bold;margin:8px 0 3px 15px}.treeFind{width:100%;font-size:14px;margin:8px 0 3px}.tree [hidden]{display:none!important}.tree strong span{white-space:nowrap}.tree .noMatch{padding:18px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px}.steps a{background:#f3f6f2;border:1px solid var(--light);padding:10px 13px;display:flex;flex-direction:column;border-radius:6px;line-height:1.5;overflow-wrap:anywhere}
+.steps .dec{background:var(--wash);color:var(--rust);border-color:#efd5bd}.steps .eq{color:#655c43;background:#f4f0e6}.steps span,.steps small{font-size:13px}.steps b{font-size:18px}.directions h3{font-size:16px}
+.slope{margin:24px 0;border:1px solid var(--light);background:var(--paper);padding:clamp(12px,3.4vw,32px);border-radius:8px}
+#falls{display:grid;grid-template-columns:repeat(62,minmax(0,1fr));gap:1px;background:repeating-linear-gradient(0deg,#e8ece4,#e8ece4 1px,transparent 1px,transparent 41px);margin:18px 0 6px}
+#falls button{height:173px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;border-radius:1px;padding:0 1px 0;border:0;background:transparent}
+#falls button i{background:#c27850;border-radius:2px 2px 0 0;width:100%;display:block}
+#falls .up i{background:#1a866d}#falls button:is(:hover,.picked){background:#eadccb80}#falls .picked i{background:var(--rust)}#falls .up.picked i{background:var(--a)}#falls button.picked{border-top:3px solid var(--ink)}
+.axis,.sliderline,.changeLine{display:flex;justify-content:space-between;align-items:center;gap:10px}.axis{font-size:13px;color:var(--dim);margin:0 0 1.2em}.sliderline{gap:18px}.sliderline input{flex:1;min-width:70px;accent-color:var(--a);padding:0;cursor:pointer}.sliderline label{min-width:100px}
+.changeLine{border-top:1px solid var(--light);padding-top:18px;margin-top:18px;font-variant-numeric:tabular-nums}.changeLine b{display:block;font-size:clamp(16px,3vw,28px);line-height:1.3}.changeLine .mid{font-weight:700;font-size:clamp(15px,2.5vw,24px)}.changeLine .down{color:var(--rust)}.changeLine .up{color:var(--a)}.changeLine a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){.axis span:nth-child(2){display:none}#falls button{padding:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.changeLine{font-size:14px;gap:5px}.changeLine .mid{font-size:13px}.slope{padding:12px}.changeLine b{font-size:15px}}
+.inverse{max-width:1000px;margin:auto}.invLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4.8vw,58px);align-items:start}
+.invLayout .box{padding:20px 22px}.invLayout h2{margin:0 0 .5em;font-size:23px}.invLayout .line{gap:8px;flex-wrap:nowrap}.invLayout input{min-width:0;width:0;flex:1}.invLayout .choices{gap:6px}
+.invAnswer{border-top:1px solid var(--light);padding-top:16px;margin:18px 0 0}.invAnswer p{margin:.42em 0}.invAnswer a{text-decoration:underline;text-underline-offset:3px}.invAnswer b{font-variant-numeric:tabular-nums}.invAnswer h2{color:var(--a)}.invAnswer.gone h2{color:var(--rust)}
+.invMap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.invMap a{display:grid;place-items:center;min-height:33px;border-radius:4px;font:600 16px/1.3 Cambria,Georgia,serif}
+.invMap.long a{font-size:14px}.invKey{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;margin:10px 0}.invKey span{padding:1px 7px;border-radius:4px}
+.invLoop{background:#d7ece3;color:#11594b}.invFew{background:#f8dfc5;color:#82350f}.invNone{background:#e4e6e2;color:#555e5b}.invMap .invNone{text-decoration:line-through;text-decoration-color:#919994}.invMap .invFew{border-bottom:2px solid #c98a50}.invMap a:hover,.invMap a[aria-current]{outline:2px solid var(--ink);outline-offset:0;text-decoration:none}.invMap a[aria-current]{background:var(--ink);color:white}
+.invTools{display:flex;justify-content:space-between;align-items:center;gap:5px}.invTools h2{margin:0}.invTools button{font-size:14px;padding:4px 10px}.invTools button:disabled{opacity:.45;cursor:default}.invLayout .minor{line-height:1.7}.invLink{font-size:14px;margin:-5px 0 17px}
+@media(max-width:850px){.invLayout{display:block}.invLayout .box{margin:0 0 22px}.invMap a{min-height:37px}.invLayout h2{font-size:21px}}
+@media(max-width:570px){.invLayout .box{padding:15px}.invMap{gap:3px}.invMap a{font-size:15px;min-height:33px}.invMap.long a{font-size:12px}.invKey{font-size:12px}.invKey span{padding:2px 4px}.invTools h2{font-size:19px}.invTools button{font-size:13px;padding:5px 7px}.invLayout .line label{font-size:14px}.invLayout .choices .alt{font-size:14px;padding:3px 8px}nav{justify-content:space-between;gap:0 3px}nav a{font-size:clamp(11px,3.3vw,13px)}}
+.chartLead{position:relative;margin:17px 0 6px;background:#fffefa;cursor:crosshair;height:clamp(190px,26vw,260px);border-top:1px solid var(--light);border-bottom:1px solid var(--light)}.chartLead svg{width:100%;height:100%;display:block}.chartLead span{position:absolute;left:4px;font-size:12px;padding:0 4px;background:#fffefad9;color:var(--a);font-weight:700}.chartLead .leadHigh{top:0}.chartLead .leadLow{bottom:0;color:var(--rust)}.chartLead i{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink)}.chartLead b{position:absolute;display:block;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:100%;background:var(--ink);border:2px solid #fff}.leadKey{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.leadKey button,.leadPad button{font-size:14px;padding:4px 10px}.leadPad{justify-content:center;font-variant-numeric:tabular-nums}.leadPad b{min-width:142px;text-align:center;font:700 18px sans-serif}.leadPad a{text-decoration:underline;text-underline-offset:3px}#leadAt{display:block;width:100%;padding:0;accent-color:var(--a);margin:0 0 12px;cursor:pointer}#leadResult{padding-top:14px}#leadResult b{font-variant-numeric:tabular-nums}#leadJumps{gap:6px}#leadJumps button{font-size:14px}
+.treeTools{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:6px;color:var(--dim);font-size:13px}
+.treeTools label{cursor:pointer}.treeTools input{accent-color:var(--a);vertical-align:middle}
+.relatedReading{border-top:1px solid var(--light);padding-top:12px;margin-top:27px}.relatedReading summary{color:var(--a);font-weight:bold;cursor:pointer}
+.relatedReading ul{font-size:15px;margin-bottom:0}.relatedReading li{margin:6px 0}
+.codeTools{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--dim);font-family:var(--sans,system-ui)}
+.codeTools button{flex-shrink:0;margin-left:auto;color:var(--a);border:1px solid var(--light);background:transparent;font-size:13px;padding:4px 10px}
+.codeTools button:hover{border-color:var(--a)}.codeTools+pre{margin-top:5px}
+.codeTools .frag{color:var(--rust);font-weight:bold}.codeTools [role=status]:empty{display:none}
+.readingHome{margin:18px 0}.readingHome .choices{margin-top:10px}.scopeNote{line-height:1.75;color:var(--dim);font-size:14px}
+.related-item math{max-width:100%;overflow:auto}.related-item .topic,.related-item p{overflow-wrap:anywhere}
+@media(max-width:760px){.readingHome .choices a{flex:1 1 40%;text-align:center}.treeTools{font-size:14px}}
+@media screen and (max-width:560px){
+ header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
+ header nav a{text-align:center;font-size:14px;line-height:40px}
+ article .scroll table.homeSample{width:100%;font-size:14px}
+ article .scroll table.homeSample :is(td,th){min-width:0;padding:7px 4px}
+}
+.kicker{font-family:var(--sans);letter-spacing:.04em}h1,h2{letter-spacing:-.018em;line-height:1.27;text-wrap:balance}
+article{line-height:1.72}article h1{font-size:clamp(26px,2.6vw,37px)}article h2{line-height:1.32}article h3{line-height:1.42}
+article :where(p,td,li,h2,h3,h4),.tree :where(a,summary),.drawtool,.note{overflow-wrap:break-word}
+.tree a{line-height:1.48;padding-block:6px}.tree .dim{display:flex;gap:8px;flex-wrap:wrap}
+.tree .dim a{padding:4px 0;border:0}.drawrates div{min-width:0}.drawrates span{line-height:1.32}
+.related-item{grid-template-columns:minmax(10em,19%) minmax(0,1fr)}
+.related-item .meta .tag{white-space:normal}.search{align-items:center}select{max-width:100%}
+.search select{min-width:0}.catalog,.related-item,.invAnswer{overflow-wrap:anywhere}
+.invKey{flex-wrap:wrap}.treeTools{gap:6px}article th{white-space:normal}
+@media(max-width:1020px){header .brand span{display:none}nav{gap:13px}header .wrap{gap:5px}}
+@media(max-width:760px){article{line-height:1.67}article h1{font-size:26px}header .brand span{display:inline-block}.related-item .meta{flex-wrap:wrap}nav{gap:12px}}
+@media(max-width:560px){header nav{gap:0 4px;grid-template-columns:repeat(3,minmax(0,1fr))}header nav a{font-size:13px;white-space:nowrap}header .brand span{display:none}header .wrap{padding-top:12px}header .brand{font-size:clamp(17px,5.35vw,21px)}.choices select{max-width:100%}.drawrates span{font-size:13px}.invTools button{font-size:13px;padding-inline:9px}.invTools h2{font-size:16px}.codeTools{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="#home">Floored pairwise products<span>Research notes</span></a><nav id="nav" aria-label="Sections"></nav></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript for the interactive reader, or open README.md and the PDF in this folder.</noscript></main>
+<div class="wrap"><footer><span>Offline edition　 / 　Minimum sums and optimizer counts</span><span id="foot"></span></footer></div>
+<button id="toTop" onclick="window.scrollTo(0,0)" aria-label="Back to top" title="Back to top">↑</button>
+<script type="application/json" id="book">@@BOOK@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {pages,legacyTitles={},states,merged,scores,topics,archive,families:rawFamilies,layers,half:halfRaw,inverse,groupLimit,draws,pools}=JSON.parse($('book').textContent);
+const limit=10n**100n-1n;
+const titles=['Introduction and results','Bounds','Fixed dimension','Unrestricted dimension','Computations','Minimum sums and all optimizers','Counts on a plateau','The inverse problem','Asymptotics and sampling','Distinct values and exceptions','Counts with restricted values','Three and four terms','Earlier constructions and lemmas','Reproduction and archives'];
+const pagesById=new Map(pages.map(p=>[p[0],p]));
+const page=id=>pagesById.get(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=n=>n.toLocaleString('en-US');
+const link=(hash,text,cls='')=>`<a href="#${hash}" class="${cls}">${text}</a>`;
+const files={pdf:'floor-product-sums.pdf',reports:'lab/docs/report-index.json'};
+const src=(key,label)=>`<a href="${encodeURI(files[key]||page(key)[3])}" target="_blank" rel="noopener">${label} ↗</a>`;
+const chapter=(id,text,cls='')=>link('page/'+id,text||page(id)[2],cls);
+const tag=(s,w=false)=>`<span class="tag ${w?'warn':''}">${s}</span>`;
+const actions=html=>`<div class="choices">${html}</div>`;
+const box=(s,w=false)=>`<div class="note ${w?'warm':''}">${s}</div>`;
+const head=(k,t,p='')=>`<div class="kicker">${k}</div><h1>${t}</h1>${p?'<p class="intro">'+p+'</p>':''}`;
+const byScore=(n,l,cls='')=>link('score/'+n,l||'M = '+fmt(n),cls);
+const sectionCode=i=>['✦','01','02','03','04','I','II','III','IV','V','VI','VII','VIII','A'][i];
+const partsOfBook={
+ formula:'01　Minimum sum and existence',count:'02　Counts and inverse questions',individual:'03　Growth and records',
+ shape:'04　Structure of optimizers',one3:'05　Few distinct positive values',guide:'06　Random sampling',
+ th:'Minimum-sum formula',ld1:'Checking the leading terms',types:'Recovering all optimizers',
+ injections:'Adjacent counts',curve:'Growth of one and two branches',moments:'Totals, records and random optimizers',
+ cap2:'Extrema and frequency',twosparse:'Joint constraints',threegrow:'Exceptions with three values',joint8:'Uniform bounds',
+ twomany:'At most two values',threemany:'At most three values','threemany-sparse':'Restricted counts',e_many:'Fewest exceptions',
+ d34:'√3',d50four:'√5',d603four:'√6 and a uniform threshold',d70four:'√7'
+};
+const shortName={read:'The problem and reading guide',map3:'Guide by question',one3:'Uniqueness with at most three values',k3jump:'A factor of thousands in one step',k3record:'Records for K₃ and the next target'};
+function directory(id){
+ const current=page(id)[1];
+ const groups=titles.map((t,i)=>{
+    const items=pages.filter(p=>p[1]===i);
+    const links=items.map(p=>(partsOfBook[p[0]]?'<div class="sectionName">'+partsOfBook[p[0]]+'</div>':'')+chapter(p[0],shortName[p[0]]||p[2],p[0]===id?'on':'')).join('');
+    return (i===5?'<div class="treeBreak">Proofs in unrestricted dimension</div>':'')+
+      '<details class="tocGroup"'+(i===current?' open':'')+'><summary><strong><span>'+sectionCode(i)+'</span>'+t+'</strong><small>'+items.length+'</small></summary>'+links+'</details>';
+ }).join('');
+ return '<div class="kicker">Contents</div><input type="search" class="treeFind" placeholder="Search articles or filenames" aria-label="Search the research notes">'+
+   '<div class="treeTools"><label><input type="checkbox" class="treeText" checked> Full text</label><span aria-live="polite" class="treeCount">'+pages.length+' articles</span></div>'+groups+
+   '<div class="noMatch dim" hidden>No matches. Try a different term.</div><div class="dim">'+src('pdf','PDF guide')+chapter('lab','Reproduce')+'</div>';
+}
+const searchNorm=s=>s.replace(/[，,\s]/g,'').toLowerCase();
+const pageSearchTerms=id=>[page(id)[2],page(id)[3],legacyTitles[id]?legacyTitles[id]:''].join(' ');
+const texts=new Map(),incoming=new Map();
+for(const [from,kind,,,body] of pages){
+ if(kind===0||from==='map3'||kind===13)continue;
+ for(const m of body.matchAll(/href="#page\/([\w-]+)/g)){
+   if(from===m[1])continue;
+   if(!incoming.has(m[1]))incoming.set(m[1],new Set());
+   incoming.get(m[1]).add(from);
+ }
+}
+function articleText(id){
+ if(!texts.has(id)){
+   // Search TeX annotations and omit code blocks.
+   const plain=page(id)[4].replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/g,' ')
+     .replace(/<math\b[^>]*>[\s\S]*?<\/math>/g,formula=>
+       formula.match(/<annotation\b[^>]*>([\s\S]*?)<\/annotation>/)?.[1]||formula)
+     .replace(/<[^>]+>/g,' ');
+   texts.set(id,searchNorm(plain));
+ }
+ return texts.get(id);
+}
+function referencesTo(id){
+ const ids=[...(incoming.get(id)||[])];
+ if(!ids.length||id==='read')return '';
+ return '<details class="relatedReading"><summary>Cited by ('+ids.length+')</summary><ul>'+
+   ids.map(key=>'<li>'+chapter(key)+'　<small>'+titles[page(key)[1]]+'</small></li>').join('')+'</ul></details>';
+}
+function book(id){
+ const [,i,name,,body]=page(id);
+ const toc=directory(id);
+ return `<div class="split"><aside><div class="tree tucked">${toc}</div><details class="mobile"><summary>Contents and full-text search</summary><div class="tree">${toc}</div></details></aside><article id="paper"><div class="kicker chapter-start">${i?sectionCode(i)+'　/　'+titles[i]:'Introduction and results'}</div>${body}${referencesTo(id)}<div class="rule"></div><p class="dim">${src(id,'Markdown source')}　${link('home','Home')}　${chapter('audit','Proof guide')}　${chapter('lab','Reproduction')}　${link('goals','Open questions and results')}</p></article></div>`;
+}
+function mountSampling(){
+ const anchor=$('paper').querySelector('h2');
+ if(!anchor)return;
+ const labels=['Share with K₂(M) > 0','Target first','Pooled optimizers'],colors=['#126959','#a23920','#385eaa'];
+ anchor.insertAdjacentHTML('beforebegin',`<section class="drawtool" aria-label="Comparing two sampling schemes">
+ <h3>Among optimizers with at most three distinct positive values, what fraction use at most two?</h3>
+ <div class="drawctrl"><label>Range <select id="rangeX">${Object.keys(draws).map(x=>`<option value="${x}"${x==='1000000'?' selected':''}>1 ≤ M ≤ ${fmt(Number(x))}</option>`).join('')}</select></label>
+ <label>Limit on K₃(M) <input id="capA" type="number" min="1" step="1"></label></div>
+ <input id="chooseA" type="range" min="0" max="1000" step="1" aria-label="Maximum count per target with at most three distinct positive values">
+ <div class="line" id="caps"></div>
+ <p class="drawsummary" id="drawsummary"></p>
+ <div class="drawrates" aria-live="polite">${labels.map((s,i)=>`<div><span><i style="background:${colors[i]}"></i>${s}</span><b style="color:${colors[i]}" id="drawpct${i}"></b></div>`).join('')}</div>
+ <svg id="drawplot" role="img" aria-label="Three proportions as the count limit varies"></svg>
+ <p class="drawfoot">The horizontal axis gives the limit on K₃(M) and the vertical axis the proportion. Both are logarithmic. Select a point to move the vertical line to a new limit.</p>
+ <p class="drawfoot" id="drawinfo"></p>
+ </section>`);
+ const svg=$('drawplot'),slider=$('chooseA'),field=$('capA');
+ let rows,cap,max,ratios,box;
+ function paint(){
+    const W=Math.max(250,Math.round(svg.getBoundingClientRect().width)),H=W<430?196:222;
+    const [left,right,top,bot]=[45,W-15,14,H-28];
+    box=[left,right,W];
+    const xx=k=>left+Math.log(k)/Math.log(max)*(right-left);
+    const yy=p=>top+Math.log(1/p)/Math.log(200)*(bot-top);
+    const textAt=(x,y,label,align='middle')=>`<text x="${x}" y="${y}" fill="#526360" font-size="12" text-anchor="${align}">${label}</text>`;
+    const lx=v=>xx(v).toFixed(2),ly=v=>yy(v).toFixed(2);
+    let html='';
+    for(const y of [1,.3,.1,.03,.01,.005]){
+       html+=`<path d="M${left} ${ly(y)}H${right}" stroke="#d7e1da"/>`+textAt(left-6,yy(y)+4,y*100+'%','end');
+    }
+    let last=-60;
+    for(const k of [1,3,10,30,100,300,1000,max]){
+       if(k>max||xx(k)-last<34||k!==max&&right-xx(k)<45)continue;
+       html+=textAt(xx(k),H-7,fmt(k),k===max?'end':'middle');
+       last=xx(k);
+    }
+    html+=`<path d="M${lx(cap)} ${top-3}V${bot+2}" stroke="#4f6260" stroke-dasharray="3 4"/>`;
+    for(let i=0;i<3;i++){
+       const d=rows.map(([k,p],idx)=>(idx?'H'+lx(k)+'V':'M'+lx(k)+' ')+ly(p[i])).join('');
+       html+=`<path d="${d}" fill="none" stroke="${colors[i]}" stroke-width="2.1" stroke-linejoin="round"/><circle cx="${lx(cap)}" cy="${ly(ratios[i])}" r="4.2" fill="${colors[i]}" stroke="#fff" stroke-width="1.3"/>`;
+    }
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=html;
+ }
+ function pick(a){
+    cap=Math.max(1,Math.min(max,Math.round(a)||1));
+    field.value=cap;
+    slider.value=Math.round(1000*Math.log(cap)/Math.log(max));
+    slider.setAttribute('aria-valuetext','K₃(M) ≤ '+fmt(cap));
+    let k=rows.length-1;while(k>0&&rows[k][0]>cap)k--;
+    const [,p,n,u,e,g]=rows[k];
+    ratios=p;
+    $('drawsummary').textContent=`The ${fmt(n)} targets with 1 ≤ K₃(M) ≤ ${fmt(cap)} have ${fmt(e)} exact optimizers with at most three distinct positive values.`;
+    for(let i=0;i<3;i++)$('drawpct'+i).textContent=(100*p[i]).toFixed(2)+'%';
+    $('drawinfo').textContent=`Of these targets, ${fmt(u)} have K₂(M) > 0. Choosing a target uniformly, then one of its K₃(M) optimizers uniformly, gives the mean of K₂(M)/K₃(M). Choosing uniformly from the full pool gives ${fmt(g)} / ${fmt(e)}.`;
+    for(const b of $('caps').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.value)===cap));
+    paint();
+ }
+ function reset(){
+    let n=0,u=0,e=0,g=0,p=0;
+    rows=[];
+    for(const [k,v,y,x] of draws[$('rangeX').value]){
+       if(!k)continue;
+       n+=v;u+=y;e+=k*v;g+=x;p+=x/k;
+       rows.push([k,[u/n,p/n,g/e],n,u,e,g]);
+    }
+    max=rows[rows.length-1][0];field.max=max;
+    const choices=[1,3,11,32,100].filter(x=>x<max*.91);
+    $('caps').innerHTML=choices.concat(max).map(x=>`<button value="${x}">${x===max?'All':String(x)}</button>`).join('');
+    for(const b of $('caps').querySelectorAll('button'))b.onclick=()=>pick(Number(b.value));
+    pick(max);
+ }
+ field.onchange=()=>pick(Number(field.value));
+ field.onkeydown=e=>{if(e.key==='Enter')pick(Number(field.value))};
+ slider.oninput=()=>pick(Math.exp(Math.log(max)*Number(slider.value)/1000));
+ slider.onkeydown=e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+       e.preventDefault();pick(cap+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1));
+    }
+ };
+ svg.onclick=e=>{
+    const [l,r,w]=box,b=svg.getBoundingClientRect();
+    pick(Math.exp(Math.log(max)*((e.clientX-b.left)*w/b.width-l)/(r-l)));
+ };
+ $('rangeX').onchange=reset;
+ reset();
+ if(typeof ResizeObserver!=='undefined'){
+    const observer=new ResizeObserver(()=>{
+       if(!svg.isConnected){observer.disconnect();return}
+       if(box[2]!==Math.max(250,Math.round(svg.getBoundingClientRect().width)))paint();
+    });observer.observe(svg);
+ }
+}
+function mountTicketGame(){
+ const heading=[...$('paper').querySelectorAll('h2')].find(h=>h.textContent.includes('Sampling weights for three targets'));
+ if(!heading)return;
+ const rules=[...$('paper').querySelectorAll('p')].find(p=>p.textContent.startsWith('A constraint on weights'));
+ if(!rules)return;
+ rules.insertAdjacentHTML('afterend',`<section class="drawtool lottery" aria-label="Sampling weights for three targets">
+ <h3>Which weights maximize the chance of drawing a solution with at most two values?</h3>
+ <div class="line">
+ <button id="lotEven">Target first</button><button id="lotMix">Pooled optimizers</button><button id="lotOpt">Optimal weights</button></div>
+ <div class="ticketFields">${['K₃ from 1 to 2','K₃ from 2 to 4'].map((s,i)=>`<label>${s}, weight × <b id="lotFactor${i}"></b><input type="range" id="lot${i}" min="100" max="200" step="1" value="100" aria-label="${s}, weight ratio"></label>`).join('')}</div>
+ <div class="ticketBar" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div class="drawrates" aria-live="polite">${[8,2,17].map((s,i)=>`<div><span>M = ${s}${i===1?' · Qualifies':''}</span><b id="lotTickets${i}"></b></div>`).join('')}</div>
+ <div class="lotResult">Probability of at most two positive values <strong id="lotWin" aria-live="polite"></strong></div>
+ <p class="drawfoot" id="lotHint"></p></section>`);
+ const f=i=>Number($('lot'+i).value)/100;
+ function show(){
+    const x=f(0),y=f(1),w=[1,x,x*y],p=x/(1+x+x*y);
+    for(let i=0;i<2;i++){
+        $('lotFactor'+i).textContent=f(i).toFixed(2);
+        $('lot'+i).setAttribute('aria-valuetext',f(i).toFixed(2)+'×');
+    }
+    const bars=document.querySelectorAll('.ticketBar span');
+    for(let i=0;i<3;i++){
+        bars[i].style.flexGrow=w[i];$('lotTickets'+i).textContent='Weight '+Number(w[i].toFixed(4));
+    }
+    $('lotWin').textContent=(100*p).toFixed(2)+'%';
+    $('lotHint').textContent=x===2&&y===1?'Weights in the ratio 1 ∶ 2 ∶ 2 attain the maximum probability of 2/5.':p>1/3+1e-10?'Above 1/3. Increase the first ratio and decrease the second to raise the probability further.':'Only M = 2 qualifies. The green segment shows the probability of drawing this target.';
+    for(const [id,u,v] of [['lotEven',1,1],['lotMix',2,2],['lotOpt',2,1]])$(id).setAttribute('aria-pressed',String(x===u&&y===v));
+ }
+ const set=(x,y)=>{$('lot0').value=x;$('lot1').value=y;show()};
+ $('lotEven').onclick=()=>set(100,100);$('lotMix').onclick=()=>set(200,200);$('lotOpt').onclick=()=>set(200,100);
+ $('lot0').oninput=show;$('lot1').oninput=show;show();
+}
+function mountTurnover(){
+ const hs=$('paper').querySelectorAll('h2');
+ if(hs.length!==4)return;
+ hs[0].insertAdjacentHTML('beforebegin',`<section id="poolView" class="drawtool turnplot" aria-label="Counts and medians in the pooled sample">
+ <h3><span class="tag">Computed</span>Can raising the count limit lower the median?</h3>
+ <div class="markers" id="poolSamples"><button data-n="43">X = 43</button><button data-n="19672">X = 19,672</button><button data-n="1000000">X = 1,000,000</button></div>
+ <div class="drawctrl"><label>Range <select id="poolLimit">${Object.keys(pools).map(x=>`<option value="${x}">1 ≤ M ≤ ${fmt(+x)}</option>`).join('')}</select></label><label>Limit on K₃(M) <input type="number" min="1" id="poolCap" step="1"></label></div>
+ <input id="poolSlider" aria-label="Count limit for each target" type="range" min="1" step="1">
+ <div class="markers" id="poolChoices"></div>
+ <div aria-live="polite">
+ <p class="drawsummary" id="poolN"></p>
+ <div class="pfig" id="poolBar" aria-hidden="true"></div><div class="infoRow" id="poolLegend"></div>
+ <div class="drawrates"><div><span>Median K₃(M)</span><b id="medK"></b></div><div><span>Median exceptions</span><b id="medE"></b></div><div><span>Median largest entry</span><b id="medL"></b></div></div>
+ <p class="note" id="poolNote"></p></div>
+ <p class="drawfoot">The white line marks half of the sample. Counts grow fastest in A, then B, then C, as explained below. All retained optimizers have equal weight. For an even sample we use the lower of the two middle values.</p>
+ </section>`);
+ hs[3].insertAdjacentHTML('beforebegin',`<section id="poolLimitLaw" class="drawtool turnplot" aria-label="Limiting shares near a critical value">
+ <h3><span class="tag">Limit</span>Which class determines the median?</h3>
+ <div class="markers"><button id="flipFirst">First　C → B</button><button id="flipSecond">Second　B → A</button></div>
+ <div class="poolAxis"><span>Limit relative to the critical value</span><strong id="flipRatio"></strong></div>
+ <input id="flipSlider" type="range" min="60" max="140" step=".1" value="99" aria-label="Limit as a percentage of the critical value">
+ <div class="markers" id="flipQuick">${[80,99,100,101,120].map(n=>`<button value="${n}">${n}%</button>`).join('')}</div>
+ <div aria-live="polite"><div class="pfig" id="flipBar" aria-hidden="true"></div>
+ <div class="poolAxis" id="flipStats"></div><p class="note" id="flipNote"></p></div>
+ <p class="drawfoot">Hold the ratio between the limit and the critical value fixed. As X grows, the observed shares approach the values shown. White marks one half. At an exact tie, shares alone cannot determine the median.</p>
+ </section>`);
+ const labels=['A','B','C','Other'],colors=['#126959','#a44722','#385eaa','#687476'];
+ const field=$('poolCap'),slider=$('poolSlider'),limit=$('poolLimit');
+ const percent=p=>(100*p).toFixed(2)+'%';
+ const bar=(indices,p)=>indices.map((j,i)=>`<i style="width:${100*p[i]}%;background:${colors[j]}"></i>`).join('');
+ const root=(a,b)=>{const m=Math.sqrt(a),d=Math.sqrt(b);if(Number.isInteger(m))return b===1?String(m):(m===1?'1':String(m))+'/√'+b;return b===1?'√'+a:(Number.isInteger(d)?'√'+a+'/'+d:'√('+a+'/'+b+')')};
+ let rows,max;
+ function choose(n){
+    const a=Math.max(1,Math.min(max,Math.round(n)||1));slider.value=a;field.value=a;
+    let j=rows.length-1;while(j&&rows[j][0]>a)j--;
+    const r=rows[j],q=r.slice(1,5),total=q.reduce((a,b)=>a+b,0),p=q.map(x=>x/total);
+    $('poolN').textContent='Total of '+fmt(total)+' optimizers. Counts and shares by class are shown below.';
+    $('poolBar').innerHTML=bar([0,1,2,3],p);
+    $('poolLegend').innerHTML=labels.map((x,i)=>`<span style="color:${colors[i]}">${x}<b>${percent(p[i])}</b><small>${fmt(q[i])}</small></span>`).join('');
+    $('medK').textContent=fmt(r[5]);$('medE').textContent=fmt(r[6]);$('medL').textContent=root(r[7],r[8]);
+    const x=Number(limit.value),i=p.findIndex(y=>y>.5);
+    let note=i<0?'No class holds a majority.':labels[i]+' holds a majority.';
+    if(x===43&&a<=2)note=a===1?'In 13 optimizers the largest coordinate is at most √3. That is less than half.':'In 28 optimizers the largest coordinate is at most √3. That is more than half, so the median falls from 2 to √3.';
+    if(x===19672&&(a===67||a===68))note=a===67?'There are 163,575 optimizers with at most 11 exceptions, three short of half the sample.':'There are 164,917 optimizers with at most 11 exceptions, 13 above half. The median falls from 12 to 11.';
+    $('poolNote').textContent=note;
+    for(const b of $('poolChoices').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.value)===a));
+ }
+ function reset(){
+    const x=Number(limit.value);rows=pools[x];max=rows[rows.length-1][0];slider.max=max;field.max=max;
+    const choices=x===43?[1,2,3]:x===19672?[66,67,68,69]:x===1000000?[5,16,44,80,129,153]:[1,3,5,20,80];
+    $('poolChoices').innerHTML=choices.filter(k=>k<max).concat(max).map(k=>`<button value="${k}">${k===max?'All':String(k)}</button>`).join('');
+    for(const b of $('poolChoices').querySelectorAll('button'))b.onclick=()=>choose(+b.value);
+    for(const b of $('poolSamples').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.n===x));
+    choose(x===43?1:x===19672?67:x===1000000?5:max);
+ }
+ for(const b of $('poolSamples').querySelectorAll('button'))b.onclick=()=>{limit.value=b.dataset.n;reset()};
+ slider.oninput=()=>choose(+slider.value);field.onchange=()=>choose(+field.value);
+ field.onkeydown=e=>{if(e.key==='Enter')choose(+field.value)};
+ limit.onchange=reset;limit.value='19672';reset();
+ let stage=2;
+ function flip(){
+    const v=+$('flipSlider').value,t=v/100,r=t**(stage===1?7/3:2),f=[1/(1+r),r/(1+r)],idx=stage===1?[2,1]:[1,0];
+    $('flipFirst').setAttribute('aria-pressed',String(stage===1));$('flipSecond').setAttribute('aria-pressed',String(stage===2));
+    for(const b of $('flipQuick').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.value===v));
+    $('flipRatio').textContent=v+'%';$('flipSlider').setAttribute('aria-valuetext',v+'%');
+    $('flipBar').innerHTML=bar(idx,f);
+    $('flipStats').innerHTML=idx.map((j,i)=>`<span style="color:${colors[j]}">Class ${labels[j]}<strong> ${percent(f[i])}</strong></span>`).join('');
+    const k=stage===1?[' Exceptions have order X^(1/4) and the largest entry has order X^(1/8).',' Exceptions have order X^(3/7) and the largest entry has order X^(3/28).']:[' Exceptions have order X^(1/2) and the largest entry has order X^(1/8).',' Exceptions have order X^(7/16) and the largest entry is bounded.'];
+    $('flipNote').textContent=v===100?'The classes are tied. A finer comparison is needed.':labels[idx[v<100?0:1]]+' determines the median.'+k[v<100?0:1];
+ }
+ $('flipFirst').onclick=()=>{stage=1;flip()};$('flipSecond').onclick=()=>{stage=2;flip()};
+ $('flipSlider').oninput=flip;for(const b of $('flipQuick').querySelectorAll('button'))b.onclick=()=>{$('flipSlider').value=b.value;flip()};flip();
+}
+function prepareCode(pre){
+ const languages={python:'Python',py:'Python',powershell:'PowerShell',javascript:'JavaScript',sh:'Shell'};
+ const language=languages[Array.from(pre.classList).find(k=>Object.hasOwn(languages,k))];
+ const fragment=pre.classList.contains('fragment');
+ const value=pre.textContent,lines=value.trimEnd().split('\n').length;
+ if(lines>=16){
+   const fold=document.createElement('details');fold.className='extra';
+   const summary=document.createElement('summary');
+   summary.textContent=(language?'Show '+language+(fragment?' fragment':' code'):'Show text')+' ('+lines+' lines)';
+   fold.append(summary);pre.before(fold);fold.append(pre);
+ }
+ if(!language)return;
+ const bar=document.createElement('div');bar.className='codeTools';
+ const label=document.createElement('span');label.textContent=language+(fragment?' · insert this fragment as directed in the text':'');
+ if(fragment)label.className='frag';
+ const message=document.createElement('span');message.setAttribute('role','status');
+ const button=document.createElement('button');button.type='button';button.textContent=fragment?'Copy fragment':'Copy code';
+ button.onclick=async()=>{
+   try{await navigator.clipboard.writeText(value);message.textContent='Copied'}
+   catch{
+     const selection=window.getSelection(),range=document.createRange();
+     range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range);
+     message.textContent='Selected. Copy manually.';
+   }
+ };
+ bar.append(label,message,button);pre.before(bar);
+}
+function mountThree(anchor){
+ if(!anchor)return;
+ anchor.insertAdjacentHTML('afterend',`<section class="seven readingHome" aria-label="Three numbers with sum four">
+ <strong>For n = 3 and t = 4, do equal coordinates maximize Φ(x)?</strong>
+ <p>Try a lattice of step 1/3. Set x = (a, b, 12 − a − b) / 3. The third coordinate adjusts as you move the first two, keeping T(x) = 4.</p>
+ <div class="adjust">
+ <label for="trialA">a = <span id="trialShowA">4</span><input type="range" id="trialA" min="0" max="12" step="1" value="4"></label>
+ <label for="trialB">b = <span id="trialShowB">4</span><input type="range" id="trialB" min="0" max="8" step="1" value="4"></label>
+ </div>
+ <div id="trialBars" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div id="trialResult" aria-live="polite" aria-atomic="true"></div>
+ <div class="choices"><button type="button" id="trialReset">Equal coordinates</button><button type="button" id="trialExample">Try another vector</button></div>
+ <details id="trialBound"><summary>Find F₃(4) and prove it</summary>
+ <p>Every feasible real vector satisfies Φ(x) ≤ (3 − 1) × 4² / (2 × 3) = 16/3. The left side is an integer, so Φ(x) ≤ 5. The vector (2, 1, 1) gives 2 + 2 + 1 = 5. Thus F₃(4) = 5.</p><p>The maximum remains 5 if we allow T(x) ≤ 4. Adding the shortfall to any one coordinate cannot decrease Φ(x).</p></details>
+ </section>`);
+ const first=$('trialA'),second=$('trialB');
+ function show(){
+   const a=Number(first.value);
+   second.max=String(12-a);
+   const b=Number(second.value),c=12-a-b;
+   $('trialShowA').textContent=a;$('trialShowB').textContent=b;
+   const parts=[a,b,c],products=[a*b,a*c,b*c];
+   const floors=products.map(p=>Math.floor(p/9)),sum=floors.reduce((s,r)=>s+r,0);
+   const labels=parts.map(p=>p%3?p+'/3':p/3);
+   for(const [i,bar] of Array.from($('trialBars').children).entries())bar.style.flexGrow=parts[i];
+   const message=sum>3?'This beats the value 3 at equal coordinates.':sum===3?'The same value as at equal coordinates.':'Below the value 3 at equal coordinates.';
+   $('trialResult').innerHTML=`<p>x = (${labels.join(', ')})</p>
+   <p>Φ(x) = ${products.map(p=>'⌊'+p+'/9⌋').join(' + ')} = ${floors.join(' + ')} = <strong>${sum}</strong>.</p><p>${message}</p>`;
+ }
+ first.oninput=second.oninput=show;
+ const select=(a,b)=>{first.value=a;second.max=String(12-a);second.value=b;show()};
+ $('trialReset').onclick=()=>{select(4,4);$('trialBound').open=false};
+ $('trialExample').onclick=()=>select(6,3);
+ show();
+}
+function firstPeakCounterexample(all,strict){
+ let firstMixed;
+ for(let m=1;m<=38;m++){
+   // Include exact optimizers at every target from m through the right endpoint of this plateau.
+   const solutions=[];
+   for(let j=m;scores[j]?.[0]===scores[m][0];j++){
+     for(const [q,d] of scores[j][2]){
+       // Numerators are in descending order so the largest coordinate is q[0]/√d.
+       const delta=BigInt(q[0])**2n-4n*BigInt(d);
+       solutions.push({q,d,j,delta,ok:strict?delta<0n:delta<=0n});
+     }
+   }
+   const bad=solutions.find(x=>!x.ok),good=solutions.find(x=>x.ok);
+   if(!bad)continue;
+   if(all||!good)return {m,bad,good,firstMixed,unique:solutions.length===1};
+   if(!firstMixed)firstMixed=m;
+ }
+}
+function mountConjecture(anchor){
+ if(!anchor)return;
+ anchor.insertAdjacentHTML('afterend',`<details class="seven extra readingHome">
+ <summary>Test a conjecture</summary>
+ <p>Does the statement hold for every positive integer M? Choose the quantifier and the inequality, then test from M = 1.</p>
+ <form id="peakGuess" class="choices">
+ <select id="peakWho" aria-label="Quantifier"><option value="all">Every optimizer</option><option value="one">At least one optimizer</option></select>
+ <label>has <select id="peakBound" aria-label="Bound on the largest coordinate"><option value="lt">largest coordinate &lt; 2</option><option value="le">largest coordinate ≤ 2</option></select></label>
+ <button class="primary" type="submit">First counterexample</button>
+ </form>
+ <div id="peakResult" role="status" aria-atomic="true"></div></details>`);
+ const form=$('peakGuess'),out=$('peakResult');
+ const vector=({q,d})=>isqrt(BigInt(d))**2n===BigInt(d)||q.every(p=>p===q[0])?
+   '('+q.map(p=>unitLabel(p,d)).join(', ')+')':'('+q.join(', ')+') / √'+d;
+ form.onchange=()=>{out.textContent=''};
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const hit=firstPeakCounterexample($('peakWho').value==='all',$('peakBound').value==='lt');
+   if(!hit){out.textContent='No counterexample through M = 38.';return}
+   const {m,bad,good,firstMixed,unique}=hit;
+   const peak=bad.delta===0n?'exactly 2':`${unitLabel(bad.q[0],bad.d)} > 2 since ${bad.q[0]}² > 4 × ${bad.d}`;
+   const why=good?
+     `This disproves “every.” Yet ${vector(good)} has largest coordinate ${unitLabel(good.q[0],good.d)}. It gives Φ = ${good.j} > ${m} at the same sum of ${scores[m][0]}. Try replacing “every” with “at least one.”`:
+     `At M = ${firstMixed} a different optimizer still satisfies the bound. At M = ${m}, ${unique?'this optimizer is unique up to permutation and zeros.':'every optimizer violates the bound.'} Even “at least one” fails.`;
+   out.innerHTML=`<p class="totals"><strong>The first counterexample is ${link('score/'+m+'/more','M = '+m)}.</strong>
+   For x = ${vector(bad)}, we have T(x) = g(${m}) = ${scores[m][0]} and Φ(x) = ${bad.j}. The largest coordinate is ${peak}.</p>
+   <p>${why}</p><p class="minor">The search includes all values of Φ from M through the right endpoint of the plateau. ${chapter('small','Why is the list complete?')}</p>`;
+ };
+}
+function mountSeven(){
+ const anchor=$('paper').querySelector('h2');
+ if(!anchor)return;
+ anchor.insertAdjacentHTML('beforebegin',`<section class="seven" aria-label="Floored products in seven dimensions">
+ <strong>Fix T(x) = 7√m and vary the last two coordinates</strong>
+ <div class="adjust">
+ <label for="sevenBase">Integer m = <span id="sevenM"></span><input type="range" id="sevenBase" min="1" max="100" value="4"></label>
+ <label for="sevenMove">Numerator shift h = <span id="sevenH"></span><input type="range" id="sevenMove" min="0" max="3" value="1"></label>
+ </div>
+ <div id="sevenBars" class="pairs" aria-hidden="true"></div>
+ <div id="sevenResult" aria-live="polite" aria-atomic="true"></div>
+ </section>`);
+ const base=$('sevenBase'),move=$('sevenMove');
+ function update(){
+   const m=Number(base.value),root=Math.floor(Math.sqrt(m));
+   move.max=String(Math.min(m,root+1));
+   const h=Number(move.value),parts=[m,m,m,m,m,m-h,m+h];
+   $('sevenM').textContent=m;$('sevenH').textContent=h;
+   const last=Math.floor((m-h)*(m+h)/m),score=20*m+last;
+   const money=root*root===m?String(7*root):'7√'+m;
+   $('sevenBars').innerHTML=parts.map(p=>`<span><i style="height:${40*p/m}px"></i>${p}</span>`).join('');
+   const message=h===0?'All seven coordinates are equal. The maximum F₇(7√m) = 21m is attained.':h<=root?
+    `Here Φ(x) = 21m − 1. Every integer h from 1 to ${root} gives this value with the same T(x), yielding ${root} such vectors.`:
+    `Here h² > m, so Φ(x) falls short of 21m by ${21*m-score}.`;
+   $('sevenResult').innerHTML=`<p>The seven numerators are ${parts.join(', ')}, all divided by √${m}. T(x) = <b>${money}</b>.</p>
+   <p>Pairs within the first five terms contribute ${10*m}. Their pairs with the last two also contribute ${10*m}. The final pair contributes ⌊${m-h} × ${m+h} / ${m}⌋ = ${last}.</p>
+   <p class="totals"><strong>Φ(x) = ${score}.</strong> ${message}</p>`;
+ }
+ base.oninput=move.oninput=update;
+ update();
+}
+function prepareArticle(id){
+ if(id==='seven')mountSeven();
+ if(id==='turnover')mountTurnover();
+ if(id==='draw'){mountSampling();mountTicketGame()}
+ for(const field of document.querySelectorAll('.treeFind')){
+   const tree=field.closest('.tree'),text=tree.querySelector('.treeText');
+   function filterTree(){
+     const key=searchNorm(field.value);
+     let found=0;
+     for(const group of tree.querySelectorAll('.tocGroup')){
+       let n=0;
+       for(const a of group.querySelectorAll('a')){
+         const target=a.getAttribute('href').split('/')[1];
+         const ok=searchNorm(a.textContent+pageSearchTerms(target)).includes(key)||
+           (text.checked&&articleText(target).includes(key));
+         a.hidden=!ok;
+         if(ok)n++;
+       }
+       for(const label of group.querySelectorAll('.sectionName'))label.hidden=!!key;
+       if(key){
+          if(group.dataset.wasOpen===undefined)group.dataset.wasOpen=group.open?'1':'0';
+          group.open=!!n;
+       }else if(group.dataset.wasOpen!==undefined){
+          group.open=group.dataset.wasOpen==='1';delete group.dataset.wasOpen;
+       }
+       group.querySelector('summary small').textContent=n;
+       group.hidden=!n;
+       found+=n;
+     }
+     tree.querySelector('.treeBreak').hidden=!!key;
+     tree.querySelector('.noMatch').hidden=!!found;
+     tree.querySelector('.treeCount').textContent=found+(found===1?' article':' articles');
+   }
+   field.addEventListener('input',filterTree);
+   text.addEventListener('change',filterTree);
+ }
+ const article=$('paper');
+ for(const formula of article.querySelectorAll('math')){
+   const block=formula.getAttribute('display')==='block';
+   if(!block&&formula.querySelector('annotation')?.textContent.length<24)continue;
+   const wrapper=document.createElement('span');wrapper.className=block?'mathWide':'mathInline';
+   formula.before(wrapper);wrapper.append(formula);
+ }
+ for(const table of article.querySelectorAll('table')){
+   const wrapper=document.createElement('div');wrapper.className='scroll';
+   table.before(wrapper);wrapper.appendChild(table);
+ }
+ for(const pre of article.querySelectorAll('pre'))prepareCode(pre);
+ const jump=document.createElement('div');jump.className='shortcuts';
+ let number=0,subnumber=0,subnav;
+ const hasParts=Object.values(merged).some(([key])=>key===id);
+ for(const h of article.querySelectorAll('h2,h3')){
+   const main=h.tagName==='H2';
+   if(main){
+     number++;subnumber=0;
+     if(hasParts){
+       subnav=document.createElement('div');subnav.className='shortcuts';subnav.hidden=true;
+       h.after(subnav);
+     }
+   }else if(!subnav)continue;
+   else subnumber++;
+   h.id='section-'+number+(main?'':'-'+subnumber);
+   const a=document.createElement('a');a.href='#page/'+id+'/s'+number+(main?'':'/t'+subnumber);
+   const title=h.cloneNode(true);title.querySelectorAll("annotation").forEach(el=>el.remove());a.textContent=title.textContent;
+   if(main)jump.appendChild(a);
+   else{subnav.appendChild(a);if(subnumber===2)subnav.hidden=false}
+ }
+ const first=article.querySelector('h1');
+ if(number>1&&id!=='read')first.after(jump);
+ if(id==='read'){
+   const [firstTable,secondTable]=article.querySelectorAll('table');
+   for(const table of [firstTable,secondTable])table?.classList.add('homeSample');
+   const firstBlock=firstTable?.closest('.scroll'),question=firstBlock?.nextElementSibling;
+   mountThree(question?.matches('p')?question:firstBlock);
+   mountConjecture(secondTable?.closest('.scroll'));
+ }
+}
+function goalsPage(){
+ return `<div class="center">${head('Research index','Results and open questions','Filter by scope and status. Each entry links to a proof, counterexample or open question.')}
+ <details class="extra"><summary>Where to start and what the symbols mean</summary>
+ <p>Look for counts that occur exactly three times, try to complete a residue class for d = 7, or ask which consecutive targets have equal minimum sums in dimension seven. ${link('page/progress/s1','Three problems and what would settle them')}</p>
+ <p>T(x) is the sum of the coordinates and Φ(x) the sum of their floored pairwise products. In unrestricted dimension, g(M) is the minimum T(x) subject to Φ(x) ≥ M. An exact optimizer satisfies T(x) = g(M) and Φ(x) = M. N(M) counts such vectors up to permutations and zeros. μ(r) counts positive integers M with N(M) = r.</p>
+ <p>Kᵣ(M) counts exact optimizers with at most r distinct positive values. Remove every copy of a most frequent positive value. The remaining positive coordinates are exceptions. The minimum number of exceptions is E(M), or Rᵣ(M) when we allow at most r values. For the deficit h and typical size H(X), see ${link('page/progress/s2','open questions on restricted values')}.</p></details>
+ <div class="search"><select id="scope" aria-label="Filter by scope"><option value="">All scopes</option><option>Unrestricted dimension</option><option>Fixed dimension</option><option>Integer sum bound</option><option>Fixed lattice</option></select><select id="state" aria-label="Filter by status"><option value="">All statuses</option><option value="open">Open and conjectured</option>${states.map(s=>'<option>'+s+'</option>').join('')}</select><input id="ask" aria-label="Filter by question" placeholder="Search targets or keywords…"><button id="reset">Reset</button></div><div id="findings"></div>${actions(chapter('progress','Full results table','alt')+chapter('method','Notation and conventions','alt'))}</div>`;
+}
+let goals;
+function filterGoals(){
+ if(!goals){
+   const tmp=document.createElement('div');tmp.innerHTML=page('progress')[4];
+   goals=[...tmp.querySelectorAll('tbody tr')].map(tr=>[...tr.querySelectorAll('td')].map(td=>td.innerHTML));
+ }
+ const norm=t=>t.replace(/[，,\s]/g,'').toLowerCase();
+ const term=norm($('ask').value),state=$('state').value,scope=$('scope').value;
+ const rows=goals.filter(r=>{
+   const area=r[1];
+   const wanted=state==='open'?['Open','Conjecture'].includes(r[0]):(!state||r[0]===state);
+   return (!scope||area===scope)&&wanted&&norm(r.join(' ').replace(/<[^>]*>/g,'')).includes(term);
+ });
+ $('findings').innerHTML=`<p class="dim">Showing ${rows.length} of ${goals.length} entries. Proofs, including computer-assisted ones, cover the stated range. Finite checks report only the intervals tested. Conditional results require additional hypotheses.</p>`+rows.map(([s,r,q,b,k])=>`<div class="related-item"><div class="meta"><b>${r}</b><small>${tag(s,!['Proved','Computer-assisted'].includes(s))}</small></div><div><div class="topic">${q}</div><p>${b}</p>${k} →</div></div>`).join('');
+}
+// The coordinate sum is stored as a sum of integer multiples of √r/420.
+// Exact equality is tested on the coefficients. Only final labels use strings.
+const isqrt = a => {
+ if(a<0n)throw Error('Square root of a negative number');
+ if(a<2n)return a;
+ let x=1n<<BigInt(Math.ceil(a.toString(2).length/2));
+ for(;;){let y=(x+a/x)/2n;if(y>=x)return x;x=y}
+};
+function rootPart(p,d){
+ let k=1;
+ for(let i=2;i*i<=d;i++)if(d%(i*i)===0)k=i;
+ const r=d/(k*k),q=BigInt(r*k);
+ if(420n%q)throw Error('Unknown square-root denominator');
+ return [r,BigInt(p)*(420n/q)];
+}
+function budget(groups){
+ const terms=new Map();
+ for(const [p,d,n] of groups){
+    if(!n||!p)continue;
+    const [r,v]=rootPart(p,d);
+    terms.set(r,(terms.get(r)||0n)+v*BigInt(n));
+ }
+ return [...terms].sort((a,b)=>a[0]-b[0]);
+}
+function rational(n,d){
+ let a=n,b=d;
+ while(b){[a,b]=[b,a%b]}
+ return [n/a,d/a];
+}
+function costLabel(terms){
+ return terms.map(([r,c])=>{
+    const [a,b]=rational(c,420n);
+    if(r===1)return fmt(a)+(b>1n?'/'+b:'');
+    if(b===1n)return (a===1n?'':fmt(a))+'√'+r;
+    if(c*BigInt(r)%420n===0n)return fmt(c*BigInt(r)/420n)+'/√'+r;
+    return (a===1n?'':fmt(a))+'√'+r+'/'+b;
+ }).join(' + ')||'0';
+}
+const radicals=new Map();
+function signCost(a,b){
+ const diff=new Map(a);
+ for(const [r,c] of b)diff.set(r,(diff.get(r)||0n)-c);
+ let terms=[...diff].filter(([r,c])=>c!==0n);
+ if(terms.length===0)return 0;
+ let prec=96n;
+ for(;;){
+    let low=0n,high=0n;
+    for(const [r,c] of terms){
+       let key=r+'/'+prec;
+       if(!radicals.has(key))radicals.set(key,isqrt(BigInt(r)<<(prec*2n)));
+       const t=radicals.get(key)*c;
+       low+=t+(c<0n?c:0n);high+=t+(c>0n?c:0n);
+    }
+    if(low>0n||high<0n)return low>0n?1:-1;
+    prec*=2n;
+ }
+}
+function groupsOf(items){
+ const out=new Map();
+ for(const [p,d,k] of items){
+    if(!k||!p)continue;
+    const key=p+'/'+d;
+    const a=out.get(key)||[BigInt(p),d,0n];
+    a[2]+=BigInt(k);out.set(key,a);
+ }
+ return Array.from(out.values());
+}
+const families=rawFamilies.map(([a,b,c,x,y],i)=>({
+ a:BigInt(a),b:BigInt(b),c:BigInt(c),x,i,
+ tail:groupsOf(y.map(([p,d])=>[p,d,1]))
+}));
+function option(f,n){
+ const groups=groupsOf([[...f.x,n],...f.tail]);
+ return {i:f.i,n,score:f.a*n*(n-1n)/2n+f.b*n+f.c,groups,terms:budget(groups)};
+}
+function findRecord(m){
+ const offers=[];
+ let best=null;
+ for(const f of families){
+    let n=0n;
+    if(f.c<m){
+       if(!f.a)continue;
+       const t=f.a-2n*f.b;
+       n=(t+isqrt(t*t+8n*f.a*(m-f.c)))/(2n*f.a);
+       if(f.a*n*(n-1n)/2n+f.b*n+f.c<m)n++;
+    }
+    const o=option(f,n);offers.push(o);
+    const z=best?signCost(o.terms,best.terms):-1;
+    if(z<0||(z===0&&o.score>best.score))best=o;
+ }
+ let prev=0n;
+ for(const o of offers){
+    const f=families[o.i];
+    for(let n=o.n-1n;n>=0n;n--){
+       const a=option(f,n);
+       if(a.score<=prev)break;
+       if(signCost(a.terms,best.terms)<0){prev=a.score;break}
+    }
+ }
+ if(m>213n&&prev<213n&&signCost(option(families[52],0n).terms,best.terms)<0)prev=213n;
+ const [d,c]=best.terms[0], p=BigInt(d)*c;
+ const grid=best.terms.length===1&&[1,2,3,5,6,7].includes(d)&&p%420n===0n;
+ if(!(prev<m&&m<=best.score))throw Error('Incorrect plateau for g');
+ return {...best,start:prev+1n,end:best.score,d:grid?d:0,p:grid?p/420n:0n,cost:costLabel(best.terms)};
+}
+function H(d,p){
+ const k=BigInt(d), n=p/k;
+ return k*n*(n-1n)/2n+n*(p%k);
+}
+function pack(d,...arr){return groupsOf(arr.map(([x,n])=>[x,d,n]))}
+function exactVector(m,r){
+ if(m===8n)return pack(6,[4,1],[3,2],[2,1]);
+ if(m===17n)return pack(12,[6,1],[4,3],[3,2]);
+ if(m===31n)return pack(20,[8,2],[5,4],[4,1]);
+ if(!r.d)return m===r.end?r.groups:null;
+ const {d,p}=r,D=BigInt(d),n=p/D,j=p%D,h=H(d,p)-m;
+ if(d===1)return 2n*h<=p?pack(1,[2,h],[1,p-2n*h]):pack(4,[4,p-h-1n],[2,2n*h-p+1n],[1,2]);
+ if(h<0n)return m===r.end?r.groups:pack(d,[d,n-1n],[3,1],[d-3,1]);
+ if(d===2||d===3){
+    if(d===2){
+       const a=j?isqrt(h):(1n+isqrt(1n+4n*h))/2n,u=2n*a+j;
+       if(H(2,u)===h&&u<=p)return pack(2,[2,(p-u)/2n],[1,u]);
+    }else if(h<10000000n){
+       const bound=6n+isqrt(36n+24n*h);
+       for(let u=j;u<=p&&u<=bound;u+=3n){
+          const z=H(3,u)-h;if(z<0n)continue;
+          const c=z?(1n+isqrt(1n+8n*z))/2n:0n;
+          if(c*(c-1n)===2n*z&&2n*c<=u)return pack(3,[3,(p-u)/3n],[2,c],[1,u-2n*c]);
+       }
+    }
+    let lo=0n,hi=n+1n;
+    while(hi-lo>1n){
+       const a=(lo+hi)/2n;
+       if(H(d,D*a+j)<=h)lo=a;else hi=a;
+    }
+    const u=D*lo+j,v=h-H(d,u);
+    return pack(d,[1,u-v],[d+1,v],[d,n-lo-v]);
+ }
+ let lo=-1n,hi=n;
+ while(hi-lo>1n){
+    const a=(lo+hi)/2n;
+    if(H(d,D*a+j)<h)lo=a;else hi=a;
+ }
+ const u=D*hi+j,z=H(d,u)-h;
+ let base=[];
+ if(z){
+    if(z%2n)base=d===7&&z>=3n?[5,5]:[3,3];
+    else base=d===5?[3,4]:[4,4];
+ }
+ let w=0n,points=0n;
+ for(let i=0;i<base.length;i++){
+    w+=BigInt(base[i]);
+    for(let j=0;j<i;j++)points+=BigInt(Math.floor(base[i]*base[j]/d));
+ }
+ const c=(z-points)/2n;
+ return pack(d,[d,n-hi],[2,c],[1,u-w-2n*c],...base.map(a=>[a,1]));
+}
+function checks(groups){
+ const terms=[];
+ let score=0n,parts=0n;
+ for(let i=0;i<groups.length;i++){
+    const [x,d,n]=groups[i];
+    if(n<=0n||x<=0n)throw Error('Nonpositive entry');
+    parts+=n;
+    for(let j=0;j<=i;j++){
+       const [y,e,k]=groups[j];
+       const pairs=j===i?n*(n-1n)/2n:n*k;
+       if(!pairs)continue;
+       const value=isqrt((x*y)**2n/BigInt(d*e));
+       score+=pairs*value;
+       terms.push([i,j,pairs,value]);
+    }
+ }
+ return {score,parts,terms};
+}
+
+// The layer index holds exact coefficients for short steps on the 3,5,6,7 grids.
+// The other series have nonnegative coefficients. Each of d colours has its
+// j-th positive weight ≥ j². Packing uses the same bound as counts.py.
+function series(L,d){
+ let b=Math.ceil(Math.cbrt(d*d*L));
+ while(b**3<d*d*L)b++;
+ const bits=BigInt(6*b+1);
+ const mask=(1n<<(bits*BigInt(L+1)))-1n;
+ function coeff(poly,i){
+    if(i<0)return 0n;
+    return (poly>>(bits*BigInt(i)))&((1n<<bits)-1n);
+ }
+ function bound(cost,N){
+    const a=Array(N+1).fill(1n);
+    for(let k=1;cost(k)<=L;k++){
+       const s=BigInt(cost(k))*bits;
+       for(let j=1;j<a.length;j++)a[j]+=(a[j-1]<<s)&mask;
+    }
+    return a;
+ }
+ function full(cost){
+    let a=1n;
+    for(let k=1;cost(k)<=L;k++)
+       for(let w=cost(k);w<=L;w*=2)a+=(a<<(bits*BigInt(w)))&mask;
+    return a;
+ }
+ return {mask,coeff,bound,full};
+}
+function sqrtTwoCount(p,h,over){
+ const L=Number(h),s=series(L,over?3:2),odd=s.bound(k=>k*k,2*Math.floor(Math.sqrt(L))+2);
+ let even=s.full(k=>k*(k+1)),n=0n;
+ if(over)even=(even*s.full(k=>k===1?1:L+1))&s.mask;
+ for(let o=Number(p%2n);o<odd.length;o+=2){
+    const left=L-Math.floor((o-1)*(o-1)/4);
+    if(left>=0)n+=s.coeff(odd[o]*even,left);
+ }
+ return n+(p>=20n&&p%4n===0n&&H(2,p)-h===H(2,p-1n)+3n?2n:0n);
+}
+const halfGrid=halfRaw.map(BigInt);
+function nonIntegerCount(L,over){
+ if(L < -1n)return 0n;
+ const p=Number(L)+1;
+ if(!over)return halfGrid[p];
+ let total=0n;
+ for(let i=p;i>=0;i-=2)total+=halfGrid[i];
+ return total;
+}
+function integralCount(k,h,over){
+ const H=Number(h),P=Array(H+1).fill(0n);P[0]=1n;
+ for(let a=2;a*(a-1)/2<=H;a++){
+    let w=a*(a-1)/2;
+    for(let j=w;j<=H;j++)P[j]+=P[j-w];
+ }
+ let total=over?P.reduce((x,y)=>x+y,0n):P[H];
+ const L=2n*h-k;
+ if(L< -1n)return total;
+ const limit=Number(L),bad=Array(Math.max(1,limit)).fill(0n);bad[0]=1n;
+ for(let a=3;a*(a-2)<limit;a++){
+    const w=a*(a-2);
+    for(let i=w;i<limit;i++)bad[i]+=bad[i-w];
+ }
+ for(let t=0;t<limit;t++)total-=bad[t]*(over?BigInt(Math.ceil((limit-t)/2)):1n);
+ return total+nonIntegerCount(L,over);
+}
+function totalCount(m,r,over){
+ if(m<=1000n&&(!over||r.end<=1001n)){
+    let n=0n;for(let i=m;i<=(over?r.end:m);i++)n+=BigInt(scores[i][1]);return n;
+ }
+ const {p,d}=r;
+ if(!d){
+    if(!over&&r.end!==m)return 0n;
+    if(r.terms.length>1)return 1n;
+    const x=families[r.i];
+    if(x.x[1]===36)return x.tail.some(([p])=>p===8n)?2n:1n;
+    if(x.x[1]===12)return x.tail.find(([p])=>p===4n)[2]===1n?2n:1n;
+    if(x.x[1]===80&&x.tail.some(([p])=>p===10n))
+       return x.tail.find(([p])=>p===16n)[2]===2n?4n:2n;
+    if(x.x[1]===150)return 2n;
+    return 1n;
+ }
+ const h=H(d,p)-m;
+ if(d===1&&h<=60000n&&2n*h<p-1n){const tri=pureTriangles(Number(h));return over?tri.over:tri.size}
+ if(d===1)return h<=12000n&&2n*h-p<BigInt(halfGrid.length-1)?integralCount(p,h,over):null;
+ if(d===2)return h<=2500n?sqrtTwoCount(p,h,over):null;
+ const z=layers[d][p%BigInt(d)];
+ if(h+2n>=BigInt(z.length))return null;
+ const start=over?H(d,p)-r.end:h;
+ let n=0n;
+ for(let j=start;j<=h;j++)n+=BigInt(z[j+2n]);
+ return n;
+}
+
+function unitLabel(p,d){return costLabel(budget([[p,d,1]]))}
+function shape(groups){
+ return groups.map(([p,d,n])=>`<span>${fmt(n)} copies of <b>${unitLabel(p,d)}</b></span>`).join(', ');
+}
+function proofOf(groups,expected){
+ const {parts,score,terms}=checks(groups);
+ if(expected!==score)throw Error('The sum of floored products differs from the expected value');
+ const u=i=>unitLabel(groups[i][0],groups[i][1]);
+ return `<details class="extra"><summary>Verify Φ for ${fmt(parts)} positive entries</summary><div class="scroll"><table class="check"><thead><tr><th>Values</th><th>Pairs</th><th>Floored product</th><th>Subtotal</th></tr></thead><tbody>${terms.map(([i,j,k,v])=>`<tr><td>${u(j)} × ${u(i)}</td><td>${fmt(k)}</td><td>${fmt(v)}</td><td>${fmt(v*k)}</td></tr>`).join('')}</tbody></table></div><p><b>Φ(x) = ${fmt(score)}</b>, T(x) = ${costLabel(budget(groups))}.</p></details>`;
+}
+function solveLine([q,d],m,idx){
+ const pairs=d?q.map(p=>[p,d]):q;
+ const v=groupsOf(pairs.map(([a,b])=>[a,b,1]));
+ const {score,parts,terms}=checks(v);
+ const title=d?`(${q.join(', ')})${d===1?'':' / √'+d}`:shape(v);
+ const part=i=>d?v[i][0]:unitLabel(v[i][0],v[i][1]);
+ const values=terms.map(([i,j,k,w])=>`${k>1n?k+'×':''}⌊${part(j)} × ${part(i)}${d>1?' / '+d:''}⌋`).join(' + ');
+ return `<div class="solution"><span class="tag">Φ = ${m}</span><details><summary>${m===31?['A  ','B  '][idx]:''}${title}</summary><p>T(x) = ${costLabel(budget(v))}. Grouping terms by coordinate value gives</p><p>Φ(x) = ${values} = <b>${score}</b>.</p></details><small>${parts} entries</small></div>`;
+}
+function checkNums(n,over){
+ const next=(i,text)=>link('score/'+i+(over?'/more':''),text,'alt '+(String(i)===String(n)?'on':''));
+ return `<aside class="askScore"><h3>Target M <small>Unrestricted dimension</small></h3>
+ <form id="query" class="line"><input id="num" name="num" aria-label="Target M" inputmode="numeric" type="text" required value="${n}" maxlength="140" autocomplete="off"><button class="primary">Compute</button></form>
+ <p class="minor" id="queryHelp" role="status">Enter 0 or a positive integer of up to 100 digits. The minimum sum is given exactly using integers and radicals.</p>
+ <details class="scoreList" id="scoreList" open><summary>Examples</summary>
+ <h3>Counts and structure of exact optimizers</h3>
+ ${actions([12,17,31,39,59,107,214,216,241,315,335,514,785,842,1003,1037,1379,1859,2038,2712,2713,15768,19338,19356,38519,135521,205313,345845,403920,580653,623063,762240,1703087,1703129,2699452,3924523,47707296713,408811900901,499999450000,998317710444,1360159208100].map(i=>next(i,fmt(i))).join(''))}
+ <h3>Special cases for g and equality</h3>
+ ${actions([38,157,213,381,967,3488,19325,58324,193162,211470054,1984658083].map(i=>next(i,fmt(i))).join(''))}
+ <div class="rule"></div>
+ <p>${next('479796791794236774297390662776409','33-digit counterexample →')}</p>
+ <p class="minor">${chapter('rare','Why is this counterexample so large?')}</p>
+ <p class="minor">${chapter('formula','Formula for g')} · ${chapter('countall','Counting recurrence')}</p>
+ ${actions(link('compare','Filter by count','alt')+chapter('table','First 381 targets','alt'))}</details></aside>`;
+}
+function scorePanel(n,over){
+ const title=head('Inverse problem / Unrestricted dimension','Target M = '+fmt(n));
+ const buttons=actions(byScore(n,'Φ = M','alt '+(!over?'on':''))+link('score/'+n+'/more','Φ ≥ M','alt '+(over?'on':'')));
+ return `<div class="split">${checkNums(n,over)}<div class="scPanel"><div class="scorehead"><div>${title}</div></div>${n?'<p>g(M) is the minimum coordinate sum subject to Φ(x) ≥ M. Both counts fix T(x) = g(M) and ignore permutations and zeros.</p>'+buttons+'<div id="record" aria-live="polite"></div>':box('Extending the definition to M = 0 gives g(0) = 0. All coordinates are zero. Removing them leaves only the empty vector, so N(0) = 1.')}</div></div>`;
+}
+function categorySplit(m,r,n,over){
+ if(r.d!==1||r.p<12n||!n)return '';
+ const L=2n*(r.end-m)-r.p;
+ if(L< -1n||L>=BigInt(halfGrid.length-1))return '';
+ const y=nonIntegerCount(L,over),x=n-y;
+ if(x<0n)throw Error('The two counts do not add up to the total');
+ const p=Number((y*10000n+n/2n)/n)/100;
+ const compare=x===y?'Equal counts':x>y?'More integer optimizers':'More nonintegral optimizers';
+ return '<div class="shares"><div class="line"><b>'+compare+'</b>'+chapter('phase','Compare the two classes')+'</div>'+
+  '<div class="sharebar" aria-hidden="true"><span style="width:'+(100-p)+'%"></span></div>'+
+  '<div class="sharevalues"><div>Integer entries only <small>'+((100-p).toFixed(2))+'%</small><b>'+fmt(x)+'</b></div>'+
+  '<div>With nonintegral half-integers <small>'+p.toFixed(2)+'%</small><b>'+fmt(y)+'</b></div></div></div>';
+}
+function hint(m){
+ const examples={
+ 5:'At T(x) = 4, (2, 1, 1) gives Φ = 5 and four 1s give Φ = 6. The optimizer counts differ for Φ = 5 and Φ ≥ 5.',
+ 8:'This is the first target whose exact optimizers require three distinct positive values. The unique optimizer has four positive entries.',
+ 12:'Divide each vector by √2. For M = 12 the choices are (2, 2, 2, 2) and (2, 2, 2, 1, 1). For M = 11 the only choice is (3, 2, 2, 1).',
+ 17:'g(17) = g(18) and N(17) = N(18) = 4. There are eight optimizers for Φ ≥ 17. Restricting coordinates to integer multiples of 1/√3 misses two exact optimizers.',
+ 31:'Exact optimizers A and B have five and seven positive entries, respectively. All coordinates of B are below 2.',
+ 37:'The unique exact optimizer has three 2s, two copies of 3/2 and one 2/3.',
+ 38:'This is the first target requiring four distinct positive values. The unique exact optimizer has two copies of √6, both greater than 2.',
+ 39:'This is the first target where the number of distinct positive values and the number of exceptions cannot both be minimized. Two distinct positive values require at least three exceptions. Two exceptions require three distinct positive values.',
+ 107:'The two exact optimizers have three and four distinct positive values, with 4 and 3 exceptions, respectively.',
+ 335:'With at most three distinct positive values, M = 334, 335, 336 give counts 11, 1, 9 and minimum numbers of exceptions 2, 6, 1, respectively.',
+ 1037:'N(M) = 67. Only one optimizer has at most three distinct positive values, and it has eight exceptions.',
+ 514:'g(514) = 33 and N(514) = 11. As the bound on distinct positive values increases, the minimum number of exceptions drops from 5 to 4, then to 3. This next occurs at M = 581.',
+ 842:'N(M) = 24. A bound of two or three distinct positive values requires at least four exceptions. Allowing four values lowers the minimum to 3.',
+  2038:'N(M) = 361. The count is 54 with at most three distinct positive values and 3 with at most two. '+chapter('draw','Sampling optimizers'),
+  2713:'Only one of the 1,125 optimizers has at most three distinct positive values. It has 14 exceptions. Allowing four values gives four optimizers with only three exceptions each.',
+  345845:'There are 31,332,589,027 optimizers. Only three have at most three distinct positive values, with a minimum of 30 exceptions. This is the largest such minimum among all targets with K₃(M) = 3. '+byScore(3924523,'Compare the largest total count'),
+  3924523:'Of 4,682,363,350,856,850,773 optimizers, three have at most three distinct positive values. Their largest numerators are 85, 7 and 3, and their numbers of exceptions are 14, 78 and 86, respectively. '+byScore(345845,'A minimum of 30 exceptions'),
+  135521:'With at most three distinct positive values the count falls from 97,547,886 to 2. This is the largest total count for denominator √2 with K₃(M) = 2. '+byScore(1703087,'Overall record with denominator √6'),
+  1703087:'N(M) = 10,077,097,301, the largest total for any target with K₃(M) = 2. The two optimizers with at most three distinct positive values have 2 and 48 exceptions. '+byScore(1703129,'Add 42 to M on this plateau'),
+  1703129:'Of over a billion optimizers, only two have at most three distinct positive values. Decreasing the target by 42 still leaves two, this time out of over ten billion. '+byScore(1703087,'View the total count record'),
+ 47707296713:'With at most three distinct positive values, each neighboring target has at least 150,000 optimizers and a minimum of just two exceptions. This target has only 97 optimizers and requires at least 114 exceptions.',
+  998317710444:'From M through M + 2, the minimum sum stays at 576,865√6. The counts with at most three distinct positive values are 88,110, 6,369 and 1,854, respectively. '+chapter('k3jump','Ordering the three growth rates'),
+ 37893:'Among targets from 1 through M, the share where the number of distinct positive values and the number of exceptions cannot both be minimized first exceeds half. Including M + 1 brings it back to exactly half.',
+ 38519:'For every X from 38,519 through 10¹², more than half the targets 1 ≤ M ≤ X cannot attain the minimum number of distinct positive values and the minimum number of exceptions simultaneously.',
+  408811900900:'Increasing M by 1 leaves the minimum sum unchanged and raises the minimum number of exceptions with at most three distinct positive values from 3 to 128. '+byScore(408811900901,'View M + 1'),
+  408811900901:'With at most three distinct positive values, the neighboring counts are 489,598 and 654,292. Here there are only 133 optimizers and at least 128 exceptions. At M + 1 the minimum sum is unchanged and just two exceptions suffice. Allowing four values here reduces the minimum to three exceptions. '+byScore(408811900900,'M − 1')+' · '+byScore(408811900902,'M + 1'),
+  408811900902:'With at most three distinct positive values, decreasing the target by 1 increases the minimum number of exceptions by 126. '+byScore(408811900901,'View M − 1'),
+  762240:'The maximum of K₃ on 1 ≤ M ≤ 10⁶ is 2,018. The neighboring targets lie on the same plateau and have K₃ equal to 643 and 602, respectively. '+chapter('k3record','Counts after a record'),
+ 403920:'For 1 ≤ M ≤ 10⁶ and at most two distinct positive values, the count can be 19 but cannot be 17 or 18. Only this target has count 19.',
+ 677725864200:'There are 58 exact optimizers with at most two distinct positive values. Under this restriction the first count of 54 occurs at M > 10¹².',
+ 1360159208100:'This is the first target with exactly 54 optimizers having at most two distinct positive values. Four contain nonintegral half-integers. The unrestricted count N(M) never equals 54.',
+ 241:'Among all positive integer targets, only M = 241 has N(M) = 13. Nine optimizers have only integers and four contain nonintegral half-integers.',
+ 1859:'Only M = 1,859 and 1,984 have N(M) = 97. The former has 91 integer optimizers and 6 containing nonintegral half-integers.',
+ 1984:'N(M) = 97. Compared with M = 1,859 there is one more integer optimizer and one fewer containing nonintegral half-integers.',
+ 59:'g(59) = g(60) and N(59) = N(60) = 9. In general the count can change even when the minimum sum stays fixed.',
+ 60:'N(59) = N(60) = 9 and N(61) = 2.',
+ 213:'The earlier table listed six copies each of √2 and √5. Making three groups of cross products integral simultaneously reduces the coordinate sum further. The unique exact optimizer uses a single radical.',
+ 214:'g is constant from 214 through 216, with exact optimizer counts 11, 11 and 6. For Φ ≥ 214 there are 28 optimizers.',
+ 216:'This is the first right endpoint of a plateau with N(M) = 6. At any right endpoint the count is at most 6.',
+ 315:'N(315) = 4, N(314) = 2 and N(313) = 4. Lowering the target within a plateau need not increase the count.',
+ 381:'This is the first target whose minimum sum requires two distinct radicals. g(381)² = 2539/5 + 102√10 and N(381) = 1.',
+ 490:'A vector of 32 ones gives Φ = 496, exceeding the target by 6. The count equals the number of partitions of 6 into positive triangular numbers, namely four.',
+ 785:'This is the first right endpoint of a plateau with N(M) = 3. It exceeds the first right endpoint with N(M) = 6 by 569.',
+ 1003:'Among the 105 exact optimizers, those with largest coordinate at most √(35/3) have at least nine exceptions. Choose “Φ = M” to filter by all three criteria at once.',
+ 1379:'Among the seven exact optimizers, those with largest coordinate √5 require five distinct positive values. With at most four such values the largest coordinate is at least 6/√5.',
+ 2712:'g(2,711) = g(2,712) = 53√2. These consecutive targets have counts 1,357 and 1,480, each exceeding all earlier counts.',
+ 967:'Any optimizer with just two exceptions must contain noninteger entries. Take 21 copies of 2, one 5/2 and one 1/2.',
+ 1343:'A vector of 53 ones gives Φ exceeding the target by 35. Even though the two-square test passes, every exact optimizer has at least three exceptions.',
+ 15768:'N(15,768) = N(15,767) = 27. This is the only tie between adjacent counts within a plateau of denominator √6. N(15,766) = 49.',
+ 19356:'N(19,356) − N(19,355) = 908, with N(19,355) = 96,909. This is the largest drop when decreasing M by 1 within a plateau.',
+ 19460:'Starting at M = 19,460 and decreasing the target, the first ten counts are 2, 1, 4, 2, 6, 4, 11, 7, 16 and 11. Three pairs of targets 3 apart have equal counts.',
+ 19332:'M is 128 below the right endpoint. Lowering M by 1 adds only 333 optimizers, the smallest increase on this type of plateau at distances of at least 123 from the right endpoint.',
+ 19338:'N(19,338) = 257,899 and N(19,337) = 257,594. Among plateaus with denominator √2 and even numerator, this is the drop farthest from the right endpoint.',
+ 19340:'M is 120 below the right endpoint. Decreasing M by 1 raises the count by 8. There is another drop at distance 122.',
+ 205313:'Which positive values occur most often? There are seven possibilities. Each of 1, 2 and 3 can be the unique mode, and any two or all three can tie.',
+ 580653:'When the target decreases to 580,652, optimizers containing nonintegral half-integers begin to outnumber integer optimizers.',
+ 580652:'Integer optimizers are more numerous at M = 580,653. Those containing nonintegral half-integers are more numerous throughout 580,647 ≤ M ≤ 580,652.',
+ 19325:'This is the first target whose minimum sum requires both √3 and √6. The earlier table gave 140√2, slightly above the actual minimum.',
+ 58324:'This is the first instance of N(M) = 0. With T(x) ≤ g(58,324), Φ(x) takes every integer from 0 through 58,323 and also 58,325, but skips 58,324.',
+ 499999450000:'Using only two distinct positive values requires at least 5,000 exceptions. Three values reduce the minimum to 5 and four reduce it to 3. See below for counts with an additional bound on the largest coordinate.',
+ 193162:'Throughout 193,162 ≤ M ≤ 193,171, every exact optimizer has largest coordinate at least √7.',
+ 623063:'A vector of 1,117 ones gives Φ = 623,286, exceeding this target by 223. The count equals the number of partitions of 223 into positive triangular numbers.',
+ 2699452:'The 1/√2 lattice gives 744,980,657,110,283,812 optimizers. Two additional optimizers on the 1/√8 lattice must also be counted.',
+ 157:'This is the first target with minimum number of exceptions 5. The unique optimizer has five copies of √5 and five other entries.',
+ 3488:'This is the first target with minimum number of exceptions 6. There are two optimizers. Replacing 4/3 in one by two copies of 2/3 gives the other.',
+ 211470054:'This is the first target with minimum number of exceptions 7. There are 83 such targets in 1 ≤ M ≤ 10¹².',
+ 966580524:'Counting from 1 through M, targets with a minimum of 3 exceptions first outnumber those with a minimum of 2 by one. Including M + 1 restores the tie.',
+ 966776015:'For every 966,776,015 ≤ X ≤ 10¹², among 1 ≤ M ≤ X the targets with a minimum of 3 exceptions outnumber those with a minimum of 2.',
+ 1696806243:'This is the first time more than half the targets from 1 through M have a minimum of 3 exceptions. The share through M − 1 is exactly half.',
+ 1984658083:'Each of the two exact optimizers contains 25,715 equal entries. Removing them leaves eight entries in one optimizer and nine in the other.',
+ '479796791794236774297390662776409':'This is the first target for which mixed radicals with six copies of √5 give the minimum sum and an exact optimizer exists. At M − 1 an optimizer on the √3 lattice has a smaller sum.'
+ };
+ return examples[m]||'';
+}
+// Both targets lie on the same plateau. Compare exact optimizer counts.
+function stepSign(m,r,gap){
+ const d=r.d,p=r.p;
+ if(gap<1n||m>r.end||m-gap<r.start)return null;
+ if(!d)return -1;
+ if(gap>=4n)return 1;
+ const j=Number(p%BigInt(d)),h=H(d,p)-m;
+ if(d===1){
+   const tied=w=>[1n,2n,4n,5n,7n,8n,11n,14n,17n].includes(w)&&(w<p/2n||(p===12n&&w===7n));
+   for(let i=1n;i<=gap;i++)if(!tied(h+i))return 1;
+   return 0;
+ }
+ if(gap===3n)return d===2&&j===0&&[0n,2n,6n].includes(h)?0:1;
+ if(gap===2n)return d===3&&j===0&&h===0n?0:1;
+ if(d===2){
+   if(j===1)return h===1n||h===4n?0:1;
+   return (h>=0n&&h<=118n&&h%2n===0n)||h===122n?-1:1;
+ }
+ if(d===3&&j===0){
+   if(m===18n||h===6n||h===12n)return 0;
+   if(h===0n||h===3n)return -1;
+ }
+ if(d===5){
+   if(j===0&&h===0n)return -1;
+   if((j===0&&h===5n)||(j===2&&h===0n)||(j===4&&h===1n))return 0;
+ }
+ if(d===6&&j===0&&h===0n)return 0;
+ return 1;
+}
+function stepStrip(m,r,over){
+ if(r.start===r.end)return '';
+ const from=m===r.start?m+1n:m;
+ const topic=over?'the optimizer count for Φ ≥ M':'the exact count N(M)';
+ const bits=[];
+ for(let i=1n;i<=4n&&from-i>=r.start;i++){
+   const s=over?(r.terms.length>1?0:1):stepSign(from,r,i);
+   const label=s>0?'Rises':s<0?'Falls':'Tied';
+   const to=from-i, url='score/'+to+(over?'/more':'');
+   bits.push(link(url,'<small>Target − '+i+'</small><b>'+label+'</b><span>M = '+fmt(to)+'</span>',s<0?'dec':s===0?'eq':'inc'));
+ }
+ const help=over?'Lowering the target on the same plateau keeps every previous optimizer feasible.':'If g is equal at two targets at least 4 apart, the smaller target has more exact optimizers.';
+ const extra=from!==m?'As we lower '+link('score/'+from+(over?'/more':''),'M = '+fmt(from))+' step by step':'As we lower M';
+ return '<div class="directions"><h3>'+extra+', how does '+topic+' change?</h3><div class="steps">'+bits.join('')+
+ '</div><p class="minor">'+help+' '+chapter('steps','All exceptions')+' · '+link('compare/drops','Example with 61 drops')+'</p></div>';
+}
+function fallExample(){
+ const rows=[];
+ for(let h=0;h<=122;h+=2){
+    const a=sqrtTwoCount(280n,BigInt(h),false), b=sqrtTwoCount(280n,BigInt(h+1),false);
+    rows.push({h,a,b,delta:Number(b-a)});
+ }
+ return rows;
+}
+// A short window around the first crossover. Compute the whole curve in memory from the minimum-sum formula.
+let savedLead;
+function leadSeries(){
+ if(savedLead)return savedLead;
+ const start=966570529,stop=966790378,len=stop-start+1;
+ const types=new Uint8Array(len),two=new Uint32Array(len),three=new Uint32Array(len),bands=[];
+ for(let s=start;s<=stop;){
+    const r=findRecord(BigInt(s)),e=Number(r.end),d=r.d,p=Number(r.p);
+    if(Number(r.start)!==s||e>stop)throw Error('Plateau boundaries do not align');
+    bands.push([s,e,r.cost]);
+    if(!d){
+       if(e!==s)throw Error('Unexpected positive offset');
+       types[s-start]=Number(exceptionsOf(r.groups));
+    }else{
+       const high=e-s;
+       if(Number(H(d,r.p))!==e)throw Error('Lattice maximum mismatch');
+       const a=new Uint8Array(high+1).fill(3);
+       const put=(h,c)=>{if(h>=0&&h<=high&&c<a[h])a[h]=c};
+       const bound=d+Math.floor(Math.sqrt(2*d*high+d*d));
+       for(let x=0;x<=bound;x++){
+          for(let y=0;y<=x;y++){
+             const w=x+y,j=w%d;
+             if(j!==p%d)continue;
+             const t=(w-j)/d;
+             put(d*t*(t-1)/2+t*j-Math.floor(x*y/d),x===0?0:y===0?1:2);
+          }
+       }
+       if(d===1&&2*high>=p-2){
+          const L=2*high-p;
+          put(p%2?Infinity:p/2,0);
+          for(let x=0;x*x<=L+2;x++){
+             if((x*x-1+p)%2===0)put((x*x-1+p)/2,1);
+             for(let y=0;y<=x;y++){
+                const z=x*x+y*y-2+p;
+                if(z%2===0)put(z/2,2);
+             }
+          }
+          for(let x=0;x*(x-1)<=L+1;x++){
+             for(let y=0;y<=x;y++){
+                if((x+y+1)%2===p%2)put(Math.floor(p/2)+(x*(x-1)+y*(y-1))/2,2);
+             }
+          }
+       }
+       for(let i=s;i<=e;i++)types[i-start]=a[e-i];
+    }
+    s=e+1;
+ }
+ let a=477169541,b=477168593,first=0,last=0,above=0;
+ for(let i=0;i<len;i++){
+    two[i]=a+=Number(types[i]===2);
+    three[i]=b+=Number(types[i]===3);
+    if(b>a&&!above){if(!first)first=i+start;last=i+start}
+    above=b>a;
+ }
+ if(a!==477277497||b!==477278386||first!==966580524||last!==966776015)throw Error('Window counts differ from the full table');
+ return savedLead={start,stop,types,two,three,bands};
+}
+function leadPage(){
+ return '<div class="center">'+head('Minimum exceptions / Totals from M = 1','When do targets with E = 3 outnumber those with E = 2?','In each exact optimizer remove all copies of one most frequent positive value. E(M) is the minimum number of positive entries left. Count each target once.')+
+ '<section class="slope"><div class="leadKey"><b>Targets with E = 3 − targets with E = 2</b><button id="zoomLead" aria-pressed="false">Zoom to 101 targets</button></div>'+
+ '<div class="chartLead" id="leadPlot"><svg viewBox="0 0 840 232" preserveAspectRatio="none" role="img" aria-label="Cumulative difference in target counts for E = 3 and E = 2"></svg><span class="leadHigh"></span><span class="leadLow"></span><i></i><b></b></div>'+
+ '<div class="axis"><span id="leadMin"></span><span>Cutoff X</span><span id="leadMax"></span></div>'+
+ '<input id="leadAt" type="range" step="1" aria-label="Last target included">'+
+ '<div class="line leadPad" id="leadPad"><button data-step="-1" aria-label="Decrease target by one">−1</button><b id="leadNow"></b><button data-step="1" aria-label="Increase target by one">+1</button></div>'+
+ '<div id="leadResult" aria-live="polite"></div>'+
+ '<div class="choices" id="leadJumps"><button data-go="966580524">First positive</button><button data-go="966592548">Gap −1,696</button><button data-go="966710731">Gap 4,726</button><button data-go="966776014">Last tie in range</button></div></section>'+
+ '<p>Click the curve or drag the slider to change X. The vertical axis gives the difference between the two counts for M ≤ X. A positive gap means E(M) = 3 is more common. Other targets leave the gap unchanged. The overview preserves the high and low points in each subinterval. Zoom in to compare individual targets.</p>'+
+ box('The gap first turns positive at X = 966,580,524 and returns to zero one step later. It goes from zero to positive 39 times in the plotted range. The gap stays positive from X = 966,776,015 through 10¹². The number of targets with E(M) = 3 first exceeds X/2 at X = '+byScore(1696806243,'1,696,806,243')+'.')+
+ actions(chapter('crossover','Tables and algorithm','action')+chapter('guide','Why three exceptions are most common','alt')+chapter('exactE','Eight exceptions','alt'))+'</div>';
+}
+function mountLead(){
+ const {start,stop,types,two,three,bands}=leadSeries();
+ const plot=$('leadPlot'),slider=$('leadAt'),svg=plot.querySelector('svg'),zoom=$('zoomLead');
+ let current=966580524,close=false,left=0,right=0,top,bottom;
+ const diff=m=>three[m-start]-two[m-start];
+ const pos=m=>100*(m-left)/(right-left),level=y=>100*(top-y)/(top-bottom);
+ function drawWindow(){
+    left=close?Math.max(start,Math.min(current-50,stop-100)):start;
+    right=close?left+100:stop;
+    slider.min=left;slider.max=right;
+    $('leadMin').textContent=fmt(left);$('leadMax').textContent=fmt(right);
+    top=1;bottom=-1;const pts=[];
+    const step=Math.ceil((right-left+1)/1120);
+    for(let m=left;m<=right;m+=step){
+       let a=m,b=m;
+       for(let n=m+1;n<=right&&n<m+step;n++){
+          if(diff(n)<diff(a))a=n;
+          if(diff(n)>diff(b))b=n;
+       }
+       top=Math.max(top,diff(b));bottom=Math.min(bottom,diff(a));
+       pts.push(Math.min(a,b));if(a!==b)pts.push(Math.max(a,b));
+    }
+    pts.unshift(left);pts.push(right);
+    const pad=Math.max(1,Math.ceil(.08*(top-bottom)));
+    plot.querySelector('.leadHigh').textContent='+'+fmt(top);
+    plot.querySelector('.leadLow').textContent='−'+fmt(-bottom);
+    top+=pad;bottom-=pad;
+    const zero=level(0)*2.32;
+    const path=pts.map(n=>(pos(n)*8.4).toFixed(2)+','+(level(diff(n))*2.32).toFixed(2)).join(' ');
+    const bandsBg=bands.filter((b,i)=>i%2&&b[1]>=left&&b[0]<=right).map(([s,e])=>'<rect x="'+(pos(Math.max(left,s))*8.4)+'" width="'+((Math.min(right,e)-Math.max(left,s))*840/(right-left))+'" y="0" height="232" fill="#f0f3eb"/>').join('');
+    svg.innerHTML=bandsBg+'<path d="M0 '+zero+' H840" stroke="#77867e" stroke-dasharray="5 4"/><defs><clipPath id="upper"><rect width="840" height="'+zero+'"/></clipPath></defs><polyline fill="none" points="'+path+'" stroke="#b05228" stroke-width="2" vector-effect="non-scaling-stroke"/><polyline fill="none" points="'+path+'" stroke="#0b675c" stroke-width="2" vector-effect="non-scaling-stroke" clip-path="url(#upper)"/>';
+    zoom.textContent=close?'Overview':'Zoom to 101 targets';zoom.setAttribute('aria-pressed',String(close));
+ }
+ function select(m,reset=false){
+    current=Math.max(start,Math.min(m,stop));
+    if(reset||current<left||current>right)drawWindow();
+    const i=current-start,e=types[i],gap=diff(current),cost=bands.find(b=>b[1]>=current)[2];
+    slider.value=current;
+    plot.querySelector('i').style.left=plot.querySelector('b').style.left=pos(current)+'%';
+    plot.querySelector('b').style.top=level(gap)+'%';
+    $('leadNow').innerHTML=byScore(current);
+    const lead=gap===0?'Gap 0':'Gap '+(gap>0?'':'−')+fmt(Math.abs(gap));
+    $('leadResult').innerHTML='<div class="changeLine"><div>E = 2<b>'+fmt(two[i])+'</b></div><div class="mid '+(gap<0?'down':'up')+'">'+lead+'</div><div>E = 3<b>'+fmt(three[i])+'</b></div></div><p>At M = '+fmt(current)+', g(M) = '+cost+' and E(M) = '+e+'. '+byScore(current,'View vectors')+'.</p>';
+ }
+ slider.oninput=()=>select(Number(slider.value));
+ plot.onclick=ev=>{const q=plot.getBoundingClientRect();select(Math.round(left+(right-left)*(ev.clientX-q.left)/q.width))};
+ zoom.onclick=()=>{close=!close;select(current,true)};
+ $('leadJumps').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)select(Number(b.dataset.go),true)};
+ $('leadPad').onclick=e=>{const b=e.target.closest('button[data-step]');if(b)select(current+Number(b.dataset.step))};
+ select(current,true);
+}
+function fallPage(){
+ return '<div class="center">'+head('Plateau / 19,326 ≤ M ≤ 19,460','Lowering M by 1 can reduce N(M) by at most 908','All 135 targets have g(M) = 140√2. As M decreases one step at a time from 19,460, the count falls 61 times.')+
+ '<section class="slope"><div class="kicker">Each bar shows N(M − 1) − N(M) for even h = 19,460 − M</div>'+
+ '<div class="chartScroll"><div id="falls" role="group" aria-label="Change in count between adjacent targets at even deficits"></div></div>'+
+ '<div class="axis"><span>h = 0</span><span>Orange for drops · Green for rises</span><span>h = 122</span></div>'+
+ '<div class="sliderline"><label for="fallAt">h = <b id="howFar"></b></label><input id="fallAt" type="range" min="0" max="122" step="2" value="104" aria-label="Distance from the right endpoint of the plateau"></div>'+
+ '<div id="fallResult" aria-live="polite"></div>'+
+ '<div class="choices" id="jumpSteps"><button data-h="0">First halving</button><button data-h="104">Largest drop</button><button data-h="120">Only rise</button><button data-h="122">Last drop</button></div></section>'+
+ '<p>Click a bar or drag the slider to compare adjacent targets. Odd h are omitted because N(M − 1) always exceeds N(M) there. Bar height shows the absolute change, with a minimum of 3 pixels.</p>'+
+ box('Whenever both M and M − 2 lie on this plateau, N(M − 2) > N(M). On any plateau, if two targets differ by at least 4, the smaller one always has more exact optimizers.')+
+ actions(chapter('steps','All results','action')+chapter('evenstep','Proof for √2','alt')+link('compare','Filter by count','alt'))+'</div>';
+}
+function mountFalls(){
+ const rows=fallExample();
+ const label=d=>(d<0?'Down ':'Up ')+fmt(Math.abs(d));
+ $('falls').innerHTML=rows.map(({h,delta})=>{
+    const desc='h = '+h+'. Count after lowering M by 1 — '+label(delta);
+    return '<button class="'+(delta>0?'up':'down')+'" tabindex="-1" data-h="'+h+'" title="'+desc+'" aria-label="'+desc+'"><i style="height:'+Math.max(3,164*Math.abs(delta)/908)+'px"></i></button>';
+ }).join('');
+ const draw=()=>{
+   const {a,b,h,delta}=rows[Number($('fallAt').value)/2],m=19460-h;
+   $('howFar').textContent=h;
+   for(const btn of $('falls').children)btn.classList.toggle('picked',Number(btn.dataset.h)===h);
+   const explain=h===104?'The count falls by 908, the largest possible drop between adjacent targets on any one plateau.':h===120?'The previous 60 even deficits all gave drops. Here alone the count rises by 8.':h===122?'This is the last drop. Lowering M by 1 again increases the count by 27,929.':h===0||h===2?'The count halves. This is the largest possible relative drop between adjacent targets on the same plateau when both have exact optimizers.':'Lowering M by 1 again takes the count above '+fmt(a)+'.';
+   $('fallResult').innerHTML='<div class="changeLine"><div>'+byScore(m)+'<b>'+fmt(a)+'</b></div><div class="mid '+(delta>0?'up':'down')+'">'+label(delta)+' →</div><div>'+byScore(m-1)+'<b>'+fmt(b)+'</b></div></div><p>'+explain+'</p>';
+ };
+ const jump=e=>{const btn=e.target.closest('button[data-h]');if(btn){$('fallAt').value=btn.dataset.h;draw()}};
+ $('fallAt').oninput=draw;$('jumpSteps').onclick=$('falls').onclick=jump;
+ draw();
+}
+
+function strip(m,r,over){
+ const url=i=>'score/'+i+(over?'/more':'');
+ const width=r.end-r.start+1n;
+ const range=width===1n?'Single-target plateau at M = '+fmt(m):'Plateau of g ['+fmt(r.start)+', '+fmt(r.end)+']';
+ const prev=r.start>1n?link(url(r.start-1n),'← Previous plateau','alt'):'';
+ const next=r.end<limit?link(url(r.end+1n),'Next plateau →','alt'):'';
+ const left=m>1n?link(url(m-1n),'M − 1','alt'):'';
+ const right=m<limit?link(url(m+1n),'M + 1','alt'):'';
+ let bars='';
+ if(width>1n&&r.end<=1001n){
+    const items=[];
+    for(let i=r.start;i<=r.end;i++)items.push([i,scores[i][1]]);
+    const high=Math.max(...items.map(t=>t[1]));
+    bars=`<div class="barWrap"><div class="bars">${items.map(([i,x])=>`<a href="#${url(i)}" class="bar ${m===i?'on':''}" title="N(${i}) = ${x}"><small>${x}</small><i style="height:${Math.max(4,62*x/high)}px"></i><b>${i}</b></a>`).join('')}</div></div><p class="minor">Each bar shows a target M below and its count N(M) of exact optimizers above. Select a bar to change targets.</p>`;
+ }else if(width>1n){
+    bars=`<p class="minor">This plateau contains ${fmt(width)} targets. ${byScore(r.start,'Left endpoint')} &nbsp; ${r.end<=limit?byScore(r.end,'Right endpoint'):''}</p>`;
+ }
+ return `<section class="band"><h3>${range}</h3>${bars}${stepStrip(m,r,over)}${actions(prev+left+right+next)}</section>`;
+}
+// Enumerate small exact answer sets by residue multiplicities. No permutation loops.
+function simpleVector(m,r){
+ const {p,d}=r;
+ if(!d)return m===r.end?r.groups:null;
+ const D=BigInt(d),n=p/D,j=p%D,h=H(d,p)-m;
+ if(!h)return pack(d,[d,n],[j,1]);
+ if(d===1){
+    const L=2n*h-p;
+    if(L<=0n)return pack(1,[2,h],[1,-L]);
+    if(h>10000000n)return null;
+    for(let b=3n;b*(b-1n)<=2n*h;b++){
+       let s=b*(b-1n)/2n;
+       if(h%s===0n)return pack(1,[1,p-b*(h/s)],[b,h/s]);
+       s=b*(b-2n);
+       if(L%s===0n)return pack(1,[2,(p-b*(L/s))/2n],[b,L/s]);
+    }
+    for(let v=1n;v*(v-2n)<=L;v++){
+       let y=L-v*(v-2n);
+       if(y%(2n*v))continue;
+       let t=1n+2n*y/v,z=isqrt(t);
+       if(z*z===t)return pack(4,[4,(p-v*(z+2n))/2n],[z+2n,2n*v]);
+    }
+    return pack(1,[1,p-(h/3n)*3n-2n*(h%3n)],[2,h%3n],[3,h/3n]);
+ }
+ if(d===2&&p>=20n&&p%4n===0n&&m===H(2,p-1n)+3n)return pack(8,[8,p/4n-3n],[3,8]);
+ if(d===6&&h===-1n&&p===15n)return pack(6,[2,1],[3,3],[4,1]);
+ if(!j&&h>0n&&h%D===0n)return pack(d,[d,n-2n*(h/D)],[2*d,h/D]);
+ if(h>10000000n)return null;
+ const w=2n*D*h-j*(D-j),end=1n+D*D/4n+isqrt(w>0n?w:0n);
+ for(let v=1n;v<=end;v++){
+    if(w%v)continue;
+    for(let a=1n;a<D;a++){
+       if(v*a%D!==j)continue;
+       const delta=D*D+4n*(w/v-(v-1n)*(a*a%D));
+       if(delta<0n)continue;
+       const z=isqrt(delta);
+       if(z*z!==delta)continue;
+       for(const t of [D-z,D+z])
+         if(t>0n&&t%(2n*D)===2n*a&&t*v<=2n*p)
+            return pack(d,[d,(p-t*v/2n)/D],[t/2n,v]);
+    }
+ }
+ if(h<0n)return exactVector(m,r);
+ let lo=0n,hi=n+1n;
+ while(hi-lo>1n){
+    const a=(lo+hi)/2n;
+    if(H(d,D*a+j)<=h)lo=a;else hi=a;
+ }
+ const u=D*lo+j,v=h-H(d,u);
+ return pack(d,[d,n-lo-v],[d+1,v],[1,u-v]);
+}
+
+let triCache=null;
+function exceptionsOf(g){
+ let all=0n,largest=0n;
+ for(const [,,n] of g){all+=n;if(n>largest)largest=n}
+ return all-largest;
+}
+function sparseVector(m,r){
+ if(m<=381n){
+    let best=null;
+    for(const [q,d] of scores[Number(m)][2]){
+       const g=groupsOf((d?q.map(a=>[a,d]):q).map(([a,b])=>[a,b,1]));
+       if(!best||exceptionsOf(g)<exceptionsOf(best)||(exceptionsOf(g)===exceptionsOf(best)&&g.length<best.length))best=g;
+    }
+    return best;
+ }
+ if(!r.d)return m===r.end?r.groups:null;
+ const {d,p}=r,D=BigInt(d),loss=H(d,p)-m,j=Number(p%D);
+ if(loss===-2n)return r.groups;
+ if(loss===0n)return pack(d,[d,p/D],[j,1]);
+ if(d===1&&2n*loss===p)return pack(1,[2,loss]);
+ // Covers every score up to 10^12. Only small offsets go through Number.
+ if(loss>2000000n)return null;
+ // Multiplicities of the exceptions, ordered first by their sum, then by type count.
+ // The integer price also admits a grid of half-integers with mode 2.
+ function pattern(P,t,h,weights){
+    const r=Number(P%BigInt(t)),w=2*t*h-r*(t-r);
+    function fill(tail,i,cost){
+       const v=weights[i],sum=tail.reduce((x,y)=>x+y,0);
+       if(i===weights.length-1){
+          const rem=(r+t-sum%t)%t;
+          for(let z=v===1?rem:0;z<t;z++){
+             if(v*z%t!==rem)continue;
+             const m=cost-v*(v-1)*(z*z%t)-2*v*tail.reduce((n,y)=>n+(y*z)%t,0);
+             if(m%v)continue;
+             const disc=t*t+4*(m/v);
+             if(disc<0)continue;
+             const b=Math.floor(Math.sqrt(disc));
+             if(b*b!==disc||(t-b)%2)continue;
+             for(const a of [(t+b)/2,(t-b)/2]){
+                if(a<=0||a%t!==z)continue;
+                const left=P-BigInt(sum+v*a);
+                if(left>=0n)return pack(t,[t,left/BigInt(t)],...tail.map(x=>[x,1]),[a,v]);
+             }
+          }
+          return null;
+       }
+       let n=0,same=0;
+       for(let l=i;l<weights.length;l++){n+=weights[l];if(weights[l]===v)same+=v}
+       const q=Math.floor((n*t*t+4*cost)/same);
+       if(q<0)return null;
+       const low=i&&weights[i-1]===v?tail.at(-1):1;
+       for(let a=Math.floor((t+Math.sqrt(q))/2);a>=low;a--){
+          const value=a*(a-t)+(v-1)*(a*a%t)+2*tail.reduce((n,y)=>n+(y*a)%t,0);
+          const g=fill(tail.concat(Array(v).fill(a)),i+1,cost-v*value);
+          if(g)return g;
+       }
+       return null;
+    }
+    return fill([],0,w);
+ }
+ for(const weights of [[1],[2],[1,1],[3],[2,1],[1,1,1]]){
+    const g=pattern(p,d,Number(loss),weights);if(g)return g;
+    if(d===1&&2n*loss-p>=-3n){
+        const y=pattern(2n*p,4,Number(loss-p/2n),weights);if(y)return y;
+    }
+ }
+ if(m<=1000000000000n)throw Error('Check with at most three exceptions failed');
+ return null;
+}
+function exceptionRow(m,r,groups,simplest){
+ const g=sparseVector(m,r);
+ if(!g)return '<div class="kindRow">The deviation is too large to show a vector with the fewest exceptions here. Run this from the project root.<pre>python -B -X utf8 lab/math_ai/theory/prices.py '+m+' --exceptions</pre></div>';
+ if(checks(g).score!==m||signCost(budget(g),r.terms)!==0||g.length>4)throw Error('Invalid optimizer with the fewest exceptions');
+ const e=exceptionsOf(g),a=exceptionsOf(groups);
+ let text='<strong>Minimum exceptions among exact optimizers = '+fmt(e)+'</strong> · '+chapter('both','Exceptions and distinct values');
+ text+='<p class="minor">Remove all copies of a most frequent positive value. The remaining positive entries are exceptions. Among vectors with the fewest exceptions, the minimum number of distinct positive values is '+g.length+'. ';
+ if(simplest){
+    const step=g.length-simplest.length;
+    if(step<0)throw Error('Distinct-value check failed');
+    text+=step?'This exceeds the unrestricted minimum by '+step+'. ':'A single vector attains both minima. ';
+ }
+ if(a===e&&groups.length===g.length)text+='The first vector attains both bounds.</p>';
+ else if(simplest&&simplest.length<groups.length&&exceptionsOf(simplest)===e&&simplest.length===g.length)text+='The vector above with the fewest distinct positive values attains both bounds.</p>';
+ else text+='For the vector below, the number of exceptions is '+fmt(e)+' and the number of distinct positive values is '+g.length+'.</p><p>'+shape(g)+'</p>'+proofOf(g,m);
+ return '<div class="kindRow">'+text+'</div>';
+}
+function twoVectors(m,r){
+ if(m<=381n){
+   return scores[Number(m)][2].map(([q,d])=>groupsOf((d?q.map(a=>[a,d]):q).map(([a,b])=>[a,b,1]))).filter(x=>x.length<3);
+ }
+ if(!r.d)return m===r.end&&r.groups.length<=2?[r.groups]:[];
+ const {p,d}=r,D=BigInt(d),j=p%D,h=H(d,p)-m;
+ if(h>10000000n)return null;
+ const rows=[];
+ function add(t,P,a,v){
+    const x=P-a*v;
+    if(x<0n||x%BigInt(t)!==0n)throw Error('Numerators do not sum to the required total');
+    rows.push(pack(t,[t,x/BigInt(t)],[a,v]));
+ }
+ if(!j&&!h)rows.push(pack(d,[d,p/D]));
+ if(d===1){
+    if(!h)return rows;
+    const L=2n*h-p;
+    if(L<=0n)add(1,p,2n,h);
+    for(let b=3n;b*(b-1n)<=2n*h;b++){
+       const t=b*(b-1n)/2n,q=b*(b-2n);
+       if(h%t===0n)add(1,p,b,h/t);
+       if(L>0n&&L%q===0n)add(4,2n*p,2n*b,L/q);
+    }
+    for(let v=1n;v*(v-2n)<=L;v++){
+       const y=L-v*(v-2n);
+       if(y%(2n*v))continue;
+       const t=1n+2n*y/v,z=isqrt(t);
+       if(z*z!==t)continue;
+       if(z===1n)add(4,2n*p,1n,2n*v);
+       add(4,2n*p,2n+z,2n*v);
+    }
+    return rows;
+ }
+ if(d===2&&p%4n===0n&&m===H(2,p-1n)+3n)for(const a of [3n,5n])add(8,2n*p,a,8n);
+ if(!j&&h>0n&&h%D===0n){
+    const t=h/D;
+    for(let b=2n;b*(b-1n)<=2n*t;b++){
+       const q=b*(b-1n)/2n;
+       if(t%q===0n)add(d,p,b*D,t/q);
+    }
+ }
+ const w=2n*D*h-j*(D-j),hi=1n+D*D/4n+isqrt(w>0n?w:0n);
+ for(let v=1n;v<=hi;v++){
+    if(w%v)continue;
+    for(let a=1n;a<D;a++){
+       if(v*a%D!==j)continue;
+       const disc=D*D+4n*(w/v-(v-1n)*(a*a%D));
+       if(disc<0n)continue;
+       const z=isqrt(disc);
+       if(z*z!==disc)continue;
+       for(const t of z===0n?[D]:[D-z,D+z])
+         if(t>0n&&t%(2n*D)===2n*a&&t*v<=2n*p)add(d,p,t/2n,v);
+    }
+ }
+ return rows;
+}
+// After removing a mode, at most two distinct exceptional values remain. Fix multiplicities and residues, enumerate the first value and solve for the second.
+function twoTails(P,d,h,e){
+ if(h< -BigInt(d*e))return null;
+ const j=Number(P%BigInt(d)),t=2*d*Number(h)-j*(d-j);
+ if(4*t+e*d*d<0)return null;
+ for(let u=1;2*u<=e;u++){
+    const v=e-u;
+    for(let r=0;r<d;r++)for(let s=0;s<d;s++){
+       if((v*r+u*s)%d!==j)continue;
+       const cost=t-v*(v-1)*(r*r%d)-u*(u-1)*(s*s%d)-2*v*u*(r*s%d);
+       if(4*cost+e*d*d<0)continue;
+       const top=(d+Math.floor(Math.sqrt((4*cost+e*d*d)/v)))/2;
+       for(let a=r||2*d;a<=top;a+=d){
+          const y=cost-v*a*(a-d);
+          if(y%u)continue;
+          const b2=d*d+4*(y/u);
+          if(b2<0)continue;
+          const z=Math.floor(Math.sqrt(b2));
+          if(z*z!==b2||(d-z)%2)continue;
+          for(const b of [(d+z)/2,(d-z)/2]){
+              if(b<=0||b===d||b===a||b%d!==s)continue;
+              const n=(P-BigInt(v*a+u*b))/BigInt(d);
+              if(n>=BigInt(v))return pack(d,[d,n],[a,v],[b,u]);
+          }
+       }
+    }
+ }
+ return null;
+}
+function allModes(m,d,p,e){
+ if(d===1){d=4;p*=2}
+ const delta=p*p-2*d*m;
+ for(let u=1;2*u<=e;u++){
+    const v=e-u,lo=Math.max(v,Math.ceil(p*p/delta)-e);
+    for(let a=1;a*a*lo<=delta;a++){
+       if(lo*(a*a+(lo-1)*(a*a%d))>delta)continue;
+       for(let b=1;b*b*v<=delta;b++){
+          if(a===b)continue;
+          const left=p-v*b;
+          for(let c=1;u*c*c<=delta&&u*c<=left-a*lo;c++){
+             if(c===a||c===b||(left-u*c)%a)continue;
+             const n=(left-u*c)/a;
+             const score=n*(n-1)/2*Math.floor(a*a/d)+v*(v-1)/2*Math.floor(b*b/d)+u*(u-1)/2*Math.floor(c*c/d)+n*v*Math.floor(a*b/d)+n*u*Math.floor(a*c/d)+v*u*Math.floor(b*c/d);
+             if(score===m)return pack(d,[a,n],[b,v],[c,u]);
+          }
+       }
+    }
+ }
+ return null;
+}
+function restrictionChoices(m,r,simplest,sparse){
+ if(!sparse||!simplest)return null;
+ const pairs=twoVectors(m,r);
+ if(!pairs)return null;
+ pairs.sort((a,b)=>Number(exceptionsOf(a)-exceptionsOf(b)));
+ if(!!pairs.length!==(simplest.length<=2))throw Error('Count with at most two positive values disagrees with the minimum number of distinct values');
+ const two=pairs[0]||null,one=two?.length===1?two:null;
+ let three=null;
+ if(sparse.length<=3)three=sparse;
+ else if(simplest.length<=3){
+    if(m<=381n){
+       for(const [q,d] of scores[Number(m)][2]){
+          const g=groupsOf((d?q.map(a=>[a,d]):q).map(([a,b])=>[a,b,1]));
+          if(g.length<=3&&(!three||exceptionsOf(g)<exceptionsOf(three)))three=g;
+       }
+    }else{
+       const {p,d}=r,D=BigInt(d),h=H(d,p)-m,delta=p*p-2n*D*m;
+       const best=two||simplest,stop=exceptionsOf(best);
+       three=best;
+       for(let e=Number(exceptionsOf(sparse))+1;BigInt(e)<stop;e++){
+          if(e>128){if(m<=1000000000000n)throw Error('Check of the 128-exception limit failed');three=undefined;break}
+          let g;
+          const q=BigInt(e),x=4n*delta+9n*q*D;
+          if(x*x<144n*D*p*p&&4n*q*delta<p*p){
+             g=twoTails(p,d,h,e);
+             if(!g&&(d===1||d===2))g=twoTails(2n*p,4*d,H(4*d,2n*p)-m,e);
+          }else g=allModes(Number(m),d,Number(p),e);
+          if(g){three=g;break}
+       }
+    }
+ }
+ const picks=[one,two,three,sparse];
+ for(const g of pairs.concat(picks))if(g&&(checks(g).score!==m||signCost(budget(g),r.terms)!==0))throw Error('Mismatch in the objective or coordinate sum');
+ return {pairs,picks};
+}
+// K3 counts a set, R3 minimizes exceptions inside it. Keep the two calculations independent.
+function coinPairs(t,k=null,twos=false){
+ if(t<=0)return Number(t===0);
+ const weight=c=>twos?c*(c-2):c*(c-1)/2;
+ let n=0;
+ for(let b=twos?3:2;weight(b)<=t;b++){
+    const x=weight(b);
+    if(t%x===0&&(k===null||b*(t/x)<k))n++;
+    for(let c=b+1;weight(c)+x<=t;c++){
+       const y=weight(c);
+       const lo=b===2&&k!==null?Math.max(1,Math.floor((2*t-k)/(c*(c-2)))+1):1,hi=Math.floor((t-x)/y);
+       if(lo>hi)continue;
+       if(x===1){n+=hi-lo+1;continue}
+       // x*u+y*v=t, v>=lo. Extended Euclid gives one class modulo x/gcd(x,y).
+       let a=x,g=y,s=0,r=1;
+       while(g){
+          const q=Math.floor(a/g),z=s-q*r,f=a-q*g;
+          s=r;r=z;a=g;g=f;
+       }
+       if(t%a)continue;
+       const step=x/a,v=lo+(((t/a)*s-lo)%step+step)%step;
+       if(v<=hi)n+=1+Math.floor((hi-v)/step);
+    }
+ }
+ return n;
+}
+function residualCount(d,j,w){
+ // At least one numerator with b² != 0 mod d. d=4 counts strict half-integers.
+ const a=1+Math.floor(d*d/4),neg=Math.floor(a*a/4),cap=Math.max(0,w+neg);
+ const bound=Math.abs(w)+a*a;
+ if(bound>8000000)return null;
+ const factors=new Uint16Array(bound+1);
+ for(let p=2;p*p<=bound;p++)if(!factors[p])
+    for(let i=p*p;i<=bound;i+=p)if(!factors[i])factors[i]=p;
+ function divisors(n){
+    const div=[1];
+    while(n>1){
+       const p=factors[n]||n,size=div.length;
+       while(n%p===0){
+          n/=p;
+          for(let i=0;i<size;i++)div.push(div[div.length-size]*p);
+       }
+    }
+    return div;
+ }
+ const res=Array.from({length:d},()=>Array.from({length:d},()=>[]));
+ for(let u=0;u<d;u++)for(let s=1;s<d;s++)if(s*s%d)res[u][u*s%d].push(s);
+ let n=0;
+ for(let v=1;v<=a+Math.floor(Math.sqrt(cap));v++){
+    const delta=d*d+4*(Math.floor(cap/v)-v+1);
+    if(delta<0)continue;
+    const top=Math.floor((d+Math.sqrt(delta))/2);
+    for(let b=1;b<=top;b++){
+       const q=b*b%d;
+       if(!q)continue;
+       const z=w-v*(b*(b-d)+(v-1)*q),r=(j+d-b*v%d)%d;
+       if(z< -neg)continue;
+       if(!r&&z>=0&&z%(2*d*d)===0){
+          if(!z)n++;
+          else for(const x of divisors(z/(2*d*d)))if(Number.isInteger(Math.sqrt(8*x+1)))n++;
+       }
+       if(d===4&&v%2===0&&z>0&&z%4===0)for(const u of divisors(z/4)){
+          const y=z/(4*u)-v+1;
+          if(2*u%4===r&&y>=0&&y%4===0&&Number.isInteger(Math.sqrt(y)))n++;
+       }
+       // Choose the larger multiplicity first. For a tie require b<c.
+       const div=z?divisors(Math.abs(z)):null;
+       for(let i=0;i<(div?div.length:v);i++){
+          const u=div?div[i]:i+1;
+          if(u>v)continue;
+          for(const s of res[u%d][r]){
+             const y=z/u-(u-1)*(s*s%d)-2*v*(b*s%d);
+             const root=Math.sqrt(d*d+4*y);
+             if(!Number.isInteger(root)||(d+root)%2)continue;
+             const c=(d+root)/2;
+             if(c%d===s&&c!==b&&(u<v||b<c))n++;
+             const l=d-c;
+             if(root>0&&l>0&&l%d===s&&l!==b&&(u<v||b<l))n++;
+          }
+       }
+    }
+ }
+ return n;
+}
+function threeCount(m,r){
+ if(m<=381n)return scores[Number(m)][2].filter(([q,d])=>groupsOf((d?q.map(a=>[a,d]):q).map(([a,b])=>[a,b,1])).length<=3).length;
+ const {p,d}=r;
+ if(!d)return m===r.end&&r.groups.length<=3?Number(totalCount(m,r,false)):0;
+ const gap=H(d,p)-m;
+ if(gap>1500000n)return null;
+ const h=Number(gap),j=Number(p%BigInt(d));
+ if(d===1){
+    const k=p>2n*gap+2n?2*h+2:Number(p),L=2*h-k;
+    const half=L< -1?0:residualCount(4,2*k%4,4*L);
+    return half===null?null:coinPairs(h,k)+coinPairs(L,null,true)+half;
+ }
+ const extra=d===2&&p%4n===0n&&m===H(2,p-1n)+3n?2:0;
+ const q=residualCount(d,j,2*d*h-j*(d-j));
+ return q===null?null:q+extra+(!j&&h%d===0?coinPairs(h/d):0);
+}
+const nearCache=new Map();
+function nearbyData(m,r=null,trade=null,three=null){
+ if(nearCache.has(m))return nearCache.get(m);
+ const rec=r||findRecord(m);
+ const t=trade||restrictionChoices(m,rec,simpleVector(m,rec),sparseVector(m,rec));
+ const k=three??threeCount(m,rec);
+ if(k===null||(!t&&exactVector(m,rec))||(t&&t.picks[2]===undefined))throw Error('Could not compute the count or minimum number of exceptions for a nearby target');
+ if(t&&(t.pairs.length>k||Boolean(k)!==Boolean(t.picks[2])))throw Error('Distinct-value restriction and count disagree for a nearby target');
+ const e=i=>t?.picks[i]?Number(exceptionsOf(t.picks[i])):null;
+ const row={m,cost:rec.cost,sizes:[[t?.pairs.length||0,e(1)],[k,e(2)]]};
+ if(nearCache.size>=72)nearCache.delete(nearCache.keys().next().value);
+ nearCache.set(m,row);
+ return row;
+}
+function nearbyPanel(m){
+ if(m>1000000000000n)return '';
+ const start=m>5n?m-5n:1n,first=start>999999999990n?999999999990n:start;
+ const auto=[107n,335n,1037n,2713n,345845n,1703087n,3924523n,47707296713n,408811900901n,998317710444n].includes(m);
+ return '<details id="nearby" data-start="'+first+'"'+(auto?' open':'')+'><summary>Counts and minimum exceptions for 11 consecutive targets</summary><div class="inside">'+
+   '<div class="line" role="group" aria-label="Limit on distinct positive values for nearby targets"><button data-near="0" aria-pressed="false">At most 2 values</button><button data-near="1" aria-pressed="true">At most 3 values</button></div>'+
+   '<div id="nearData"></div><p class="minor">For each M, count only vectors satisfying T(x) = g(M), Φ(x) = M and the limit on distinct positive values. Each column uses its own maximum as the scale. A dash means no vector qualifies. Select a row to view that target.</p>'+
+   '<p>'+chapter('k3jump','Why adjacent counts can differ by a factor of thousands')+' · '+chapter('spikes','How much can the minimum change?')+'</p></div></details>';
+}
+function nearBars(m,rows,idx){
+ const limits=[0,1].map(i=>Math.max(1,...rows.map(t=>t.sizes[idx][i]||0)));
+ const cell=(x,i)=>'<span class="'+(i?'exc':'count')+'"><i aria-hidden="true" style="width:'+((x||0)*100/limits[i])+'%"></i><b>'+(x===null?'—':fmt(x))+'</b></span>';
+ let s='<div class="nf key"><span>Target M</span><span>Count</span><span>Min. exceptions</span></div>',last='';
+ for(const t of rows){
+    if(t.cost!==last)s+='<div class="priceTag">g(M) = '+t.cost+'</div>';
+    last=t.cost;
+    const [k,e]=t.sizes[idx];
+    s+='<a href="#score/'+t.m+'" class="nf'+(m===t.m?' here':'')+'"'+(m===t.m?' aria-current="true"':'')+' aria-label="M = '+fmt(t.m)+', count '+fmt(k)+', '+(e===null?'no solution':'minimum number of exceptions '+fmt(e)+'')+'"><span>'+fmt(t.m)+'</span>'+cell(k,0)+cell(e,1)+'</a>';
+ }
+ return s;
+}
+function mountNearby(m){
+ const section=$('nearby');
+ if(!section)return;
+ const box=$('nearData'),first=BigInt(section.dataset.start);
+ const rows=[],tabs=section.querySelectorAll('button[data-near]');
+ let idx=1,working=false;
+ function show(){if(rows.length===11)box.innerHTML=nearBars(m,rows,idx)}
+ for(const b of tabs)b.onclick=()=>{
+    idx=Number(b.dataset.near);
+    for(const t of tabs)t.setAttribute('aria-pressed',String(t===b));
+    show();
+ };
+ function fill(){
+    if(!section.open||!section.isConnected||working||rows.length===11)return;
+    working=true;
+    box.setAttribute('aria-busy','true');
+    function step(){
+       if(!section.isConnected||!section.open){working=false;return}
+       try{
+          const t=performance.now();
+          do{rows.push(nearbyData(first+BigInt(rows.length)))}while(rows.length<11&&performance.now()-t<16);
+          if(rows.length<11){
+             box.textContent='Comparing '+rows.length+' / 11 targets…';
+             requestAnimationFrame(step);
+          }else{
+             working=false;box.removeAttribute('aria-busy');show();
+          }
+       }catch(err){
+          working=false;console.error(err);box.removeAttribute('aria-busy');
+          box.textContent='Nearby counts are incomplete. Use prices.py --choices --three in the computation section to check each target.';
+       }
+    }
+    box.textContent='Computing nearby counts…';
+    requestAnimationFrame(step);
+ }
+ section.ontoggle=fill;fill();
+}
+// K3=2 or 3 leaves a bounded loss even when the score itself has hundreds of digits.
+// Enumerate only the two exceptional sizes, and recover the main multiplicity exactly.
+function lastFew(m,r,k){
+ const {p,d}=r;
+ if(m<=381n)return scores[Number(m)][2].map(([q,t])=>groupsOf((t?q.map(a=>[a,t]):q).map(([a,b])=>[a,b,1]))).filter(g=>g.length<=3);
+ if(d<=1)return enumerateChoices(m,r,BigInt(k)).map(t=>t.v);
+ const h=H(d,p)-m;
+ if(h>1819n||h< -2n)throw Error('Deviation outside the proven range');
+ const j=Number(p%BigInt(d)),w=2*d*Number(h)-j*(d-j),a=1+Math.floor(d*d/4);
+ const cap=w+Math.floor(a*a/4),out=[],singles=[[0,0,0]];
+ function add(b,v,c,u){
+    const left=p-BigInt(b*v+c*u);
+    if(left>=0n&&left%BigInt(d)===0n)out.push(pack(d,[d,left/BigInt(d)],[b,v],[c,u]));
+ }
+ if(w===0&&!j)add(0,0,0,0);
+ for(let b=1;b*(b-d)<=cap;b++){
+    if(b===d)continue;
+    for(let v=1;v<=Math.max(a+Math.sqrt(Math.max(0,cap)),cap/(2*d*d));v++){
+       const cost=v*(b*(b-d)+(v-1)*(b*b%d));
+       if(cost>cap)continue;
+       for(const [c,u,q] of singles)if(b!==c&&cost+q+2*(b*c%d)*v*u===w)add(b,v,c,u);
+       singles.push([b,v,cost]);
+    }
+ }
+ return out;
+}
+function fewPanel(m,r,k){
+ const forms=lastFew(m,r,k);
+ if(forms.length!==k||forms.some(g=>g.length>3||signCost(budget(g),r.terms)!==0||checks(g).score!==m))throw Error('Filtered solutions failed verification');
+ forms.sort((a,b)=>Number(exceptionsOf(a)-exceptionsOf(b)));
+ return '<details class="pairlist twins" open><summary>Compare the '+k+' qualifying solutions</summary><div class="twinrow">'+forms.map((g,i)=>'<div><b>Solution '+(i+1)+' · Exceptions '+fmt(exceptionsOf(g))+'</b><p>'+shape(g)+'</p>'+proofOf(g,m)+'</div>').join('')+'</div></details>';
+}
+function tradePanel(m,r,simplest,sparse){
+ const result=restrictionChoices(m,r,simplest,sparse);
+ if(!result)return '';
+ const {pairs,picks}=result;
+ const k3=nearCache.get(m)?.sizes[1][0]??threeCount(m,r);
+ if(m<=1000000000000n)nearbyData(m,r,result,k3);
+ const list='<div class="shortlist"><span>At most 2 values · <b>'+fmt(pairs.length)+'</b></span><span>At most 3 values · <b>'+(k3===null?'See method':fmt(k3)+'')+'</b></span>'+
+   (k3===1?chapter('one3','When is the solution unique?'):k3===2?chapter('two3','Total count when two qualify'):k3===3?chapter('three3','Structure when three qualify'):chapter('k3jump','Adjacent targets'))+'</div>'+
+   (k3===null?'<pre>python -B -X utf8 lab/math_ai/theory/prices.py '+m+' --three</pre>':'');
+ const first=picks.findIndex(Boolean),best=sparse.length-1;
+ const change=best-first;
+ const title=change?'How does limiting distinct values affect the fewest possible exceptions?':'One vector minimizes both distinct values and exceptions';
+ const note='Only exact optimizers are compared. Remove all copies of a most frequent positive value and count the remaining positive entries as exceptions. Choose a limit on distinct positive values to see a vector with the fewest exceptions.';
+ const tab=picks.map((g,i)=>'<button type="button" data-limit="'+(i+1)+'" aria-pressed="'+(i===best)+'"'+(g?'':' disabled')+'><span>At most '+(i+1)+'</span><strong>'+(g?fmt(exceptionsOf(g))+' exc.':g===undefined?'Over 128 exc.':'No solution')+'</strong></button>').join('');
+ const item=picks.map((g,i)=>g?'<div data-choice="'+(i+1)+'"'+(i===best?'':' hidden')+'><p>'+shape(g)+'</p>'+proofOf(g,m)+'</div>':'').join('');
+ const more=picks[2]===undefined?'<p class="minor">With at most three distinct positive values, no solution has 128 or fewer exceptions. Run this for the full result.</p><pre>python -B -X utf8 lab/math_ai/theory/prices.py '+m+' --choices</pre>':'';
+ const explain=change===2&&picks[2]===undefined?'The limit must rise from two values to four to attain the minimum number of exceptions.':change===2&&picks[2]?(exceptionsOf(picks[1])===exceptionsOf(picks[2])?'Allowing three values does not reduce the number of exceptions. Four are needed.':'The minimum number of exceptions drops at each step from two to three to four values.'):change?'Minimizing exceptions requires one more distinct positive value.':change===0?'A limit of '+(first+1)+' suffices to reach the minimum number of exceptions, which is '+fmt(exceptionsOf(sparse))+'.':'';
+ let all='';
+ if(pairs.length>1)all='<details class="pairlist"><summary>Show all '+pairs.length+' solutions with at most two distinct positive values</summary>'+pairs.map((g,i)=>'<div><span class="minor">Solution '+(i+1)+' · Exceptions '+fmt(exceptionsOf(g))+'</span><p>'+shape(g)+'</p>'+proofOf(g,m)+'</div>').join('')+'</details>';
+
+ if((k3===2||k3===3)&&pairs.length<k3)all+=fewPanel(m,r,k3);
+ const jump=pairs.length>=17?'kintro':'twomany';
+ return '<section class="trade" id="trade"><h3>'+title+'</h3><p class="minor">'+note+'</p>'+list+'<div class="tradeGrid" role="group" aria-label="Limit on distinct positive values">'+tab+'</div><div class="tradePick" aria-live="polite">'+item+'</div><p class="minor">'+explain+' '+chapter('both','Distinct values and exceptions')+' · '+chapter(jump,'Counts with at most two distinct positive values')+'</p>'+more+all+'</section>';
+}
+function mountTrade(){
+ const pane=$('trade');
+ if(!pane)return;
+ for(const b of pane.querySelectorAll('button[data-limit]')){
+    b.onclick=()=>{
+       for(const d of pane.querySelectorAll('button[data-limit]'))d.setAttribute('aria-pressed',String(d===b));
+       for(const r of pane.querySelectorAll('[data-choice]'))r.hidden=r.dataset.choice!==b.dataset.limit;
+    }
+ }
+}
+function pureTriangles(h){
+ if(triCache&&triCache.h===h)return triCache;
+ const a=Array(h+1).fill(0n);a[0]=1n;
+ const cum=[],weights=[];
+ for(let q=2;q*(q-1)/2<=h;q++){
+    const v=q*(q-1)/2;
+    for(let i=v;i<=h;i++)a[i]+=a[i-v];
+    weights.push(v);cum.push(a[h]);
+ }
+ const size=a[h],median=2+cum.findIndex(t=>2n*t>=size);
+ let kinds=size,extras=0n;
+ for(const v of weights){
+    kinds+=a[h-v];
+    for(let k=h-v;k>=0;k-=v)extras+=a[k];
+ }
+ return triCache={h,size,cum,median,kinds,extras,over:a.reduce((x,y)=>x+y,0n)};
+}
+function trianglePanel(m,r,over){
+ if(over||r.d!==1)return '';
+ const h=H(1,r.p)-m;
+ if(h<20n||h>60000n||2n*h>=r.p-1n)return '';
+ const {cum,size,median,kinds,extras}=pureTriangles(Number(h));
+ const last=cum.length+1;
+ const mean=x=>(Number(x*1000n/size)/1000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return '<section class="dist"><h3>Uniform sampling over exact optimizers</h3><p>On average a vector has <b>'+mean(kinds)+'</b> distinct positive values'+(3n*h<r.p?', with an average of <b>'+mean(extras)+'</b> entries other than 1':'')+'. At least one optimizer has no coordinate above 2. The median of the largest coordinate is <b>'+median+'</b>. Across all exact optimizers it can reach <b>'+last+'</b>.</p>'+
+ '<label for="peakLimit">Largest coordinate allowed</label><input id="peakLimit" type="range" min="2" max="'+last+'" value="'+median+'"><div class="meter"><i id="peakFill"></i></div><div id="peakInfo" role="status"></div>'+
+ '<p class="minor">Move the slider to count optimizers under the bound. Counts are exact and use partitions into triangular numbers. Percentages are shown to two decimal places. '+chapter('guide','Why the three statistics differ')+'</p></section>';
+}
+function mountTriangle(){
+ const slider=$('peakLimit');
+ if(!slider)return;
+ const {cum,size}=triCache;
+ slider.oninput=()=>{
+   const v=Number(slider.value),n=cum[v-2];
+   const p=Number((n*20000n+size)/(2n*size))/100;
+   $('peakFill').style.width=p+'%';
+   const label=p===0&&n>0n?'under 0.01%':p===100&&n<size?'over 99.99%':p.toFixed(2)+'%';
+   $('peakInfo').innerHTML='Largest coordinate ≤ <b>'+v+'</b>. This retains <b>'+label+'</b> of the optimizers. Count = '+fmt(n)+'.';
+ };
+ slider.oninput();
+}
+
+function enumerateChoices(m,r,n){
+ if(n===null||n<2n||n>1800n||m<=381n)return null;
+ const {p,d}=r,rows=[];
+ function put(g){
+    const v=groupsOf(g).sort((a,b)=>Number(b[0]-a[0]));
+    const {score,parts}=checks(v);
+    if(score!==m||signCost(budget(v),r.terms)!==0)throw Error('Candidate solution failed verification');
+    const [a,t]=v[0],kinds=v.length,other=Number(parts-v.reduce((z,x)=>z>x[2]?z:x[2],0n));
+    rows.push({v,parts,peak:Number(a*a)/t,kinds,other});
+ }
+ if(!d){
+    const g=r.groups,t=g[0][1],times=a=>g.find(z=>z[0]===BigInt(a))?.[2]||0n;
+    put(g);
+    if(t===12)put(pack(12,[6,times(6)-2n],[4,4],[3,1]));
+    else if(t===36)put(pack(36,[12,times(12)],[9,times(9)],[4,2]));
+    else if(t===150)put(pack(150,[30,times(30)],[25,times(25)],[6,2]));
+    else if(t===80){
+        const c=times(16);
+        put(pack(80,[20,times(20)],[16,c],[5,2]));
+        if(c===2n)for(const z of [1,2])put(pack(80,[20,times(20)-4n],[16,7],[10/z,z]));
+    }
+ }else{
+    const h=H(d,p)-m;
+    if(h>100n)return null;
+    // q>=1 for a nonzero residue. Unused positions have q=0.
+    function lift(D,P,b,left){
+       const chosen=[];
+       function go(a,l,q,E){
+          if(a===D){
+             const sum=chosen.reduce((x,y)=>x+y,0),w=P-BigInt(sum);
+             if(E===0&&w>=0n&&w%BigInt(D)===0n)put([...chosen.map(x=>[x,D,1]),[D,D,w/BigInt(D)]]);
+             return;
+          }
+          const saved=chosen.length;
+          if(a)for(let i=0;i<l;i++)chosen.push(a);
+          go(a+1,b[a+1],1,E);
+          chosen.length=saved;
+          if(l===0)return;
+          for(let k=q;;k++){
+             const cost=D*k*(k-1)/2+a*k;
+             if(cost>E)break;
+             chosen.push(a+D*k);
+             go(a,l-1,k,E-cost);
+             chosen.pop();
+          }
+       }
+       go(0,Infinity,2,left);
+    }
+    const j=Number(p%BigInt(d)),q=[0],c=[0],u=Array(d+1).fill(0),b=[0];
+    for(let a=d-1;a>0;a--){
+        q[a]=a*a%d;c[a]=a*(d-a)+q[a];
+        u[a]=u[a+1]+Math.floor(c[a]*c[a]/(4*q[a]));
+    }
+    function profiles(a,rem,res){
+        if(a===d){
+            if(res%d===j&&rem>=0&&rem%(2*d)===0)lift(d,p,b,rem/(2*d));
+            return;
+        }
+        let w=c[a];
+        for(let i=1;i<a;i++)w-=2*b[i]*((a*i)%d);
+        for(let k=0;;k++){
+           const z=rem+k*(w-q[a]*k);
+           if(z+u[a+1]<0){
+              if(w-2*q[a]*k<=0)break;
+              continue;
+           }
+           b[a]=k;profiles(a+1,z,res+a*k);
+        }
+    }
+    profiles(1,2*d*Number(h)-j*(d-j),0);
+    if(d===1&&2n*h-p>=-1n){
+       const L=Number(2n*h-p);
+       for(let v=1;v*(v-2)<=L;v++)for(let a=0;a<=2*v;a++){
+          const s=2*v-a,w=L-v*(v-2)-a*s;
+          for(let i=0;i*(2*v-1)<=w;i++){
+             const y=w-i*(2*v-1);
+             if(y%2===0)lift(4,2n*p,[0,a,i,s],y/2);
+          }
+       }
+    }
+    if(d===2&&p>=20n&&p%4n===0n&&m===H(2,p-1n)+3n)
+        for(const a of [3,5])put(pack(8,[8,p/4n-BigInt(a)],[a,8]));
+ }
+ if(BigInt(rows.length)!==n||new Set(rows.map(t=>t.v.join('/'))).size!==rows.length)throw Error('Enumerated solutions disagree with the independent count');
+ rows.sort((a,b)=>a.peak-b.peak||a.kinds-b.kinds||a.other-b.other||Number(a.parts-b.parts));
+ const frontier=[];
+ for(const row of rows){
+   row.best=!frontier.some(t=>t.kinds<=row.kinds&&t.other<=row.other&&(t.peak<row.peak||t.kinds<row.kinds||t.other<row.other));
+   if(row.best)frontier.push(row);
+ }
+ return rows;
+}
+let inspection=null;
+function choicePanel(items){
+ inspection=items;
+ const opts=(key,label,show)=>'<select id="pick'+key+'" aria-label="'+label+'"><option value="">'+label+' (any)</option>'+
+  items.filter((t,i,a)=>a.findIndex(q=>q[key]===t[key])===i).sort((a,b)=>a[key]-b[key])
+    .map(t=>'<option value="'+t[key]+'">'+label+' ≤ '+show(t)+'</option>').join('')+'</select>';
+ return '<section class="pickArea"><h2>Compare exact optimizers ('+fmt(items.length)+')</h2><p>Remove all copies of a most frequent positive value. The remaining positive entries are exceptions. Compare the largest coordinate, the number of distinct positive values and the number of exceptions. An optimizer is nondominated if no other optimizer reduces at least one of these three quantities without increasing another. '+chapter('joint','Why trade-offs arise')+'</p>'+
+ '<div class="search">'+opts('peak','Maximum',t=>unitLabel(t.v[0][0],t.v[0][1]))+opts('kinds','Distinct values',t=>t.kinds)+opts('other','Exceptions',t=>t.other)+
+ '<button id="onlyBest" aria-pressed="false">Nondominated only</button><button id="clearPick">Reset</button></div><div id="pickList" aria-live="polite"></div></section>';
+}
+function filterChoices(m,offset=0){
+ const better=$('onlyBest').getAttribute('aria-pressed')==='true';
+ const items=inspection.filter(t=>(!better||t.best)&&['peak','kinds','other'].every(k=>!$('pick'+k).value||t[k]<=Number($('pick'+k).value)));
+ let page=items.slice(offset,offset+20);
+ $('pickList').innerHTML='<p class="minor">Matches = '+items.length+''+(items.length?'. Showing '+(offset+1)+'–'+(offset+page.length)+'. Expand to verify.':'. Try relaxing one limit.')+'</p>'+
+ page.map(t=>'<div class="choice"><div class="minor">'+(t.best?'<b>Nondominated</b> · ':'')+'Largest coordinate '+unitLabel(t.v[0][0],t.v[0][1])+' · Distinct values '+t.kinds+' · Exceptions '+t.other+'</div><div>'+shape(t.v)+'</div>'+proofOf(t.v,m)+'</div>').join('')+
+ (offset?'<button id="previousPick">Previous</button> ':'')+(offset+20<items.length?'<button id="nextPick">Next</button>':'');
+ if($('previousPick'))$('previousPick').onclick=()=>filterChoices(m,offset-20);
+ if($('nextPick'))$('nextPick').onclick=()=>filterChoices(m,offset+20);
+}
+function mountChoices(m){
+ if(!$('pickList'))return;
+ for(const s of ['peak','kinds','other'])$('pick'+s).onchange=()=>filterChoices(m);
+ const b=$('onlyBest');
+ function set(on){
+   b.setAttribute('aria-pressed',String(on));b.textContent=on?'Show all':'Nondominated only';filterChoices(m);
+ }
+ b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true');
+ $('clearPick').onclick=()=>{for(const s of ['peak','kinds','other'])$('pick'+s).value='';set(false)};
+ filterChoices(m);
+}
+
+function resultHTML(m,r,over){
+ const vector=exactVector(m,r);
+ const missing=vector===null;
+ const count=totalCount(m,r,over);
+ const title='Minimum sum g(M)';
+ const groups=vector||r.groups;
+ if(signCost(budget(groups),r.terms)!==0)throw Error('Sum of coordinates differs from g(M)');
+ const term=over?'Optimizers with Φ ≥ M':'Exact count N(M)';
+ const n=count===null?'See recurrence':fmt(count);
+ const lower=missing?box(`<b>N(M) = 0. No exact optimizer exists.</b> The only vector with T(x) = g(M) and Φ(x) ≥ M has Φ(x) = ${fmt(r.end)}. Requiring Φ(x) = M leaves the infimum of T at g(M), but no vector attains it. For every ε > 0 there is a vector with Φ(x) = M and T(x) &lt; g(M) + ε. ${chapter('gap','Why is the infimum unattained?')}`,true):'';
+ const x=hint(m);
+ const metric=`<p class="minor">${over?'Count all optimizers with Φ(x) ≥ M, including those with Φ(x) > M.':'N(M) counts only optimizers with Φ(x) = M.'}</p><div class="result"><div><span>${title}</span><b>${r.cost}</b></div><div><span>${term}</span><b>${n}</b></div></div>`;
+ const formula=count===null?box(`The partition count for this target exceeds the reader’s calculation limit. ${chapter('countall','See the exact recurrence')}. To compute N(M), run this command in the project root. The farther M lies from the right endpoint, the more time and memory the calculation usually takes.<pre>python -B -X utf8 lab/math_ai/theory/prices.py ${m} --count</pre>${over?'For the count with Φ(x) ≥ M, add the exact counts from M through the right endpoint of this plateau.':''}`):'';
+ const priceInfo=`<div class="kicker">${r.terms.length>1?'Mixed radicals':r.d===1?'Integer minimum':r.d?'One square class':'Exceptional vector'}　／　${missing?'No exact optimizer':'Exact optimizer exists'}</div>`;
+ const special=[345845n,3924523n].includes(m)?'three3':[135521n,1703087n,1703129n].includes(m)?'two3':m>=408811900900n&&m<=408811900902n?'r128':m===762240n?'k3record':[107n,335n,1037n,2713n].includes(m)?'one3':[47707296713n,998317710444n].includes(m)?'k3jump':[39n,514n,842n].includes(m)?'both':[37893n,38519n,897841530n].includes(m)?'jointTable':[403920n,677725864200n,1360159208100n].includes(m)?'kintro':m===241n?'inv':m===1859n||m===1984n?'near':m>=966570529n&&m<=966790378n||m===1696806243n?'crossover':m===15768n?'sixthstep':m===12n||m===19356n||m===19460n?'steps':(m===967n||m===1343n||m===4299n)?'twoexceptions':m===205313n?'dominance':m===499999450000n?'guide':m>=580647n&&m<=580701n?'phase':m>=19326n&&m<=19460n?'evenstep':m>=309n&&m<=315n?'thirdstep':(m===1003n||m===1379n)?'joint':m===2712n?'space':m===213n||m===381n?'mix':[157n,3488n,211470054n,1984658083n].includes(m)?'exactE':m===479796791794236774297390662776409n?'rare':missing?'gap':m<=30n?'first':m<=36n?'case':m<=381n?'small':r.end===m?'types':r.d===1?'count':'countall';
+ const eq=`<div class="witness"><div class="kicker">${missing?'Unique optimizer for Φ ≥ M':count===1n?'Unique exact optimizer':'An exact optimizer'}</div><p class="example">${shape(groups)}</p>${proofOf(groups,missing?r.end:m)}${!missing&&(r.d!==3||H(3,r.p)-m<10000000n)?`<p class="minor">This vector minimizes the largest coordinate among all exact optimizers. ${chapter('minmax','Proof')}</p>`:''}</div>`;
+ const simplest=missing?null:simpleVector(m,r);
+ if(simplest&&(checks(simplest).score!==m||signCost(budget(simplest),r.terms)!==0))throw Error('Invalid optimizer with fewest distinct values');
+ const trade=missing||!simplest?'':tradePanel(m,r,simplest,sparseVector(m,r));
+ const exception=missing||trade?'':exceptionRow(m,r,groups,simplest);
+ const kinds=simplest?'<div class="kindRow"><strong>Each exact optimizer needs at least '+simplest.length+' distinct positive value'+(simplest.length===1?'':'s')+'</strong>　'+chapter('kinds','Criterion')+(simplest.length<groups.length?'<p>'+shape(simplest)+'</p>'+proofOf(simplest,m):'<span class="minor">　The vector above attains this bound.</span>')+'</div>':'';
+ let all='';
+ if(m<=381n){
+    let rows=[];
+    for(let i=m;i<=(over?r.end:m);i++)rows.push(Number(i));
+    all=`<h2>${over?'Optimizers with Φ ≥ M':'Exact optimizers'} (${n})</h2><p class="minor">Permutations and zeros are ignored. Select a vector to check each pair. A divisor after parentheses applies to every coordinate.</p>${rows.map(i=>scores[i][2].map((v,k)=>solveLine(v,i,k)).join('')).join('')}`;
+ }else if(!over||r.end===m){
+    const items=enumerateChoices(m,r,count);
+    if(items)all=choicePanel(items);
+ }else if(!missing&&count!==1n&&over&&r.end!==m){
+    all=`<p class="minor">One exact optimizer is shown above. To count all optimizers with Φ ≥ M, sum N from M through the right endpoint of this plateau.</p>`;
+ }
+ return priceInfo+metric+(!over?inverseLink(count):'')+lower+categorySplit(m,r,count,over)+(x?box(x):'')+eq+(trade||kinds+exception)+nearbyPanel(m)+formula+trianglePanel(m,r,over)+strip(m,r,over)+
+    actions(chapter(special,'Proof','action')+chapter('formula','Minimum-sum formula','alt')+chapter('count','Plateaus and counts','alt'))+all;
+}
+function parseGroup(raw){
+ const n=parseScore(String(raw??'').normalize('NFKC'));
+ return n!==null&&n<=BigInt(groupLimit)?Number(n):null;
+}
+function byGroup(r,label,cls=''){return link('inverse/'+r,label||'r = '+fmt(r),cls)}
+function inverseLink(n){
+ if(n===null||n>BigInt(groupLimit))return '';
+ const r=Number(n),item=inverse[r];
+ if(!item)return '';
+ const memo=item[0]?'Infinitely many targets satisfy N(M) = '+fmt(r):item[1].length===1?'This is the only positive integer M with N(M) = '+fmt(r):'Exactly '+item[1].length+' positive integers M satisfy N(M) = '+fmt(r);
+ return '<p class="invLink">'+byGroup(r,memo+'　Find targets →')+'</p>';
+}
+function inverseAnswer(r){
+ if(r===null)return box('Enter an integer from 0 to '+fmt(groupLimit)+'.',true);
+ const it=inverse[r],name='N(M) = '+fmt(r);
+ const intro='<div class="invAnswer'+(!it?' gone':'')+'">';
+ if(!it){
+    const next=[r-1,r+1].filter(x=>x>0&&x<=groupLimit&&inverse[x]).map(x=>byGroup(x)).join(', ');
+    return intro+'<h2>'+name+' has no solution</h2><p>No positive integer M satisfies this equation. '+(r===54?'Every integer from 1 to 53 occurs, making 54 the smallest missing positive count.':next?'Nearby attainable counts include '+next+'.':'')+'</p><p class="minor">For each sequence, the proof bounds every term beyond a cutoff above the requested count. Checking the finitely many exceptions then covers all positive targets. '+chapter('inv','Proof')+'</p></div>';
+ }
+ const [rec,targets,pattern,rate,observed]=it;
+ const hits=targets.map(x=>byScore(x)).join(', ');
+ let title=rec?'Infinitely many positive targets':targets.length===1?'One positive target':'Exactly '+targets.length+' positive targets';
+ let text=rec?'The first target is '+byScore(targets[0])+'.':'Complete list of targets · '+hits+'.';
+ if(rec)text+=' For 1 ≤ M ≤ 10¹² there are <b>'+fmt(observed)+'</b> such targets.';
+ let note='';
+ if(!r)note='When T(x) = g(M), Φ(x) can equal M + 1 but cannot equal M. '+chapter('gap','Why exact optimizers can fail to exist');
+ else if(r===13)note='g(241) = 23. One of ten candidate integer partitions needs a sum of at least 24, leaving nine integer vectors. Four more vectors have nonintegral half-integer coordinates. '+chapter('inv','Classification of the 13 optimizers');
+ else if(r===97)note='Both targets are 32 below the right endpoint of their plateau. Separating integer vectors from nonintegral half-integer vectors gives N(1,859) = 91 + 6 and N(1,984) = 92 + 5. '+chapter('twice','How the two targets are related');
+ else if(!rec)note='The search covers every positive integer target. '+chapter('inv','Proof of completeness');
+ else{
+   const [d,j,h]=pattern;
+   const hLabel=h===0?'the target equals the reference value':h<0?'the target exceeds the reference value by '+(-h):'the target falls below the reference value by '+h;
+   const family=d===1?' For sufficiently large integer g(M) and deficit '+h+', triangular partitions give the count.':' The minimum sum is g(M) = p / √'+d+', p ≡ '+j+' (mod '+d+'), and '+hLabel+'.';
+   note=(targets.length>1?'Another example is '+byScore(targets.at(-1))+'.':'')+family+' '+chapter('inv','Why this count recurs');
+ }
+ const extra=rec?'<p class="minor">As X tends to infinity, the number of qualifying targets M ≤ X divided by √X tends to approximately '+rate.toFixed(8)+'. '+chapter('inv','Derivation')+'</p>':'';
+ return intro+'<h2>'+name+' · '+title+'</h2><p>'+text+'</p><p class="minor">'+note+'</p>'+extra+'</div>';
+}
+function inversePage(r){
+ return '<div class="inverse">'+head('Inverse problem　/　Unrestricted dimension','Which positive integers M satisfy N(M) = r?','N(M) counts exact optimizers. Such vectors satisfy T(x) = g(M) and Φ(x) = M. Permutations and zeros do not affect the count.')+
+ '<div class="invLayout"><section class="box"><form id="reverse" class="line"><label for="groupNum">Count r</label><input id="groupNum" inputmode="numeric" placeholder="0 to '+fmt(groupLimit)+'" value="'+(r===null?'':r)+'"><button class="action" type="submit">Find M</button></form><div id="groupHelp" role="status" class="minor">Search r from 0 to '+fmt(groupLimit)+'. There is no upper bound on M.</div>'+
+ actions([0,13,29,47,54,55,97,1024].map(k=>byGroup(k,fmt(k),'alt '+(r===k?'on':''))).join(''))+'<div id="invResult" aria-live="polite">'+inverseAnswer(r)+'</div></section>'+
+ '<section><div class="invTools"><button id="invBack">Previous</button><h2 id="invTitle"></h2><button id="invForward">Next</button></div>'+
+ '<div id="invKey" class="invKey"></div><div id="invMap" aria-label="Select a count" class="invMap"></div><p class="minor">Select r for all targets or the smallest example. Among 1 to 5,000, there are 557 counts that occur infinitely often, 458 that occur a positive finite number of times, and 3,985 that never occur.</p></section></div>'+
+ actions(chapter('inv','Why N(M) ≠ 54','action')+chapter('distinctCounts','Sampling schemes','alt')+byScore(241,'All 13 optimizers','alt')+link('compare/drops','Adjacent counts','alt'))+'</div>';
+}
+function mountInverse(r){
+ const renderGrid=start=>{
+   const end=Math.min(groupLimit,start+99),totals=[0,0,0],a=[];
+   const names=['Infinite','Finite','Absent'],classes=['invLoop','invFew','invNone'];
+   for(let x=start;x<=end;x++){
+     const i=!inverse[x]?2:inverse[x][0]?0:1;
+     totals[i]++;
+     const label='Count '+x+', '+names[i];
+     a.push('<a href="#inverse/'+x+'" class="'+classes[i]+'" title="'+label+'" aria-label="'+label+'"'+(x===r?' aria-current="true"':'')+'>'+x+'</a>');
+   }
+   $('invTitle').textContent='r = '+fmt(start)+' to '+fmt(end);
+   $('invKey').innerHTML=names.map((s,i)=>'<span class="'+classes[i]+'">'+s+' '+totals[i]+'</span>').join('');
+   $('invMap').className='invMap'+(end>=1000?' long':'');$('invMap').innerHTML=a.join('');
+   $('invBack').disabled=start===1;$('invForward').disabled=end===groupLimit;
+   $('invBack').onclick=()=>renderGrid(start-100);$('invForward').onclick=()=>renderGrid(start+100);
+ };
+ renderGrid(1+100*Math.floor((Math.max(1,r||1)-1)/100));
+ $('reverse').onsubmit=e=>{
+   e.preventDefault();const n=parseGroup($('groupNum').value);
+   if(n===null){$('groupHelp').innerHTML='<span class="warn">Enter an integer from 0 to '+fmt(groupLimit)+'.</span>';$('groupNum').focus();return}
+   if(location.hash==='#inverse/'+n)display();else location.hash='inverse/'+n;
+ };
+}
+function compare(){
+ return `<div class="center">${head('1 ≤ M ≤ 1,000　／　Unrestricted dimension','How N(M) and g(M) change','For example, N(17) = N(18) = 4, while g(17) = g(18) &lt; g(19). Comparing g(M) and g(M + 1) identifies the right endpoints of plateaus.')}
+ ${actions(byScore(2713,"Unique with at most three values","action")+byScore(408811900901,"Compare 11 successive targets","alt")+chapter("k3jump","Three growth rates","alt"))}
+ ${actions(link('compare/drops','61 drops on one plateau','action')+link('compare/lead','Distribution of minimum exceptions','alt')+chapter('draw','Compare sampling schemes','alt')+byGroup(13,'Find targets','alt')+chapter('steps','Counts on plateaus','alt'))}
+ ${box(`Select “Strict increase” to find right endpoints. The first with N(M) = 6 is ${byScore(216)}, and the first with N(M) = 3 is ${byScore(785)}. ${chapter('types','Why at most six optimizers occur at an endpoint')}`)}
+ <div class="search"><select id="many" aria-label="Minimum count"><option value="2">N(M) ≥ 2</option><option value="4">N(M) ≥ 4</option><option value="6">N(M) ≥ 6</option><option value="10">N(M) ≥ 10</option><option value="1">No lower bound</option></select>
+ <select id="rise" aria-label="Change from g(M) to g(M + 1)"><option value="">Any change in g</option><option value="up">Strict increase</option><option value="flat">No change</option></select>
+ <select id="proof" aria-label="Exact count"><option value="">Any count</option>${[1,2,3,4,5,6].map(k=>`<option value="${k}">N(M) = ${k}</option>`).join('')}</select><button id="allrows">Reset</button></div>
+ <div id="related"></div>${actions(link('score/17','Look up vectors','alt')+chapter('count','Proof of unboundedness','alt')+link('goals/open','Open questions','alt'))}</div>`;
+}
+function filterRows(){
+ const min=Number($('many').value),rise=$('rise').value,exact=Number($('proof').value);
+ $('many').disabled=!!exact;
+ const list=[];
+ for(let i=1;i<=1000;i++){
+    const [price,n]=scores[i];
+    const rel=price===scores[i+1][0]?'flat':'up';
+    if((exact?n!==exact:n<min)||(rise&&rise!==rel))continue;
+     list.push(`<tr><td>${byScore(i,i+' →')}</td><td>${price}</td><td><b>${fmt(n)}</b></td><td>${byScore(i+1,rel==='flat'?'Unchanged':'Rises to '+scores[i+1][0])}</td></tr>`);
+ }
+ $('related').innerHTML=`<p><strong>Matching targets · ${list.length}</strong>　N(M) counts exact optimizers. All vectors are listed for M ≤ 381.</p><div class="scroll"><table><thead><tr><th>M</th><th>g(M)</th><th>N(M)</th><th>g(M + 1)</th></tr></thead><tbody>${list.join('')}</tbody></table></div>`;
+}
+
+const labels={current:'Current at archiving',history:'Historical',superseded:'Superseded'};
+function oldRecords(){
+return `${head('Archives　/　Original evidence by topic','Index of 156 historical reports','Browse 26 topics. Expand a report to see its original path and summary, or follow the link to the current article. The original archives are held locally. Status labels reflect the assessment at the time of archiving.')}
+${actions(src('reports','Index file')+chapter('history','Historical documents and data','alt')+link('goals','Current results','alt'))}
+<div class="search"><input id="oldq" placeholder="Search 58324, A6, filenames…" aria-label="Search archives"><select id="dest" aria-label="Filter by topic"><option value="">All topics</option>${[...new Set(topics.map(t=>t[1]))].map(k=>`<option value="${k}">${k==='lab'?'Reproduction':page(k)[2]}</option>`).join('')}</select><select id="hist" aria-label="Filter by historical status"><option value="">All original labels</option>${Object.keys(labels).map(k=>`<option value="${k}">${labels[k]}</option>`).join('')}</select><button id="clearold">Clear</button></div><div id="legacy"></div>`;
+}
+function filterOld(){
+const norm=v=>v.toLowerCase().replace(/[\s,，_]/g,'');
+const term=norm($('oldq').value),dest=$('dest').value,hist=$('hist').value;
+let rows=archive.map(([i,status,p,summary],idx)=>{
+let [name,k]=topics[i],n=idx+1,file=p.split('/').at(-1);
+if((hist&&hist!==status)||(dest&&dest!==k)||!norm([n,name,p,summary,k==='lab'?'Reproduction':'',pageSearchTerms(k)].join(' ')).includes(term))return '';
+return `<div class="catalog"><details><summary><small>${String(n).padStart(3,'0')}　</small><b>${esc(name)}</b>　${tag(labels[status],status!=='current')}<br><small>${esc(file)}</small></summary><p>${esc(summary)}</p><code>${esc(p)}</code></details><div class="dim">Current article　${chapter(k)}</div></div>`;
+}).filter(Boolean);
+$('legacy').innerHTML=`<p class="dim">Showing ${rows.length} / 156 · Original report numbers</p>`+rows.join('');
+}
+
+const filters={};
+function saveFilters(){
+ for(const el of $('main').querySelectorAll('.search select,.search input'))filters[el.id]=el.value;
+}
+function restoreFilters(){
+ for(const el of $('main').querySelectorAll('.search select,.search input')){
+   if(el.id in filters)el.value=filters[el.id];
+ }
+}
+let generation=0;
+const compact=matchMedia('(max-width:760px)');
+function arrangeScores(){if($('scoreList'))$('scoreList').open=!compact.matches}
+compact.addEventListener('change',arrangeScores);
+function parseScore(raw){
+ const s=String(raw??'').trim().replace(/，/g,',');
+ if(s.length>140||!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s))return null;
+ const n=BigInt(s.replace(/,/g,''));
+ return n>=0n&&n<=limit?n:null;
+}
+function mountQuery(over){
+ arrangeScores();
+ $('query').onsubmit=e=>{
+   e.preventDefault();
+   const value=parseScore($('num').value);
+   if(value===null){
+     $('queryHelp').innerHTML='<span class="warn">Enter 0 or a positive integer of at most 100 digits.</span>';return;
+   }
+   const go='score/'+value+(over?'/more':'');
+   if(location.hash==='#'+go)display();else location.hash=go;
+ };
+}
+function renderRecord(n,over,request){
+ try{
+    const r=findRecord(n);
+    $('record').innerHTML=resultHTML(n,r,over);mountTrade();mountNearby(n);mountChoices(n);mountTriangle();
+ }catch(e){
+    console.error(e);
+    $('record').innerHTML=box('Could not complete this calculation. Try prices.py in the lab directory.',true);
+ }
+}
+function display(){
+ const [mode,key,more,...tail]=location.hash.slice(1).split('/');let screen='home',html='',n=null,over=more==='more',id='read';
+ if(mode==='page'&&Object.hasOwn(merged,key)){
+   const [target,part]=merged[key];
+   const sub=/^s[1-9]\d*$/.test(more||'')?'/t'+more.slice(1):'';
+   location.replace('#page/'+target+'/s'+part+sub);return;
+ }
+ const request=++generation;
+ if(mode==='page'&&page(key)){id=key;html=book(key)}
+ else if(mode==='score'){
+    screen='score';
+    if(!tail.length&&(more===undefined||over)){
+      try{n=parseScore(decodeURIComponent(key||''))}catch{n=null}
+    }
+    html=n===null?`<div class="split">${checkNums('',over)}<div>${head('Invalid input','Invalid target M')}${box('Enter 0 or a positive integer of at most 100 digits, such as 58324 or 58,324.',true)}</div></div>`:scorePanel(n,over);
+ }
+ else if(mode==='inverse'){
+   screen='inverse';
+   if(more===undefined){try{n=parseGroup(decodeURIComponent(key===undefined?'13':key))}catch{n=null}}
+   html=inversePage(n);
+ }
+ else if(mode==='compare'){screen='compare';html=key==='drops'?fallPage():key==='lead'?leadPage():compare()}
+ else if(mode==='goals'){screen='goals';html=goalsPage()}
+ else if(mode==='archive'){screen='archive';html=oldRecords()}
+ else {html=book('read')}
+ const nav=[['home','Read'],['score/17','Minimum sum'],['inverse/13','Find targets'],['compare','Compare'],['goals','Results'],['archive','Archive']];
+ $('nav').innerHTML=nav.map(([k,t])=>link(k,t,k.split('/')[0]===screen?'on':'')).join('');
+ saveFilters();$('main').innerHTML=html;restoreFilters();
+ $('foot').innerHTML=src('read','Project home')+'　'+src('pdf','PDF guide')+'　'+chapter('lab','Reproduction');
+ if(screen==='score'){
+   mountQuery(over);if(n)renderRecord(n,over,request);
+ }
+ if(screen==='home'){
+   prepareArticle(id);
+   const on=document.querySelector('.tree.tucked a.on');
+   if(on&&on.offsetTop>on.parentNode.clientHeight-65)on.parentNode.scrollTop=on.offsetTop-on.parentNode.clientHeight/3;
+ }
+ if(screen==='inverse')mountInverse(n);
+ if(screen==='compare'&&key==='lead')mountLead();
+ else if(screen==='compare'&&key==='drops')mountFalls();
+ else if(screen==='compare'){
+   $('many').onchange=$('rise').onchange=$('proof').onchange=filterRows;
+   $('allrows').onclick=()=>{$('many').value='2';$('rise').value=$('proof').value='';filterRows()};filterRows();
+ }
+ if(screen==='goals'){
+   if(key==='open'){
+     $('state').value='open';$('scope').value=$('ask').value='';
+   }
+   $('ask').oninput=$('scope').onchange=$('state').onchange=filterGoals;
+   $('reset').onclick=()=>{$('ask').value=$('scope').value=$('state').value='';filterGoals()};filterGoals();
+ }
+ if(screen==='archive'){
+   $('oldq').oninput=$('dest').onchange=$('hist').onchange=filterOld;$('clearold').onclick=()=>{$('oldq').value=$('dest').value=$('hist').value='';filterOld()};filterOld();
+ }
+ document.title=(screen==='home'&&id==='read')?'Extremal sums of floored pairwise products':
+   ($('main').querySelector('h1')?.textContent||'Research guide')+' · Floored pairwise products';
+ let section=screen==='home'&&/^s\d+$/.test(more||'')?$('section-'+more.slice(1)):null;
+ if(section&&/^t[1-9]\d*$/.test(tail[0]||''))section=$(section.id+'-'+tail[0].slice(1))||section;
+ if(section)section.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',display);
+window.addEventListener('scroll',()=>{$('toTop').style.display=window.scrollY>500?'block':'none'},{passive:true});
+display();
+
+</script>
+</body></html>

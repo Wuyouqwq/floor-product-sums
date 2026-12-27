@@ -1,0 +1,79 @@
+{
+  "fixed_n5_full_enum_1_21_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-21"
+    ]
+  },
+  "fixed_n5_full_enum_1_23_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-23"
+    ]
+  },
+  "fixed_n5_full_enum_1_31_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-31"
+    ]
+  },
+  "fixed_n5_full_enum_1_33_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-33"
+    ]
+  },
+  "fixed_n5_full_enum_1_35_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-35"
+    ]
+  },
+  "fixed_n5_full_enum_1_39_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-39"
+    ]
+  },
+  "fixed_n5_full_enum_1_41_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-41"
+    ]
+  },
+  "fixed_n5_full_enum_1_43_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-43"
+    ]
+  },
+  "fixed_n5_full_enum_1_45_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-45"
+    ]
+  },
+  "fixed_n5_full_enum_1_47_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-47"
+    ]
+  },
+  "fixed_n5_full_enum_1_49_audit": {
+    "module": "math_ai.certificates.fixed_n5_full_enum_audit",
+    "args": [
+      "--profile",
+      "1-49"
+    ]
+  }
+}

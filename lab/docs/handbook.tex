@@ -1,0 +1,413 @@
+% !TEX program = xelatex
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=22mm,headheight=16pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,fancyhdr,tikz}
+\usepackage{fontspec,unicode-math,microtype,xcolor}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{jade}{HTML}{006E67}
+\definecolor{slate}{HTML}{4B6475}
+\definecolor{rust}{HTML}{AA482B}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{line}{HTML}{B9CED1}
+\usepackage[unicode,colorlinks=true,linkcolor=jade,pdftitle={Extremal sums of floored pairwise products},pdfsubject={A guide to the problem, proofs and open questions},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]\setmathfont{TeX Gyre Pagella Math}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\sffamily\small Extremal sums of floored pairwise products}
+\fancyhead[R]{\color{slate}\sffamily\small Research draft\quad 27 December 2026}
+\fancyfoot[L]{\color{slate}\sffamily\small Reader's guide\quad\textcolor{line}{/}\quad\leftmark}
+\fancyfoot[R]{\color{jade}\sffamily\bfseries\thepage\hspace{1mm}\textcolor{line}{/}\hspace{1mm}\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.35}
+\linespread{1.13}
+\raggedbottom
+\newcommand{\topic}[3]{\clearpage
+\markboth{#2}{#2}\pdfbookmark[1]{#1. #2}{sect#1}
+{\sffamily\bfseries\color{jade}\large #1\quad #2\par}
+\vspace{1.5mm}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{1.5mm}}
+\newcommand{\subt}[1]{\par\vspace{2.5mm}{\color{jade}\sffamily\bfseries\large\raggedright #1\par}\nopagebreak}
+\newcommand{\emphc}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\note}[1]{\par\vspace{2mm}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\footrefx}[1]{\par\vfill{\color{slate}\small\noindent\rule{11mm}{0.6pt}\quad #1\par}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}\color{ink}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\topic{01}{The original problem}{How large can the sum of floors be?}
+Fix $n\ge2$ and take nonnegative real numbers $x_1,\ldots,x_n$ with $T(x)=x_1+\cdots+x_n=t$. Round each pairwise product down before adding. For this fixed total $t$, how large can the resulting sum be?
+\[
+\Phi(x)=\sum_{1\le i<j\le n}\lfloor x_i x_j\rfloor,\qquad F_n(t)=\max_{T(x)=t}\Phi(x).
+\]
+First ignore the floors. Since $\sum_i x_i^2\ge t^2/n$,
+\[
+\sum_{i<j}x_ix_j=\frac{t^2-\sum_i x_i^2}{2}\le\frac{n-1}{2n}t^2.
+\]
+Equality holds at equal coordinates. \emphc{Conjecture. They remain optimal after rounding.}
+
+\subt{A first test}
+Set $t=4$. Round down the bound above to obtain an integer upper bound on $F_n(4)$.
+
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}c c c c@{}}
+\toprule
+Terms $n$ & Equal coordinates & $\Phi$ & Upper bound\\
+\midrule
+2 & $(2,2)$ & 4 & 4\\
+3 & $(4/3,4/3,4/3)$ & 3 & 5\\
+4 & $(1,1,1,1)$ & 6 & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We attain the bound with two or four terms. Can three numbers with sum $4$ give $\Phi=5$?
+
+\subt{Increase one coordinate}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},v/.style={circle,draw=jade,line width=.7pt,fill=mist,minimum size=7mm,inner sep=1pt},ed/.style={draw=slate,line width=.6pt}]
+\foreach \x/\a/\b/\c/\t/\s in {0/{$4/3$}/{$4/3$}/{$4/3$}/1/3,5.4/2/1/1/2/5}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ed] (0,1.95) -- node[left=1pt]{\t} (-1.32,0) -- node[below]{1} (1.32,0) -- node[right=1pt]{\t} cycle;
+\node[v] at (0,1.95) {\a};\node[v] at (-1.32,0) {\b};\node[v] at (1.32,0) {\c};
+\node[font=\sffamily\bfseries\large,text=jade] at (0,-1.03) {$\Phi=\s$};
+\end{scope}}
+\begin{scope}[shift={(10.8,0)}]
+\draw[ed] (-1.05,0) rectangle (1.05,1.95);
+\draw[ed] (-1.05,0)--(1.05,1.95) (-1.05,1.95)--(1.05,0);
+\foreach \i in {-1.05,1.05}\foreach \j in {0,1.95}\node[v] at (\i,\j){1};
+\node[font=\sffamily\bfseries\large,text=jade] at (0,-1.03){$\Phi=6$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+On the left each product is $16/9$ and contributes only $1$. In the middle all three products are integers, so $\Phi=2+2+1=5$. Thus $F_3(4)=5$. On the right we see $F_4(4)=6$.
+
+\note{\emphc{The conjecture fails.} From left to middle, the sum of products falls from $16/3$ to $5$, yet the sum of floors rises from $3$ to $5$. The loss from the bound depends both on the spread of the coordinates and on the fractional parts of the products.}
+\footrefx{Vertices give the entries and edges the floored products. All six edges on the right contribute $1$.}
+
+\topic{02}{The inverse problem}{What if the dimension is unrestricted?}
+Allow any finite number of nonnegative real coordinates. For fixed sum $t$, write $F(t)$ for the maximum of $\Phi$. More small entries give more products. Can this raise $F(4)$ above $6$?
+
+\subt{Merge two positive entries when their product is below 1}
+If $a,b>0$ and $ab<1$, replace them by $a+b$. We lose only $\lfloor ab\rfloor=0$, and for each remaining coordinate $z$,
+\[
+\lfloor az\rfloor+\lfloor bz\rfloor\le\lfloor(a+b)z\rfloor.
+\]
+The sum stays fixed and $\Phi$ cannot decrease. Repeat until every pair of positive coordinates has product at least $1$. If $r\ge2$ positive entries remain, multiplying these inequalities gives $(\prod_{i=1}^r x_i)^{r-1}\ge1$. The arithmetic--geometric mean inequality now gives $r\le t$.
+
+Hence $F(4)=F_4(4)=6$. More generally, for $t\ge1$ the bound on page 1 gives
+\[
+F(t)\le \frac{t(t-1)}2.
+\]
+For positive integral $t$, equality holds with $t$ ones. For $t<1$ we have $F(t)=0$.
+
+\subt{Can a slightly smaller sum give $\Phi=5$?}
+For $T<4$ at most three entries remain after merging. Pad with zeros to get $x,y,z$. Then
+\[
+\lfloor xz\rfloor+\lfloor yz\rfloor\le z(T-z)\le T^2/4<4.
+\]
+The left-hand side is at most $3$. Sum cyclically over $x,y,z$ to get $2\Phi\le9$, hence $\Phi\le4$. The vector $(2,2,1)/\sqrt2$ has sum below $4$ and gives $\Phi=4$. Thus $F$ jumps from $4$ to $6$ at $4$.
+
+\subt{Fix the target instead}
+Given a positive integer $M$, write $g(M)=\min_{\Phi(x)\ge M}T(x)$. Increasing a coordinate cannot decrease $\Phi$, so $F(t)\ge M$ if and only if $g(M)\le t$. The jump gives $g(5)=g(6)=4$.
+\note{Solve $M\le t(t-1)/2$ for a lower bound. Take $\lceil L(M)\rceil$ ones for an upper bound.
+\[
+L(M)=\frac{1+\sqrt{1+8M}}2,\qquad L(M)\le g(M)\le\lceil L(M)\rceil.
+\]}
+When is the lower bound sharp? Equality forces the number of positive entries after merging to equal the total and all of them to be $1$. Thus $g(M)=L(M)=k$ occurs precisely for $M=\binom{k}{2}$. The $k$ ones form the unique optimizer. Reversing even the last merge would split a $1$ into two positive parts. Their products with the other ones are all below $1$, so $\Phi$ drops. No further reversal of a merge can increase it.
+\footrefx{For existence of the minimum, see \emph{The problem and basic methods}. Unless stated otherwise, dimension is unrestricted and we ignore permutations and insertion or deletion of zeros.}
+
+\topic{03}{The quantifiers in a conjecture}{Does every optimizer have all entries below 2?}
+An \emphc{optimizer} is a vector with $\Phi(x)\ge M$ and $T(x)=g(M)$. Start with small targets and choose one optimizer for each. Write $A(x)=\max_i x_i$.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}c c c c@{}}
+\toprule
+$M$ & Minimum sum $g(M)$ & One optimizer $x$ & $A(x)$\\
+\midrule
+1 & $2$ & $(1,1)$ & $1$\\
+2 & $2\sqrt2$ & $(\sqrt2,\sqrt2)$ & $\sqrt2$\\
+3 & $3$ & $(1,1,1)$ & $1$\\
+4 & $5/\sqrt2$ & $(2,2,1)/\sqrt2$ & $\sqrt2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subt{First guess. Every optimizer satisfies $A(x)<2$}
+Page 1 already gives a counterexample. At $M=5$ the vector $(2,1,1)$ is optimal and its largest entry is exactly $2$. Even if we weaken the bound to $A(x)\le2$, at $M=11$ the optimizer $(3,2,2,1)/\sqrt2$ has an entry $3/\sqrt2>2$.
+
+\subt{Second guess. At least one optimizer satisfies $A(x)<2$}
+Both counterexamples disappear. For $M=5$ choose four ones, and for $M=11$ choose four copies of $\sqrt2$. They give $\Phi=6$ and $\Phi=12$, respectively, and still attain the minimum sums for their targets.
+
+This version holds through $M=36$. What happens at the next two targets?
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}c c c c@{}}
+\toprule
+$M$ & $g(M)$ & Unique optimizer & $A(x)$\\
+\midrule
+37 & $29/3$ & $(2,2,2,3/2,3/2,2/3)$ & $2$\\
+38 & $4\sqrt6$ & $(6,6,4,3,3,2)/\sqrt6$ & $\sqrt6$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Target $37$ forces us to replace \emph{less than} by \emph{at most}. The very next target, $38$, rules out that revision as well.
+
+\note{\emphc{Why is the second guess harder to disprove?} A single counterexample disproves a claim about every optimizer. To disprove the existence of even one optimizer with small entries, we must rule out all alternatives. The uniqueness of the two vectors in the table is decisive.}
+\footrefx{Minimality and uniqueness follow from the real interval proof for the first 381 targets. Searching only a rational grid cannot exclude arbitrary real solutions.}
+
+\topic{04}{Square classes}{Does a single square root suffice for each optimizer?}
+At $M=38$ the largest entry exceeds $2$, yet all entries are rational multiples of $\sqrt6$. For every optimizer, is there a squarefree positive integer $d$ such that $x_i=q_i\sqrt d$ for rational $q_i$? When $d=1$ all coordinates are rational.
+
+\subt{Which square roots should we expect?}
+Reducing the radicals in all optimizers for the first 212 targets gives just five square classes.
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Square class $d$ & 1 & 2 & 3 & 6 & 5\\
+\midrule
+First target $M$ & 1 & 2 & 7 & 8 & 31\\
+\bottomrule
+\end{tabular*}
+\end{center}
+No new class appears from $M=32$ through $212$. Will $7$ be next?
+
+\subt{Target 213}
+Six copies of $\sqrt2$ and six of $\sqrt5$ give $\Phi=30+75+36\cdot3=213$. This is a natural construction with mixed radicals. Yet the vector below has a smaller sum and is the unique optimizer. Bracketed superscripts indicate repetition.
+\[
+x=\frac{(15^{[7]},21^{[4]},35)}{\sqrt{105}},\qquad
+g(213)=\frac{224}{\sqrt{105}}<6\sqrt2+6\sqrt5.
+\]
+Multiply each pair of distinct numerators and divide by $105$. The products are $3,5,7$. Pairs within groups contribute $2\binom72+4\binom42=66$, and pairs between groups give $84+35+28=147$. The next square class is $105=3\cdot5\cdot7$. The largest entry reaches $\sqrt{35/3}$.
+
+\subt{Allow any $d$, provided each optimizer uses just one}
+There is still no counterexample through $M=380$. Now start with twenty copies of $\sqrt2$, giving $\Phi=380$. Replace five by three copies of $\sqrt5$ and one of $2/\sqrt5$. For each remaining $\sqrt2$, its pairs with the replaced entries still contribute $5\cdot2=3\cdot3+1$. Within the replacement the contribution rises from $2\binom52=20$ to $5\binom32+3\cdot2=21$.
+
+\note{The classification gives $g(381)=15\sqrt2+17/\sqrt5$. If an optimizer used only one square root, the square of its sum would be rational. Yet
+\[
+g(381)^2=\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q.
+\]
+Every optimizer at this target must therefore use more than one square class.}
+\footrefx{For $M\le380$ there are 1,453 exact optimizers with $\Phi=M$. Since $g(380)<g(381)$, this count covers every optimizer for the inequality constraint, each counted at its own value of $\Phi$.}
+
+\topic{05}{Exact optimizers}{Can we hit the target at the minimum sum?}
+On page 3, four ones give $\Phi=6$. For target $5$, switching to $(2,1,1)$ preserves the sum and gives $\Phi=5$. Such an \emphc{exact optimizer} exists for each of the first 381 targets. Continuing the calculation, we find one for each of the first 50,000 as well.
+
+\subt{A counterexample that misses by just 1}
+Take $M=58\,324$. The proof gives $g(M)=233\sqrt2+6\sqrt5$. The unique optimizer consists of $233$ copies of $\sqrt2$ and six copies of $\sqrt5$. Its sum of floored pairwise products is
+\[
+2\binom{233}{2}+3\cdot233\cdot6+5\binom62=58\,325.
+\]
+Thus under the constraint $\Phi\ge M$ the only possible value of $\Phi$ at the minimum sum is $M+1$.
+
+\subt{What if we replace $\Phi\ge M$ by $\Phi=M$?}
+Must the minimum sum increase? Decrease two copies of $\sqrt2$ by $\varepsilon$ each and increase the other $231$ by $2\varepsilon$ each. Leave the six copies of $\sqrt5$ fixed. For sufficiently small $\varepsilon>0$, \[ (\sqrt2-\varepsilon)^2<2,\qquad (\sqrt2-\varepsilon)(\sqrt2+2\varepsilon)=2+\sqrt2\,\varepsilon-2\varepsilon^2>2. \] Products of two increased entries also stay just above $2$, and products near $\sqrt{10}$ stay between $3$ and $4$. Only the product of the two decreased entries changes its floor, dropping by $1$. Hence
+\[
+\Phi=58\,324,\qquad T=g(58\,324)+460\varepsilon.
+\]
+These sums approach the original minimum arbitrarily closely but cannot attain it. Under the equality constraint the sum has an infimum and no minimum.
+
+\note{\emphc{General result.} For every positive integer $M$, $\inf_{\Phi(x)=M}T(x)=g(M)$. Among all vectors of sum at most $t$, the values of $\Phi$ omit at most one integer from $0$ to $F(t)$. The only possible omission is $F(t)-1$.}
+
+\subt{How many solutions are there?}
+Let $N(M)$ count the vectors satisfying $T(x)=g(M)$ and $\Phi(x)=M$, still ignoring permutations and zeros. We now know that $N(58\,324)=0$ and $N(58\,325)=1$.
+
+For example, $g(17)=g(18)=4\sqrt3$. The vector $(6,6,4,4,4)/\sqrt{12}$ gives $\Phi=18$. Splitting one numerator $6$ into two copies of $3$ preserves the sum and lowers $\Phi$ to $17$. Each target has four exact optimizers. Under $\Phi\ge17$ there are eight optimizers in all, while $N(17)=4$.
+\footrefx{In the range $1\le M\le10^{12}$, exactly 1,565 targets satisfy $N(M)=0$. For the infimum under the equality constraint, see \emph{The problem and basic methods}.}
+
+\topic{06}{Counting exact optimizers}{How does the count change on a plateau?}
+A \emphc{plateau} is a maximal interval on which $g$ is constant. Lowering $M$ within a plateau can only enlarge the set of optimizers for $\Phi\ge M$. If we count only those with $\Phi=M$, must we still have $N(M-1)\ge N(M)$?
+
+\subt{On $309\le M\le315$ the minimum sum is $15\sqrt3$}
+\begin{center}
+\begin{tikzpicture}[x=1.93cm,y=.168cm,every node/.style={font=\small}]
+\draw[line] (-.47,0)--(6.47,0);
+\foreach \x/\valuea/\m in {0/4/315,1/2/314,2/4/313,3/11/312,4/8/311,5/12/310,6/20/309}{
+\ifnum\x=1\def\barcol{rust}\else\ifnum\x=4\def\barcol{rust}\else\def\barcol{jade}\fi\fi
+\fill[\barcol] (\x-.285,0) rectangle (\x+.285,\valuea);
+\node[above,text=\barcol,font=\bfseries\small] at (\x,\valuea){\valuea};
+\node[below,text=slate] at (\x,0){\m};
+}
+\end{tikzpicture}
+\end{center}
+Targets $M$ decrease from left to right. Bar heights give $N(M)$. From 315 to 314 the count drops from 4 to 2, and from 312 to 311 it drops from 11 to 8. Yet decreasing $M$ by 3 at a time strictly increases the count as long as we stay on this plateau.
+
+\subt{The largest one-step drop on a plateau is 908}
+The plateau with $g(M)=280/\sqrt2$ has right endpoint $19\,460$. Set $h=19\,460-M$ and examine the change $N(M-1)-N(M)$ as $M$ decreases by one.
+
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$h$ & Target $M$ & $N(M)$ & $N(M-1)$ & Change\\
+\midrule
+104 & 19,356 & 97,817 & 96,909 & \textcolor{rust}{$-908$}\\
+120 & 19,340 & 232,233 & 232,241 & $+8$\\
+122 & 19,338 & 257,899 & 257,594 & \textcolor{rust}{$-305$}\\
+128 & 19,332 & 349,787 & 350,120 & $+333$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+There are 61 drops on this plateau. The first 60 occur at $h=0,2,\ldots,118$. At $h=120$ the count rises by 8, then at $h=122$ it falls by 305. Every subsequent step increases the count by at least 333.
+
+\note{\emphc{A bound for every plateau.} Suppose $M$ and $M-k$ lie on the same plateau, with $k\ge1$. The count drops by at most 908 for $k=1$, never decreases for $k=2,3$, and increases strictly for $k\ge4$. Since $N(19\,460)=N(19\,457)=2$, no smaller threshold guarantees strict increase.}
+
+\footrefx{The comparison runs from $M$ to $M-1$. Starting at the right endpoint of the plateau, one can check all 61 drops individually.}
+
+\topic{07}{Structure of optimizers}{How complicated is an optimizer?}
+
+A million ones give $\Phi=499\,999\,500\,000$. Lower the target by $50\,000$ to $M=499\,999\,450\,000$. Then $g(M)=10^6$ and $N(M)$ has 59 digits.
+
+Omit zeros and remove all occurrences of one most frequent positive value. The remaining entries are the \emphc{exceptions}. For instance, a vector of nine twos and ten ones has two distinct positive values and $9$ exceptions. Below are four optimizers for the target above. Bracketed superscripts indicate repetition.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}
+\toprule
+Criterion & Exact optimizer & Largest entry & Exceptions\\
+\midrule
+Minimize $A(x)$ & $(1^{[900\,000]},2^{[50\,000]})$ & 2 & 50,000\\
+At most two positive values & $(1^{[975\,000]},5^{[5\,000]})$ & 5 & 5,000\\
+At most three positive values & $(1^{[999\,336]},92^{[3]},194^{[2]})$ & 194 & 5\\
+Fewest exceptions & $(1^{[999\,453]},161,185,201)$ & 201 & 3\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subt{Why do all four vectors have the same $\Phi$?}
+Each of the last three rows minimizes the number of exceptions under its stated restriction. Merging $a$ ones into one entry $a$ leaves all contributions from pairs with other integer entries unchanged. The internal contribution drops by $\binom a2$. The first two rows reduce $\Phi$ by $50\,000\binom22$ and $5\,000\binom52$, respectively. For the last two,
+\[
+3\binom{92}2+2\binom{194}2
+= \binom{161}2+\binom{185}2+\binom{201}2=50\,000 .
+\]
+
+Only two exact optimizers have at most two distinct positive values. Allowing three gives 65,825. If all we require is the minimum number of exceptions, namely $3$, there are 38 solutions.
+
+Choose uniformly among all exact optimizers. The median largest entry is $76$, the mean number of distinct positive values is $39.57$, and the mean number of exceptions is $1\,929.13$.
+
+\note{\emphc{General result.} If $N(M)>0$, the minimum number of exceptions is at most $8$ and can be attained with at most four distinct positive values. If we require at most four such values, at most eight exceptions and a largest entry at most $\sqrt{35/3}$, the first counterexample is $M=1\,003$. There every solution satisfying the bound on its largest entry has at least nine exceptions.}
+
+Limit the number of distinct positive values successively to $2,3,4$. At $M=514$ the corresponding minimum numbers of exceptions are $5,4,3$. At $M=842$ they are $4,4,3$.
+
+\footrefx{The number of exceptions and the number of distinct positive values measure different aspects of structure. See the proofs on the structure of optimizers in unrestricted dimension.}
+
+\topic{08}{At most three distinct positive values}{How many exact optimizers qualify?}
+
+All three targets below have $g(M)=53\sqrt2$. Let $K_3(M)$ count exact optimizers with at most three distinct positive values. If $K_3(M)>0$, let $R_3(M)$ be their minimum number of exceptions.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$M$ & Total $N(M)$ & Restricted count $K_3(M)$ & Minimum exceptions $R_3(M)$\\
+\midrule
+2,712 & 1,480 & 56 & 2\\
+\textcolor{rust}{2,713} & \textcolor{rust}{1,125} & \textcolor{rust}{1} & \textcolor{rust}{14}\\
+2,714 & 1,227 & 68 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For $M=2\,713$ the only qualifying solution is $(1^{[13]},2^{[45]},3)/\sqrt2$. Its numerators sum to $106$ and $\Phi=13\times45+13+2\binom{45}2+3\times45=2\,713$.
+
+Allow four distinct positive values and we may take $1,3,14$ and forty-four copies of $2$, each divided by $\sqrt2$. The number of exceptions drops from $14$ to $3$.
+
+\subt{Given $K_3$, how large can the total count $N$ be?}
+For $K_3=1$ the only possible values of $N$ are $1,2,7,67,1\,125$. The table covers all targets with $K_3(M)\in\{1,2,3\}$. The last two maxima may occur at different targets.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$K_3$ & Distinct values of $N$ & Maximum $N$ & Maximum $R_3$\\
+\midrule
+1 & 5 & 1,125 & 14\\
+2 & 19 & 10,077,097,301 & 14\\
+3 & 25 & 4,682,363,350,856,850,773 & 30\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subt{Attaining the maximum total count for $K_3=2$}
+At $M=1\,703\,087$ we have $g(M)=754\sqrt6$. Start with 754 copies of $6/\sqrt6$ and change the numerators in either of two ways.
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item Replace nine sixes by $2$ and $52$. Their internal contribution to $\Phi$ drops from 216 to 17, leaving 2 exceptions.
+\item Replace 39 sixes by 17 ones and 31 sevens. Their internal contribution drops from 4,446 to 4,247, leaving 48 exceptions.
+\end{itemize}
+Each substitution preserves the numerator sum and the total contribution of pairs across groups, lowering $\Phi$ by 199. These are the only two solutions under the restriction.
+
+\footrefx{For $K_3=3$, the last two maxima occur at $M=3\,924\,523$ and $M=345\,845$, respectively.}
+
+\topic{09}{Possible counts}{Can the count be any positive integer?}
+The function $N(M)$ is unbounded. We have examples with $1,2,\ldots,53$ solutions. For each positive integer $r$, is there a target $M$ with $N(M)=r$? We now count all exact optimizers.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}r l Y@{}}
+\toprule
+Count $r$ & Number of targets & First target or all qualifying targets\\
+\midrule
+12 & Infinitely many & First at 310\\
+13 & 1 & 241\\
+14 & Infinitely many & First at 387\\
+\addlinespace[2pt]
+53 & Infinitely many & First at 906\\
+\textcolor{rust}{54} & \textcolor{rust}{0} & All counts from 1 to 53 occur. The first gap is 54.\\
+55 & 3 & 445, 966 and 1,199\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subt{Why is $N(241)=13$?}
+We know that $g(241)=23$. Starting with 23 ones gives $\Phi=253$, exceeding the target by $12$. Merging ones as on page 7 reduces $\Phi$ by $1,3,6,10,\ldots$ at a time. First partition $12$ into these triangular numbers.
+
+There are five partitions using only $1$ and $3$, three with exactly one $6$, one with two sixes and one with a $10$. Of these ten, the partition into twelve ones requires twelve entries equal to $2$, of total $24>23$. The other nine each give an integral solution.
+
+Four further solutions have nonintegral entries. Bracketed superscripts indicate repetition.
+\[
+\begin{array}{ll}
+(\tfrac52,2^{[10]},\tfrac12), & (2^{[9]},(\tfrac32)^{[2]},1,1),\\
+(2^{[10]},\tfrac32,1,\tfrac12), & (2^{[10]},(\tfrac12)^{[2]},1,1).
+\end{array}
+\]
+All four have $T=23$ and $\Phi=241$. Excluding all other real solutions still requires the full classification of optimizers.
+
+\subt{How can a finite check settle the question for all targets?}
+Grouping by the type of minimum sum and the residue class places the infinitely recurring counts in 24 sequences. Each sequence has a cutoff beyond which every term exceeds 54. Thus only finitely many terms of each sequence need checking.
+
+\note{Among the integers from 1 to 54, only 13, 29, 47 and 54 are missing from the 24 sequences. Checking the remaining finite cases leaves only 54 missing. Yet if we count only solutions with at most three distinct positive values, then $K_3(2\,038)=54$ while $N(2\,038)=361$.}
+
+\footrefx{If we count only exact optimizers with at most two distinct positive values, the first target giving exactly 54 is $M=1\,360\,159\,208\,100$.}
+
+\topic{10}{Verification and open questions}{What evidence does a result need?}
+
+\subt{Two examples in fixed dimension}
+Write $g_n$ for the minimum sum in dimension $n$. We have $g_5(357)=g_5(358)=177/\sqrt{35}$, with five and two exact optimizers, respectively. Divide every coordinate below by $\sqrt{35}$.
+\[
+\begin{array}{ll}
+\Phi=357 & (35,35,35,35-j,37+j),\quad j=1,2,3,4,5,\\
+\Phi=358 & (35,35,35,35,37),\quad (35,35,35,36,36).
+\end{array}
+\]
+The first three entries contribute 105 among themselves and 216 in pairs with the last two. The last pair adds 36 or 37. The real case reduces to five graph types that a short program can check independently.
+
+\emphc{In dimension seven, infinitely many pairs of adjacent targets have equal minimum sums.} For each positive integer $m$, $g_7(21m-1)=g_7(21m)=7\sqrt m$, with $\lfloor\sqrt m\rfloor$ and $1$ exact optimizers, respectively.
+
+\subt{The proof in unrestricted dimension}
+To compute $g(M)$, compare 52 families of constructions and one extra case at $M=213$. Why also prove a lower bound? Every vector in the earlier table was feasible, yet the table overestimated $g(M)$ for 1,141 targets with $M\le10^{12}$.
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Claim & What to check\\
+\midrule
+$g(M)\le t$ & Exhibit a vector with $T(x)=t$ and $\Phi(x)\ge M$. Check each pair.\\
+$g(M)\ge t$ & Exclude every feasible vector with $T(x)<t$. Check the real interval exclusions, the first 381 targets and the five critical values.\\
+Exact $N(M)$ & Classify all equality cases and recover the vectors before merging. Remove duplicates and count separately by the value of $\Phi$.\\
+\bottomrule
+\end{tabularx}
+
+\subt{Two open questions}
+\emphc{If a positive count $r$ occurs only finitely often, does it occur at most three times?}
+For example, exactly three targets satisfy $N(M)=55$. A bound of three is proved within a single plateau. Across all plateaus it remains conjectural.
+
+\emphc{Given $K_3(M)=k>0$, how small can we make the number of exceptions?}
+We know that $R_3=o(k)$. Is there a fixed $\delta>0$ such that $R_3=O(k^{1-\delta})$ for all such targets?
+
+\note{\emphc{Reproduce the examples.} In \texttt{lab}, use Python 3.11 or later to run\\[1mm]
+\texttt{python -B -X utf8 -m unittest tests.test\_highlights}\\
+An \texttt{OK} result confirms the selected examples. The reproduction guide details the hand calculations and computational requirements for the full proofs.}
+
+\footrefx{AI contributed to the research, computation and writing. This draft has not undergone external peer review. See \emph{Conjectures and results} for the evidence and scope of each claim.}
+\label{lastpage}
+\end{document}

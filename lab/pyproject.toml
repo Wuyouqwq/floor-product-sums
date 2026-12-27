@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-ai-research"
+version = "0.1.0"
+description = "Floor-pair optimization: mathematical results, candidate searches and certificates"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["black==26.5.1"]
+
+[project.scripts]
+math-ai = "math_ai.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["math_ai*"]
+
+[tool.setuptools.package-data]
+math_ai = ["source_map.json", "aliases.json"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

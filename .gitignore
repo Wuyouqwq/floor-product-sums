@@ -1,0 +1,38 @@
+# Local research data and rollback copies
+/存档/
+/lab/data/
+/lab/.cache/
+/lab/build/
+/lab/runs/
+/发布/
+
+# Personal settings and reproducible intermediate files
+/.agents/
+/.codex/
+/.vscode/
+/.idea/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+*.tmp
+*.html.new
+*.synctex.gz
+*.aux
+*.fls
+*.fdb_latexmk
+*.xdv
+*.log
+*.exe
+*.obj
+*.o
+*.pdb
+Thumbs.db
+.DS_Store
+
+# Local redirects for bookmarks made with earlier editions
+/研究与查分.html
+/研究与查询.html
