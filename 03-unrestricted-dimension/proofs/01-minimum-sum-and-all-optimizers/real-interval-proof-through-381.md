@@ -17,15 +17,15 @@ The inputs for each plateau are its left endpoint $M$, a candidate minimum sum $
 
 Remove zeros and repeatedly merge two entries whose product is less than 1. This cannot decrease $\Phi(x)$. When merging stops, all pairwise products are at least 1. Write $n$ for the remaining number of entries. By the arithmetic–geometric mean inequality on each pair and a lower bound on the sum of squares,
 
-$$
+```math
 2\le n\le U,\qquad 2nM\le(n-1)U^2 .
-$$
+```
 
 It suffices to enumerate merged vectors satisfying $T(x)=U$ and $\Phi(x)\ge M$. A feasible vector with $T(x)<U$ could be merged and the difference distributed arbitrarily between two positive coordinates. This would give infinitely many feasible vectors of sum $U$, contradicting the finite list obtained. Alternatively, scale a vector of sum below $U$ proportionally to sum $U$. For every single-radical equality vector, the program verifies that each coordinate is incident to strictly more than $\Phi(x)-M$ edges with integral product. Thus slightly reducing any coordinate gives $\Phi(x)<M$, as does scaling down proportionally.
 
 ## Step 1. Covering real values with intervals for the squares
 
-For the detailed loss formula and endpoint conventions see Section 4 of the [proof for $M=213,381$](uniqueness-at-213-and-381.md). Here we explain how the method applies to every plateau.
+For the detailed loss formula and endpoint conventions see Section 4 of the [proof for M = 213,381](uniqueness-at-213-and-381.md). Here we explain how the method applies to every plateau.
 
 - Let $S=10^5$, $H=S^2$, $c=\lfloor HU^2\rfloor$ and $q=c-2HM$. The inequality for the number of entries gives $n(q+1)>c+1$, so it is safe to start checking at $\lceil(c+1)/(q+1)\rceil$. We have $\lfloor SU\rfloor=\lfloor\sqrt c\rfloor$.
 - First enumerate nondecreasing sequences of integer parts $\lfloor x_i^2\rfloor$. Their sum is at most $\lfloor q/H\rfloor$ and at most one can be zero. Bisect each group of squared coordinates at the midpoint of its interval, allowing any number of its coordinates in the left half. At each step account for the unavoidable flooring losses on edges whose floors are fixed.
@@ -40,19 +40,19 @@ Suppose a branch has known bounds $\lfloor x_i x_j\rfloor\ge a_{ij}$ with $a_{ij
 
 **The coordinate sum strictly exceeds $U$.** Choose nonnegative integers $p_{ij}$ with each row sum at most $D$. Applying the arithmetic–geometric mean inequality to each pair gives
 
-$$
+```math
 D\sum_i x_i\ge
-\sum_{i<j}(p_{ij}x_i+p_{ji}x_j)
-\ge 2\sum_{i<j}\left\lfloor\sqrt{a_{ij}p_{ij}p_{ji}}\right\rfloor.
-$$
+\sum_{i \lt j}(p_{ij}x_i+p_{ji}x_j)
+\ge 2\sum_{i \lt j}\left\lfloor\sqrt{a_{ij}p_{ij}p_{ji}}\right\rfloor.
+```
 
 If the right side exceeds $DU$, discard the whole region. The program searches iteratively for weights and accepts only inequalities verified by integer row sums and comparisons of squares.
 
 **Forcing equality.** Given a candidate $q_i/\sqrt d$ of sum $U$, first consider only edges with positive integer product whose lower bound is at least $q_iq_j/d$. For each position write $q_i$ tokens on both the left and right. If the two sides admit a perfect matching along these edges, every matched pair satisfies
 
-$$
+```math
 \frac{x_i}{q_i}+\frac{x_j}{q_j}\ge\frac2{\sqrt d}.
-$$
+```
 
 Adding gives exactly $2\sum_i x_i$ on the left and $2U$ on the right. Feasibility also requires $\sum_i x_i\le U$. Thus every pair attains equality and all $x_i=q_i/\sqrt d$. For rational numerators, scale them together and multiply the radicand in the denominator by the square of the scale factor. The candidate search tries only finitely many denominators. If a matching fails to prove equality, we must continue branching or report an unresolved case. Failure alone cannot exclude the region.
 
@@ -62,9 +62,9 @@ Adding gives exactly $2\sum_i x_i$ on the left and $2U$ on the right. Feasibilit
 
 Within a plateau every intermediate vector obtained by reversing merges still satisfies $T(x)=g(M)$ and $\Phi(x)\ge M$. Each positive coordinate must have a neighbor with which its product is a positive integer. Otherwise a slight reduction would preserve feasibility and contradict optimality. Split a merged entry $w/\sqrt d$ into $u/\sqrt d,v/\sqrt d$ with $u\le v,\ uv<d$. Their mutual contribution is zero, so the smaller entry must have some external numerator $z$ satisfying
 
-$$
+```math
 u=dh/z,\qquad h\in\mathbb Z,\quad 1\le h\le wz/(2d).
-$$
+```
 
 Enumerate entries and neighbors, set $v=w-u$ and recompute $\Phi(x)$. Retain vectors with $\Phi(x)\ge M$ and continue splitting, removing duplicates. New rational numerators are allowed, as are decreases in $\Phi(x)$. For instance, $(6,6,4,4,4)/\sqrt{12}$ has objective 18. Splitting one 6 into two threes preserves the sum $4\sqrt3$ but reduces the objective to 17. Keeping only splits that preserve the objective would miss this solution. Each positive coordinate is at least $1/U$, so recursion terminates. The solution at $M=381$ involves two radicals, and reverse splits have been ruled out separately by hand.
 

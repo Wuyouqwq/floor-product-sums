@@ -6,21 +6,21 @@ The [three-entry theorem](../07-three-and-four-term-constructions/root-5-residue
 
 ## Part I. Six-entry bound and direction sieve
 
-**Theorem.** For every $j\in\{2,3\}$ and integer $h\ge0$, there exist at most six positive integer numerators taking at most three distinct values and satisfying
-$$
+**Theorem.** For every $`j\in\{2,3\}`$ and integer $h\ge0$, there exist at most six positive integer numerators taking at most three distinct values and satisfying
+```math
 \sum_i b_i=5n+j,\qquad
-5\binom n2+nj-\sum_{i<k}\left\lfloor b_i b_k/5\right\rfloor=h.
-$$
+5\binom n2+nj-\sum_{i \lt k}\left\lfloor b_i b_k/5\right\rfloor=h.
+```
 
 The two columns share one set of tests. We first construct numerators using three-square representations and then restrict potentially failing norms to finite tables. Substitution into the corresponding conditions leaves just 74 distinct heights to check separately, the largest being 3766.
 
 ### 1. Construction and residue coverage
 
 Take three positive odd integers $t_i$. For each, take $m_i$ copies of $(5+t_i)/2$ as numerators. The residues of the numerators modulo 5 are $3t_i\bmod5$. After expanding by multiplicity denote them by $r_1,\dots,r_s$. If $\sum r_i\equiv j\bmod5$, multiplying the original equation by 40 and expanding shows that it suffices to have
-$$
+```math
 \sum_{i=1}^3m_i t_i^2=40h+c,\qquad
-c=25s-24-8\sum_{i<k}(r_i r_k\bmod5).
-$$
+c=25s-24-8\sum_{i \lt k}(r_i r_k\bmod5).
+```
 The table gives parameters for $j=3$. The last column lists the residues of the three $t_i$, with positions of equal multiplicity interchangeable. For $j=2$ negate both $f$ and the last column. This changes the residue of the numerator sum modulo 5 to 2 and preserves all product residues.
 
 | Test | Three-square norm $N$ | $f$ | $m$ | $c$ | $t_i\bmod5$ |
@@ -40,7 +40,7 @@ Select rows by the following conditions. Parentheses list the primes used to bui
 
 - For $h\equiv2\bmod3$ take 124 A, and for $h\equiv4\bmod6$ take 124 B. Both use $(3,5)$.
 - For $h\equiv0\bmod3$ consider $h\bmod7$. For residues 1 and 4 take 28, for 0, 2 and 6 take 52, and for 3 and 5 take 68. All use $(3,5,7)$.
-- All remaining cases have $h\equiv1\bmod6$. If $h\bmod11\in\{2,4,5,6,10\}$ take 112 with $(3,5,11)$. If $h\bmod7\in\{0,4,5\}$ one can also take 112 with $(3,5,7)$. If $h\bmod7\in\{2,3\}$ take 131 with $(3,5,7)$.
+- All remaining cases have $h\equiv1\bmod6$. If $`h\bmod11\in\{2,4,5,6,10\}`$ take 112 with $(3,5,11)$. If $`h\bmod7\in\{0,4,5\}`$ one can also take 112 with $(3,5,7)$. If $`h\bmod7\in\{2,3\}`$ take 131 with $(3,5,7)$.
 - For the remaining cases use the table below, building all graphs with $(7,5,11)$. For 74 and the two supplementary rows also record information modulo 3.
 
 | $h\bmod7$ | $h\bmod11=0$ | 1 | 3 | 7 | 8 | 9 |
@@ -50,7 +50,7 @@ Select rows by the following conditions. Parentheses list the primes used to bui
 
 The two cells “Supplement 28” and “Supplement 52” for residue 0 modulo 11 use the proof in Part II, moving the root of multiplicity 2 to the first position. They correspond to $c=-28,-52$ and must be distinguished from $c=28,52$ in this section. We discuss the other rows first and recompute both supplements during verification.
 
-Apart from the two supplementary rows, each row satisfies $N>0,\ 3\nmid N,\ f^2N\equiv1\bmod5$ in its range of application. Multiplicities 111 and 222 have $N\equiv3\bmod8$, 211 has $N\bmod8\in\{2,6\}$, 221 has $N\equiv5\bmod8$ and 411 has $N\equiv6\bmod8$. Legendre's three-square theorem gives an integral representation $|x|^2=N$ and we can arrange for the roots to have greatest common divisor 1. For the proof of primitivity see [Section 3 for denominator 6](root-6-residues-2-and-4-eight-terms.md). Below $A,B,C$ always denote a permutation of the **absolute values** of the three coordinates. All sign tests act on the actual roots. Only the residue conditions use the multiplier $f$.
+Apart from the two supplementary rows, each row satisfies $N>0,\ 3\nmid N,\ f^2N\equiv1\bmod5$ in its range of application. Multiplicities 111 and 222 have $N\equiv3\bmod8$, 211 has $`N\bmod8\in\{2,6\}`$, 221 has $N\equiv5\bmod8$ and 411 has $N\equiv6\bmod8$. Legendre's three-square theorem gives an integral representation $|x|^2=N$ and we can arrange for the roots to have greatest common divisor 1. For the proof of primitivity see [Section 3 for denominator 6](root-6-residues-2-and-4-eight-terms.md). Below $A,B,C$ always denote a permutation of the **absolute values** of the three coordinates. All sign tests act on the actual roots. Only the residue conditions use the multiplier $f$.
 
 - Tests 124 and 112 take the absolute values directly as $t_i$. Sorting the three residues $f|x_i|\bmod5$ must give the test label.
 - Tests 28, 52 and 68 require odd $C$ and $A>B$. Take $t=(C,A+B,A-B)$. Then $A,B$ have opposite parity and the weighted sum of squares equals $2N$. The three tests require $(fA,fB,fC)\bmod5$ to equal $(-1,\pm1,2)$, $(1,\pm1,2)$ and $(2,\pm1,1)$, respectively.
@@ -64,15 +64,15 @@ Substitution gives each row of the opening table. Success depends only on normal
 Follow the [proof for residue 0 with denominator 5](root-5-residue-0-six-terms.md). Write the primes used to build a graph as $(P,5,q)$, omitting $q$ in the two-prime case. In each row one checks that for every graph prime $p$, the number $-N$ is a nonzero square modulo $p$.
 
 For any signed primitive representation $x$ record
-$$
+```math
 u=\lambda x\bmod P^\alpha,\qquad v=\mu x\bmod5^\beta,\qquad w=\nu x\bmod q,
-$$
+```
 Choose units to normalize the three squared norms to $P-1,1,q-1$, respectively, fixing $\mu\equiv f\bmod5$. Unit square roots lift one digit at a time. When $q$ is absent omit $w$. The vectors $u,w$ can be negated globally and independently. The signs of $v$ must agree with the actual direction, so the program retains all eight octants. Apply permutations and sign changes simultaneously to all labels and the actual vector. Also record the unique even position for 211 and 411 or the unique odd position for 221.
 
 For $p=3,5,7,11$ take signed permutations of $(1,1,1),(1,2,0),(1,2,3),(3,1,1)$, respectively. Removing duplicates by isotropic line modulo $p$ gives $p+1$ representatives $a$ in each case. Use the reflection matrix
-$$
+```math
 D=pI-\frac{2p}{a\cdot a}aa^{\mathsf T}.
-$$
+```
 If $a\cdot x\equiv0\bmod p$, then $Dx/p$ is an integral representation of the same length. Exactly two directions are available because $x^\perp$ is a split nondegenerate binary form modulo $p$. Primitivity is preserved at each step since $p\nmid N$ and the transformation is invertible at every other prime. For 7 we have $a\cdot a=14$, and modulo 2 the matrix $D$ interchanges the two odd positions in $a$. Move the parity mark accordingly. All other matrices reduce to the identity modulo 2.
 
 At each state first take zero or one reflection with denominator $q$, then up to $\alpha$ with denominator $P$ and finally up to $\beta-1$ with denominator 5. Choose either initial direction on each segment and avoid immediate backtracking thereafter. At each reflection the label for its own prime loses one digit through division by $p$. Update the remaining labels by modular inverses. Thus $v\bmod5$ is known at every point.
@@ -100,9 +100,9 @@ After sieving retain only states with at least one surviving direction region. T
 Fix a graph prime $p$. Start in either direction. If the preceding integer matrix is $A$, take the next step $B$ satisfying $BA\not\equiv0\bmod p$ to avoid immediate backtracking. There are finitely many combinations of state and previous matrix, so a cycle is inevitable. Let $l$ denote its length and $F$ the product of integer matrices in order of action. The program checks $\operatorname{tr}F\not\equiv0\bmod p$ for every cycle. Thus $F/p^l$ is orthogonal with nonintegral rational trace and cannot have finite order. Its conjugate eigenvalues are not roots of unity, so finite orbits must lie on its real eigenaxis.
 
 The orbit of an actual representation consists of integer points of the same norm. It is finite and preserves primitivity. Hence $N$ equals the squared norm of a primitive integer vector on the real eigenaxis. Take
-$$
+```math
 (F_{32}-F_{23},F_{13}-F_{31},F_{21}-F_{12})
-$$
+```
 and divide by the greatest common divisor of the coordinates to obtain this vector. See the [cycle proof for residue 0](root-5-residue-0-six-terms.md). In verification, extracting the axis norms separately for each prime of the same final graph gives identical sets.
 
 The graph primes determine the lifting order in the next table. The initial 1 means that every modulus starts at the first power. Each subsequent digit multiplies the corresponding modulus by that prime once more.
@@ -128,9 +128,9 @@ The graph primes determine the lifting order in the next table. The initial 1 me
 | Supplement 52 | 7, 5, 11 | 1470 | 54 | 126726 | 0 |
 
 In each row substitute all axis norms into the formula for $N$ and the congruence conditions. Combining and deduplicating gives 74 heights, the largest 3766. For each height and both values of $j$ enumerate three residues $r_i\in[0,4]$ and put $b_i=r_i+5a_i>0$. Relative to the residue triple, the deficit increases by
-$$
+```math
 \sum_i\left(r_i a_i+5\binom{a_i}{2}\right).
-$$
+```
 For a remaining difference $t\ge0$ it suffices to enumerate each $a_i$ up to $\lfloor\sqrt{2t/5}\rfloor+2$. Using the first two terms to determine the third gives three positive numerators in every case. Substituting them into the original equation verifies every solution. Thus no counterexample exists and the theorem follows.
 
 ### 4. Full reproduction
@@ -167,22 +167,22 @@ Part I uses this part only in two cells with $h\equiv1\bmod6$. Part III will use
 Here $k$ denotes “Supplement $k$” in Part I. The actual constant is $-k$. This table gives $j=2$ first, reversing the convention of the row selection table in Part I. For $j=3$ negate the multiplier $f$, keeping the same normalized target. Both rows satisfy $N>0$, $N\equiv2\bmod4$, $3\mid N$ and $f^2N\equiv1\bmod5$. The columns modulo 7 and 11 list exactly the cases in which $-N$ is a nonzero square.
 
 By [Gauss's primitive three-square theorem](https://www.ias.edu/sites/default/files/video/jean.pdf#page=2) take a primitive integral representation of $|x|^2=N$. Exactly one coordinate is even. Write $A,B,C$ for a permutation of the absolute coordinates. If $C$ is odd, $A>B$ and the last column holds, take
-$$
+```math
 (t_1,t_2,t_3)=(A+B,A-B,C).
-$$
+```
 Use multiplicities $1,1,2$ in that order. The three numbers are positive and odd with weighted sum of squares $2N=40h-k$. For $j=2$ the two rows give $t_i\bmod5$ equal to 341 and 123, respectively, allowing an interchange of the first two positions. For $j=3$ negate all residues. Take $b_i=(5+t_i)/2$ and set $r_i=b_i\bmod5$. Substitution of $r_i\equiv3t_i\bmod5$ verifies
-$$
+```math
 \sum r_i\equiv j\bmod5,\qquad
-25\cdot4-4j(5-j)-8\sum_{i<l}(r_i r_l\bmod5)=-k.
-$$
+25\cdot4-4j(5-j)-8\sum_{i \lt l}(r_i r_l\bmod5)=-k.
+```
 Expanding the original equation shows that this gives precisely the required deficit.
 
 ### 2. Three split primes and an extra reflection
 
 Put $m=7^\alpha,\ n=5^\beta$. Use the signed permutations, direction clipping and neighbor compatibility sieve from the [full-column proof for residue 0](root-5-residue-0-six-terms.md). Here we record simultaneously
-$$
+```math
  u=\lambda x\bmod m,\quad v=\mu x\bmod n,\quad w=\nu x\bmod11,\quad \ell=\pm x\bmod3 ,
-$$
+```
 with the first three squared norms normalized to $6,1,10$, respectively, and $\mu\equiv f\bmod5$ fixed. Record also the unique even coordinate position. The overall signs of $u,w,\ell$ can be chosen independently. Apply the same signed permutation to every label and the actual vector at each step. Start the actual directions in all eight octants and retain only intersections of matching orientation.
 
 For reflections with denominator 5 see Section 2 of the [proof for residue 0](root-5-residue-0-six-terms.md), and for denominator 11 see Part I, Section 4 of the [sieve for residues 1 and 4](root-5-residues-1-and-4-from-eight-to-four.md). For denominator 7 use $a=(1,\pm2,\pm3)$ and $(1,\pm3,\pm2)$. These eight choices represent all isotropic lines modulo 7. Since $|a|^2=14$, the reflection matrix is $(7I-aa^{\mathsf T})/7$. Modulo 2 it interchanges the positions of the two odd components of $a$. The program updates the even-coordinate label accordingly. The other two denominators preserve every position modulo 2.
@@ -190,17 +190,17 @@ For reflections with denominator 5 see Section 2 of the [proof for residue 0](ro
 Every primitive representation admits two reflections at each of 7, 5 and 11. Denote one by $D/p$. For $\ell$ take $D\ell\bmod3$ up to overall sign, since $p^{-1}\equiv\pm1\bmod3$. Update the other labels as in the references above. At the prime in use one digit is lost, giving $p$ candidates for its replacement along the column space of $D\bmod p$. At the other primes update directly by modular inverses.
 
 **Additional condition modulo 3.** Since $3\mid N$ and $x$ is primitive, none of the coordinates is divisible by 3. Thus $\ell$ can be taken with all coordinates equal to $\pm1$. Overall negation has no effect on the following expression. Set
-$$
+```math
 H=3I-2\ell\ell^{\mathsf T}.
-$$
+```
 Since $\ell^{\mathsf T}x\equiv0\bmod3$, the vector $Hx/3$ is integral with the same norm. Coordinate parities are unchanged, and the original state determines the other three labels used in the sign test completely.
 
 For each initial direction start separately from $x$ and $Hx/3$. Check zero or one reflection with denominator 11 followed by paths of at most $\alpha$ steps with denominator 7 and at most $\beta-1$ steps with denominator 5. In each case allow either initial direction and avoid immediate backtracking. If any intermediate point meets the conditions in Section 1, the required numerators have been constructed. Success does not require primitivity at that point. The six required graph moves still use only 7, 5 and 11, all preserving primitivity. This uses the information from $Hx/3$ while retaining the justification for determining $N$ from primitive axes in the final graph.
 
 In each positive-root test, if $v$ has no zero coordinate modulo 5, its absolute residues must be $1,1,2$. Give the row normals the required signs. For each permutation satisfying the last column remove the region in which
-$$
+```math
 (R_A+R_B)\cdot x>0,\quad (R_A-R_B)\cdot x>0,\quad R_C\cdot x>0
-$$
+```
 hold simultaneously, skipping permutations with even $C$. Since $A,B$ have opposite parity and all coordinates are nonzero modulo 5 at each test, all sign tests for a genuine counterexample are strict. The finite-round perturbation argument still handles clipping boundaries.
 
 ### 3. Verification data
@@ -266,9 +266,9 @@ We have relaxed $h\equiv1\pmod6$ to $h\equiv1\pmod3$ and extended the row for $h
 ### 2. Recording just one additional line
 
 Use the primitive three-square representation $x$, signed permutations, direction polygons and cycle-axis argument from Part I, Sections 2 and 3. The two new graphs use only two primes for transitions. Choose an additional prime $q\equiv3\pmod4$, requiring only that $-N$ be a square modulo $q$, possibly zero. Record a line
-$$
+```math
 L\subset x^\perp\bmod q,\qquad a\cdot a=0\bmod q\quad (a\in L).
-$$
+```
 If $q\mid N$ take $L=\langle x\bmod q\rangle$. If $q\nmid N$ there are two choices, either of which works. Only $q+1$ labels need to be distinguished.
 
 Choose $a\in L$ as in the six-entry proof and put $H=qI-2qaa^{\mathsf T}/|a|^2$. Since $a\cdot x\equiv0\pmod q$, the vector $Hx/q$ is also an integral representation of the same norm. We may use it to test success without requiring primitivity. Start each short-path check once from $x$ and once from $Hx/q$. Every reflection $D/p$ in the final graph satisfies $p\ne q$, so $L$ becomes $DL\bmod q$ without loss of precision. Apply signed permutations to $L$ as well. Each new graph thus has just four required moves.
@@ -284,16 +284,16 @@ To save memory we may pair each label with its image under the denominator-7 ref
 Here $N>0$, $N\equiv2\pmod4$ and $5\mid N$, and $-N$ is a nonzero square at 3 and 7. Deficits congruent to 3 modulo 11 give $-N\equiv3\pmod{11}$, while those congruent to 7 give $11\mid N$. Both use $q=11$.
 
 Take $f=1$ for $j=3$ and $f=-1$ for $j=2$. Primitivity ensures that the sorted absolute residues of the coordinates of $fx\bmod5$ are $0,1,2$. Let $A,B,C$ be a permutation of the absolute coordinates. Whenever
-$$
+```math
 A>B,\quad C\ \text{is odd},\qquad
 (fA,fB,fC)\equiv(2,0,1)\ \text{or}\ (1,0,2)\pmod5,
-$$
+```
 take $t=(C,A+B,A-B)$ with multiplicities $211$. The three entries are positive and odd since $A,B$ have opposite parity. Their weighted sum of squares is $2N=40h-60$. For $j=3$ the residues of $t$ are 122 and 211, respectively. Take $b=(5+t)/2$. The expanded numerator residues are $3311$ or $1133$, summing to 3 modulo 5. The product residues sum to $4+1+4\cdot3=17$, giving the constant $100-24-8\cdot17=-60$ and exactly the required deficit. For $j=2$ negate all residues, preserving the products.
 
 Record normalized labels modulo $3^\alpha$ and modulo 7, together with $fx\bmod5$, the unique even root position and $L$. Use a signed permutation to put the label modulo 5 in the form $(0,1,2)$. An isotropic line modulo 11 has no zero coordinate. Normalize its first coordinate to 1 and use the sign of the coordinate with residue 0 modulo 5 to put the second coordinate in $1,\dots,5$. For the other two labels make the first nonzero coordinate a positive centered representative. From each starting point first check zero or one reflection with denominator 7, then paths of at most $\alpha$ steps with denominator 3. For each admissible permutation cut from the direction polygon the intersection of
-$$
+```math
 R_A+R_B>0,\quad R_A-R_B>0,\quad R_C>0
-$$
+```
 where $R_A,R_C$ are oriented by the target residues and $R_B$ may have either orientation. All three sign tests are strict on actual roots, so the interior intersection sieve of the earlier proof still applies.
 
 ### 3. Finite verification
@@ -307,14 +307,14 @@ The program first cuts success regions from all eight octants of each label. It 
 
 Restore the original moves of the two graph primes. For either prime $p$ take cycles along paths without immediate backtracking. Let $F$ be the product of integer matrices around a cycle and $k$ its length. The program checks $\operatorname{tr}F\not\equiv0\pmod p$, so the orthogonal matrix $F/p^k$ has nonintegral rational trace and its nonreal eigenvalues are not roots of unity. For a genuine counterexample the orbit of integer points under the rotation or rotoreflection is finite and must lie on the real eigenaxis. All original moves preserve primitivity, so $N$ equals the squared norm of a primitive vector on the axis. The two graph primes independently give identical sets of norms.
 
-All old and new candidates satisfy $0\le h\le210535$. For each $j$ and every triple of residues $r_i\in\{0,\ldots,4\}$ write $\sum r_i=5n+j$ and begin with the deficit
-$$
-h_0=5\binom n2+nj-\sum_{i<k}\lfloor r_i r_k/5\rfloor
-$$
+All old and new candidates satisfy $0\le h\le210535$. For each $j$ and every triple of residues $`r_i\in\{0,\ldots,4\}`$ write $\sum r_i=5n+j$ and begin with the deficit
+```math
+h_0=5\binom n2+nj-\sum_{i \lt k}\lfloor r_i r_k/5\rfloor
+```
 Replacing $r_i$ by the positive numerator $r_i+5a_i$ increases the deficit by exactly
-$$
+```math
 \sum_i \left(r_i a_i+5\binom{a_i}{2}\right).
-$$
+```
 For each entry take the union of all translates of the deficit set by admissible increments. The program stores the set in the bits of an integer, applying left shifts and bitwise OR one entry at a time and truncating above the limit. This covers both columns throughout the range. Thus three numerators realize every candidate directly, proving the theorem.
 
 ### 4. Reproduction

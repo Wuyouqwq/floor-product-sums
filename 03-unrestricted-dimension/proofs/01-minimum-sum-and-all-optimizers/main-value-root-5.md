@@ -1,11 +1,11 @@
 # Minimum offsets in the five residue classes for main entry $\sqrt5$
 
-Let $t_i=\sqrt5\,y_i=b_i+f_i>0$, where $b_i=\lfloor t_i\rfloor$. Write $B=\sum b_i$, $E=\sum f_i$ and $r=B\bmod5$, and put
+Let $`t_i=\sqrt5\,y_i=b_i+f_i>0`$, where $b_i=\lfloor t_i\rfloor$. Write $B=\sum b_i$, $E=\sum f_i$ and $r=B\bmod5$, and put
 
-$$
+```math
 H_5(5w+r)=5\binom w2+wr,\qquad
-\Delta=\sum_{i<j}\left\lfloor t_i t_j/5\right\rfloor-H_5(B).
-$$
+\Delta=\sum_{i \lt j}\left\lfloor t_i t_j/5\right\rfloor-H_5(B).
+```
 
 **Theorem.** For any finite collection of positive real numbers, $E<2/3$ implies $\Delta\le3$. Let $\alpha=\sqrt{10}-3$. For each fixed $r$, the minimum $E$ required for $\Delta\ge K$ is given below. A dash means no solution exists in this range.
 
@@ -39,9 +39,9 @@ If $t_it_j<5$, merge the two entries. Since $E<1$, this preserves $B,E$ and cann
 
 Put $\rho_{ij}=t_it_j-5\lfloor t_it_j/5\rfloor$ and $c(b)=b(5+2e-b)$. Expanding the square and dropping $-\sum f_i^2$ gives
 
-$$
-10\Delta < e^2+\sum_i c(b_i)-2\sum_i b_if_i-2\sum_{i<j}\rho_{ij}-r(5-r). \tag{1}
-$$
+```math
+10\Delta < e^2+\sum_i c(b_i)-2\sum_i b_if_i-2\sum_{i \lt j}\rho_{ij}-r(5-r). \tag{1}
+```
 
 Below, “a $b$” denotes an entry with integer part $b$. For two entries with integer parts $a\le b$ whose fractional parts sum to $s$, the product is at most
 $ab+bs+[a=b]s^2/4$. For $a<b$, assigning the entire fractional sum to the smaller entry gives the bound. Brackets denote an indicator, equal to 1 if the condition holds and 0 otherwise.
@@ -56,36 +56,36 @@ Group entries by integer part, using the same letters as the enumeration variabl
 
 After merging, each pairwise product is at least 5, so
 
-$$
+```math
 i\le1,\quad i(j+k)=0,\quad j\le2,\qquad
-\frac{3[j=2]+h}{7}+\frac x6<e .
-$$
+\frac{3[j=2]+h}{7}+\frac x6 \lt e .
+```
 
 Indeed, the fractional parts of two entries in class $2$ sum to at least $2\sqrt5-4>4/9$, and three entries in class $2$ would give $E>2/3$. The product of a $1$ and a $3$ is strictly less than $3(1+2/3)=5$.
 
 Put $P(n)=\binom n2$. We can use the following lower bound on the sum of the remainders.
 
-$$
+```math
 R=4P(v)+P(l)+P(m)+jk+2kl+3l[j=2]+iu
  +4hv[h=4]+3vm[h=3]\ \le\ \sum_{\mu<\nu}\rho_{\mu\nu}. \tag{2}
-$$
+```
 
 The first five terms and $iu$ sum the residues modulo 5 of the corresponding products of integer parts. None of these pairs can reach the next multiple of 5. If $j=2$, the larger $2$ has fractional part at least $\sqrt5-2$, so the fractional parts of the smaller $2$ and any $4$ sum to less than $1/2$. Outside each pair counted by the last two terms, three entries in class $3$ still have $f\ge1/7$. The fractional parts within the pair therefore sum to less than $2/3-3/7=5/21$, again ruling out a carry.
 
 Temporarily omit class $5$ and all entries with integer part $\ge8$. Apart from $-r(5-r)$, the remaining terms in (1) are bounded above by
 
-$$
+```math
 A=e^2+i c(1)+j c(2)+k c(3)+l c(4)+u c(6)+p c(7)-2R-6h/7-2x .
-$$
+```
 
 To find the maximum we need check only $p=x=0,\ v\le2,\ l\le5,\ m\le1$. Indeed, $c(7)<0,\ c(6)\le2$, and the three quadratic terms prevent any further gain when $v,l,m$ increase beyond their respective bounds. The three maxima are $305/16,\ 971/28,\ 2512/63$, respectively. This already gives $10\Delta<40$ for the third case, provided the omitted entries cannot raise the bound.
 
 If $n>0$ entries in class $5$ remain, choose one with the smallest fractional part $f$. It must have a partner $b+g$ such that $5g+f(b+g)\ge5$. Thus $b\ge8$, since otherwise the left-hand side would be at most $7(f+g)<5$. Write $M=\max b_i$. Then
 
-$$
+```math
 n\le\frac{(E-g)(M+g)}{5(1-g)}<\frac{e(M+1)}5,\qquad
 f+g\ge5/M .
-$$
+```
 
 Thus whenever $M\ge8$, the combined contribution to the upper bound from class $5$ and integer parts $\ge8$ is at most
 $c(M)+\max(0,2e^2(M+1)-50/M)$. This decreases for $M\ge8$. Evaluating at 8 and adding each of the three maxima gives a value less than the corresponding $10K$. Thus none of these entries can occur. An entry in class $0$ cannot have product at least 5 with any entry of integer part $\le7$, and a single entry cannot satisfy $\Delta\ge K$.

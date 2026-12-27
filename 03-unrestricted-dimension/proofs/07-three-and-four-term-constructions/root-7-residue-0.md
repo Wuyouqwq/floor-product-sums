@@ -1,10 +1,10 @@
 # Four terms for residue 0 on the square-root-of-7 lattice
 
 **Theorem.** For every integer $h\ge0$ there are at most four positive integer numerators $b_i$, taking at most three distinct values, such that
-$$
+```math
 W=\sum_i b_i\equiv0\pmod7,\qquad
-7\binom{W/7}{2}-\sum_{i<k}\left\lfloor b_ib_k/7\right\rfloor=h.
-$$
+7\binom{W/7}{2}-\sum_{i \lt k}\left\lfloor b_ib_k/7\right\rfloor=h.
+```
 Deleting any occurrence of 7 leaves the residue and deficit unchanged. The resulting list may be empty. For $h=-1,-2$ we can also take $(3,4)$ and $(4,4,4,2)$, respectively. If the parameters give the minimum sum for some target, the [plateau slack theorem](../../02-counts-and-inverse-questions/recurring-counts.md) specifies how to complete the vector with copies of the main term.
 
 The proof uses only the multiplicity patterns $111$ and $112$. Eight sieves confine the lattice points that could yield counterexamples to finitely many axes. A final check covers 36 nonnegative deficits, the largest of which is 777.
@@ -12,10 +12,10 @@ The proof uses only the multiplicity patterns $111$ and $112$. Eight sieves conf
 ## 1. Five targets for ordinary sums of three squares
 
 Take $e=1$ or $2$ and use multiplicities $(1,1,e)$. For positive odd integers $t_1,t_2,t_3$ take the numerators $(7+t_i)/2$ with these multiplicities. Write $r_a$ for their residues after expansion, using the least nonnegative representatives of $4t_i\bmod7$. If $\sum r_a\equiv0\bmod7$, expanding the original expression gives
-$$
+```math
 56h=t_1^2+t_2^2+e\,t_3^2-c,\qquad
-c=49(2+e)-8\sum_{a<b}(r_a r_b\bmod7).
-$$
+c=49(2+e)-8\sum_{a \lt b}(r_a r_b\bmod7).
+```
 
 Put $N=(56h+c)/e$. Each pair $(c,f)$ in the table specifies a norm and a multiplier modulo 7. For $e=1$ we have $N\equiv3\bmod8$, and for $e=2$ we have $N\equiv2\bmod4$. By the [reduction to primitive three-square representations](root-3-four-term-construction.md) we may choose an integral representation $|x|^2=N$ that is primitive, meaning that the three coordinates have no common divisor greater than 1.
 
@@ -52,8 +52,8 @@ Call a prime $p$ split if $-N$ is a nonzero square modulo $p$. At such a prime o
 Coverage depends only on $h\bmod165$ since the norm modulo 7 is independent of $h$. One can check it in the following order.
 
 1. For $h\bmod15$ equal to $0,3,6,9,12$ use C, for 2 use A, for $4,5,10,11,14$ use E, and for 8 use Z.
-2. For residue 1 or 13, group B with $c=123$ covers $h\bmod11\in\{0,4,5,6,8,9\}$. Group E11 covers $\{1,2,3,7,10\}$.
-3. For residue 7, group B with $c=99$ covers $h\bmod11\in\{0,2,6,7,8,10\}$. Group E11 again covers $\{1,2,3,7,10\}$. The remaining residues $4,5,9$ are covered by $\{4,5\}$ from RC and $\{5,9\}$ from RA.
+2. For residue 1 or 13, group B with $c=123$ covers $`h\bmod11\in\{0,4,5,6,8,9\}`$. Group E11 covers $`\{1,2,3,7,10\}`$.
+3. For residue 7, group B with $c=99$ covers $`h\bmod11\in\{0,2,6,7,8,10\}`$. Group E11 again covers $`\{1,2,3,7,10\}`$. The remaining residues $4,5,9$ are covered by $`\{4,5\}`$ from RC and $`\{5,9\}`$ from RA.
 
 **Giving priority to three terms.** The order above merely identifies an available row. We may first try the four groups A, Z, B and RA with $e=1$. To take the union under the full conditions of the table, it suffices to work modulo 15 and modulo 11 separately.
 
@@ -89,9 +89,9 @@ The two kinds of extra reflections need only give integral vectors of the same n
 For $e=2$ also record the position of the unique even root. Apply signed permutations simultaneously to all labels and the actual vector. For each coordinate take centered representatives in the order 7, 3, 5, 11, make the first nonzero entry positive, and sort by the four entries and the even-root flag. The auxiliary labels allow independent overall signs, and for Z any projective multiplier modulo 7 is allowed. Choose the lexicographically least representative in a fixed order, recording the signed permutation matrix $G$ used. The code absorbs the overall negative sign modulo 7 into $G$ and the overall signs of the other auxiliary labels, so for Z only the three multipliers $1,2,3$ need be tried.
 
 Under a reflection of denominator $p$, labels modulo other prime powers $q$ transform by $p^{-1}D\bmod q$. For a line label we may omit $p^{-1}$. The label $u$ at the prime's own modulus $p^k$ determines its image $Du/p\bmod p^{k-1}$. To restore the original precision, observe that
-$$
+```math
 D(u+p^kz)/p=Du/p+p^{k-1}Dz
-$$
+```
 and that $D\bmod p$ has rank one. Thus we need only enumerate the $p$ possible highest digits along its image line. Reduce each candidate to its representative. The actual transformation is $GD/p$. To increase the precision of a modulus, use the norm congruence to enumerate $p^2$ lifts. Pick a unit coordinate. Once the new digits of the other two coordinates have been chosen, a linear equation determines its new digit uniquely. Keep a lift only if both moves at the corresponding prime can lead to surviving states of the preceding level after dropping one digit.
 
 ## 4. Sieving real directions and retaining modular states
@@ -131,21 +131,21 @@ Suppose a given deficit has no solution. Every primitive representation associat
 Let the cycle length be $s$ and the product of the integer matrices be $F$. For every starting state the program checks $\operatorname{tr}F\not\equiv0\bmod p$. Thus $Q=F/p^s$ is rational orthogonal with rational nonintegral trace. If it had finite order its trace would be a sum of roots of unity and hence an algebraic integer, a contradiction. Therefore $Q$ has a real eigenaxis and a conjugate pair of eigenvalues that are not roots of unity. Iterating the cycle keeps the actual vector among the lattice points of a fixed sphere. It must repeat, so it lies on the real eigenaxis.
 
 Take the axis vector
-$$
+```math
 (F_{32}-F_{23},F_{13}-F_{31},F_{21}-F_{12})
-$$
+```
 and divide out the common factor. By primitivity the resulting squared norm is $N$. Substitute back into $h=(eN-c)/56$, retaining only nonnegative integers allowed by the group conditions. Combining all groups leaves just
-$$
+```math
 \begin{gathered}
-0,1,2,3,5,6,10,11,12,13,16,18,19,20,28,29,37,47,\\
+0,1,2,3,5,6,10,11,12,13,16,18,19,20,28,29,37,47,\\[0pt]
 60,84,97,98,102,106,111,112,133,142,216,220,241,282,300,331,640,777 .
 \end{gathered}
-$$
+```
 
 All 36 deficits admit solutions with three numerators. Enumerate residues $r_i\in[0,6]$ whose sum is divisible by 7. Replacing each $r_i$ by $r_i+7a_i$ increases the deficit by
-$$
+```math
 \sum_{i=1}^3\left(r_i a_i+7\binom{a_i}{2}\right).
-$$
+```
 For a remaining deficit $t\ge0$ enumerate $0\le a_i\le\lfloor\sqrt{2t/7}\rfloor+2$, match the sum of the first two terms against the third, and verify each solution in the original formula. Zero numerators may be deleted. This eliminates every candidate counterexample and proves the theorem.
 
 ## 6. Reproducing the computation

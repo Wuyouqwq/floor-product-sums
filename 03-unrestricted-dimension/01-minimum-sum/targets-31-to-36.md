@@ -10,9 +10,9 @@ For $M=31$ the computer-assisted proof reduces all vectors with $T(x)\le4\sqrt5$
 
 ## Structure of the two exact optimizers
 
-$$
+```math
 A=(5,5,5,3,2)/\sqrt5,\qquad B=(8,8,5,5,5,5,4)/\sqrt{20}.
-$$
+```
 
 | Vector | $T(x)$ | Contributions to $\Phi(x)$ grouped by numerator | Largest coordinate |
 |---|---|---|---|
@@ -25,9 +25,9 @@ Since $A$ has five positive entries and $B$ seven, permutation and padding with 
 
 ## Proving minimality with fixed integer lower bounds on the products
 
-Fixing the integer edge weights of a vector $x^*$ means requiring a new vector to satisfy $x_ix_j\ge\lfloor x_i^*x_j^*\rfloor$ for each pair. For the graph of $A$ the first two large coordinates have product at least 5, hence sum at least $2\sqrt5$. The third large coordinate times the sum of the last two is at least $3+2=5$, so these three also sum to at least $2\sqrt5$. For the graph of $B$ put the four entries originally having numerator 5 in one group and the other three in another. Each entry in the first group times the sum of the second is at least $2+2+1=5$, so the product of the group sums is at least 20 and the total at least $2\sqrt{20}=4\sqrt5$. Both vectors in the table attain their respective bounds.
+Fixing the integer edge weights of a vector $`x^*`$ means requiring a new vector to satisfy $`x_ix_j\ge\lfloor x_i^*x_j^*\rfloor`$ for each pair. For the graph of $A$ the first two large coordinates have product at least 5, hence sum at least $2\sqrt5$. The third large coordinate times the sum of the last two is at least $3+2=5$, so these three also sum to at least $2\sqrt5$. For the graph of $B$ put the four entries originally having numerator 5 in one group and the other three in another. Each entry in the first group times the sum of the second is at least $2+2+1=5$, so the product of the group sums is at least 20 and the total at least $2\sqrt{20}=4\sqrt5$. Both vectors in the table attain their respective bounds.
 
-For comparison, the earlier exhaustive six-dimensional enumeration also gave $g_6(31)=4\sqrt5$, with $A$ padded by a zero as the unique optimizer. Full graph enumeration covered 166,871,334,960 labeled demand assignments. Pruning and removing isomorphic copies left 459 graphs, of which 458 had minimum sums strictly above the candidate. The seven positive entries of $B$ put it outside this range. [Independent six-dimensional audit for $M=31,32$](../../lab/math_ai/certificates/fixed_n6_full_enum_31_32_audit.py)
+For comparison, the earlier exhaustive six-dimensional enumeration also gave $g_6(31)=4\sqrt5$, with $A$ padded by a zero as the unique optimizer. Full graph enumeration covered 166,871,334,960 labeled demand assignments. Pruning and removing isomorphic copies left 459 graphs, of which 458 had minimum sums strictly above the candidate. The seven positive entries of $B$ put it outside this range. [Independent six-dimensional audit for M = 31,32](../../lab/math_ai/certificates/fixed_n6_full_enum_31_32_audit.py)
 
 On a fixed graph each pair has a prescribed integer lower bound. The original problem constrains only $\Phi$, so we need a lower bound valid simultaneously for all graphs.
 
@@ -35,9 +35,9 @@ On a fixed graph each pair has a prescribed integer lower bound. The original pr
 
 Suppose the sum satisfies $T\le4\sqrt5$ and the objective satisfies $W=\Phi(x)\ge31$. Delete zeros and repeatedly [merge two entries of product less than 1](../../00-problem-and-methods.md). The sum stays fixed and $\Phi$ cannot decrease. Once merging ends, every pair has product at least 1 and the number $r$ of positive entries satisfies $r\le\lfloor4\sqrt5\rfloor=8$. On the other hand,
 
-$$
+```math
 31\le W\le\frac{r-1}{2r}T^2\le40\frac{r-1}r.
-$$
+```
 
 With four entries $W\le30$, so only $r=5,6,7,8$ need checking. We must include tables with $W>31$ since merging can increase the objective of a vector originally satisfying $\Phi=31$.
 
@@ -54,17 +54,17 @@ Arrange the positive entries in decreasing order, writing $a_{ij}=\lfloor x_i x_
 
 For any bipartition with group sums $U,V$, the total weight of edges across the cut satisfies
 
-$$
+```math
 C\le UV\le T^2/4\le20.
-$$
+```
 
 For each table enumerate all bipartitions and let $C_{\max}$ be the maximum cut weight. A value above 20 contradicts the bound on the sum. A value of exactly 20 forces equality throughout. Both groups sum to $\sqrt{20}$ and every product across the cut is an integer.
 
 Summing the incident weights from a vertex to the other group gives the integer $q_i=x_i\sqrt{20}$, determining every coordinate. Check $\lfloor q_iq_j/20\rfloor=a_{ij}$ for all pairs, including pairs in the same group. Among 588 tables, only the following two numerator sequences recover the original tables.
 
-$$
+```math
 (10,10,10,6,4),\qquad(8,8,5,5,5,5,4).
-$$
+```
 
 Dividing by $\sqrt{20}$ gives exactly $A,B$. This argument leaves the coordinates undetermined in the 48 tables of the penultimate column below.
 
@@ -84,11 +84,11 @@ Distribute each $x_i$ among its incident edges with nonnegative weights. On each
 
 Specifically, take $D=10^6$ and assign a nonnegative integer $p_{ij}$ to each orientation, requiring $\sum_{j\ne i}p_{ij}\le D$ in each row. Since $x_ix_j\ge a_{ij}$, we have
 
-$$
-DT\ \ge\sum_{i<j}(p_{ij}x_i+p_{ji}x_j)
-\ \ge\ 2\sum_{i<j}\sqrt{a_{ij}p_{ij}p_{ji}}
-\ \ge\ 2\sum_{i<j}\left\lfloor\sqrt{a_{ij}p_{ij}p_{ji}}\right\rfloor=:H.
-$$
+```math
+DT\ \ge\sum_{i \lt j}(p_{ij}x_i+p_{ji}x_j)
+\ \ge\ 2\sum_{i \lt j}\sqrt{a_{ij}p_{ij}p_{ji}}
+\ \ge\ 2\sum_{i \lt j}\left\lfloor\sqrt{a_{ij}p_{ij}p_{ji}}\right\rfloor=:H.
+```
 
 Any weights with $H^2>80D^2$ prove $T>4\sqrt5$. Starting from uniform weights, the program updates one row at a time in proportion to $a_{ij}p_{ji}$, rounding down and leaving an all-zero row unchanged. After 16 sequential sweeps the smallest $H$ among the 48 tables is **8,948,824**, strictly above the required threshold.
 
@@ -99,7 +99,7 @@ Only the final row sums being at most $D$ and the computed integer lower bound e
 If the last merge gave $A$ or $B$, reversing it must still leave $\Phi=31$. Split numerator $p$ into $s,p-s$ with $0<s\le p/2$, allowing arbitrary real $s$. The new internal edge has weight $\lfloor s(p-s)/d\rfloor$. The combined weight of the two edges to each remaining coordinate drops by 0 or 1. In particular, if the original product was integral, a noninteger product of either part with the neighbor causes a loss of 1.
 
 - In $A$, splitting $p=5$ gives internal edge weight at most 1. If $s$ is nonintegral, both edges to the other 5s lose 1. If $s$ is integral it can only be 1 or 2, and the edges to 3 and 2 each lose 1. Splitting $p=3$ or $2$ gives internal weight 0. Preserving the weights to the 5s requires integral $s$, leaving only $s=1$, and the original weight between $3$ and $2$ drops from 1 to 0.
-- In $B$ every coordinate is below 2, so the internal weight is always 0. Splitting 5 or 4 loses a $5$–$4$ edge whose product was exactly 1. When splitting 8, the tight edges to 5 require integral $s/4$, forcing $4+4$. The edge to the other 8 then drops from 3 to $1+1=2$.
+- In $B$ every coordinate is below 2, so the internal weight is always 0. Splitting 5 or 4 loses a $5$–$`4`$ edge whose product was exactly 1. When splitting 8, the tight edges to 5 require integral $s/4$, forcing $4+4$. The edge to the other 8 then drops from 3 to $1+1=2$.
 
 Neither vector admits a split into two positive parts preserving $\Phi=31$. The only feasible vectors after merging are $A,B$, and neither can result from a last merge. Up to permutation and padding with zeros, these are exactly the two optimizers under either the inequality or equality constraint.
 
@@ -107,16 +107,16 @@ Neither vector admits a split into two positive parts preserving $\Phi=31$. The 
 
 Another graph in the six-dimensional archive has minimum sum very close to $4\sqrt5$. Take
 
-$$
+```math
 C=(15,10,6,6,6,6)/\sqrt{30}.
-$$
+```
 
 It has $\Phi=5+4\cdot3+4\cdot2+\binom42=31$ and sum $49/\sqrt{30}$. We can verify the minimum for its fixed graph exactly. In logarithmic coordinates the KKT conditions allow nonnegative weights on tight edges whose incident sums equal the corresponding coordinates. Scale coordinates and weights by $\sqrt{30}$. Give edge $(15,10)$ weight $1/2$, each of the four $(15,6)$ edges weight $29/8$, and each of the four $(10,6)$ edges weight $19/8$. The incident sums are precisely $15,10,6,6,6,6$, and the unscaled products on the edges used are the integers 5, 3, and 2 respectively. This certifies optimality on the fixed graph. The squares of the two minimum sums differ by only
 
-$$
+```math
 \frac{49^2}{30}-(4\sqrt5)^2=\frac1{30},\qquad
 \frac{49}{\sqrt{30}}-4\sqrt5\approx0.001863196 .
-$$
+```
 
 Here we compare **minimum sums for two different graphs**. The archived vector $(18,18,11,11,11,11,9)/\sqrt{99}$ also satisfies $\Phi=31$ and has squared sum only $80+1/99$. All its integer edge weights coincide with those of $B$. Minimizing the sum on this graph yields $B$.
 
@@ -149,9 +149,9 @@ Each digit string below represents a numerator sequence with denominator 2. For 
 
 Given a table, choose a string $q$ of the appropriate length from the second column. Place $q_i$ marks at position $i$, making 18 marks in total. Pair only marks at distinct positions satisfying $q_iq_j=4a_{ij}$, allowing repeated use of the same edge. If all marks can be paired, each pair satisfies
 
-$$
+```math
 \frac{x_i}{q_i}+\frac{x_j}{q_j}\ge2\sqrt{\frac{a_{ij}}{q_iq_j}}=1.
-$$
+```
 
 Adding the nine inequalities counts each coordinate exactly once, so $T\ge9$. If $T=9$, each pair must attain equality, with the ratios at both ends equal to $1/2$. Hence every coordinate is forced to be $x_i=q_i/2$.
 
@@ -169,7 +169,7 @@ Thus the plateau $g(M)=9$ extends from 32 to 36. For $M=37$ the upper bound $T(T
 
 ## Appendix. A common verification program for three results
 
-The following program checks the results here and [the six-dimensional case $M=36$](../../02-fixed-dimension/dimensions-5-to-7.md). All three checks share table enumeration, cut tests, and integer lower bounds. In unrestricted dimension fill tables for positive entries in decreasing order, allowing $\Phi>M$. For the six-dimensional case $M=36$ also allow zeros. First use cuts to exclude $\Phi>36$, then fill each cell with at most 6. To avoid double counting, enumerate only the side of each cut that omits the last vertex.
+The following program checks the results here and [the six-dimensional case M = 36](../../02-fixed-dimension/dimensions-5-to-7.md). All three checks share table enumeration, cut tests, and integer lower bounds. In unrestricted dimension fill tables for positive entries in decreasing order, allowing $\Phi>M$. For the six-dimensional case $M=36$ also allow zeros. First use cuts to exclude $\Phi>36$, then fill each cell with at most 6. To avoid double counting, enumerate only the side of each cut that omits the last vertex.
 
 Run the entire block in Python 3.11 or later. The first four rows give the number of positive entries, total tables, tables with maximum cut weight 20, tables with maximum cut weight below 20, smallest integer lower bound in the latter class, and recovered numerators. The next five rows correspond to the table for $32\le M\le36$, with objective values and numerators in the last column. The final row gives total tables, number excluded by lower bounds, smallest excluding bound, and three surviving tables for $M=36$ in six dimensions. Each digit string lists the upper triangle by rows.
 
@@ -278,4 +278,4 @@ check32()
 check36()
 ~~~
 
-[Project home](../../README.md) · [Lower bounds for $M\le30$](targets-1-to-30.md) · [Conjectures and progress](../../conjectures-and-results.md)
+[Project home](../../README.md) · [Lower bounds for M ≤ 30](targets-1-to-30.md) · [Conjectures and progress](../../conjectures-and-results.md)

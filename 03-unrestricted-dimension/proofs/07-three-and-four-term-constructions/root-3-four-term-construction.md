@@ -1,25 +1,25 @@
 # A four-term construction with at most three distinct numerators on the square-root-of-3 lattice
 
-**Theorem.** For any integers $h\ge0$ and $j\in\{0,1,2\}$, there are at most four positive integer numerators $b_i$, taking at most three distinct values, such that
+**Theorem.** For any integers $h\ge0$ and $`j\in\{0,1,2\}`$, there are at most four positive integer numerators $b_i$, taking at most three distinct values, such that
 
-$$
+```math
 W=\sum b_i=3m+j,\qquad
-3\binom m2+mj-\sum_{i<l}\left\lfloor\frac{b_i b_l}3\right\rfloor=h .
-$$
+3\binom m2+mj-\sum_{i \lt l}\left\lfloor\frac{b_i b_l}3\right\rfloor=h .
+```
 
 The numerator 3 corresponds to the main term $\sqrt3$. Here we choose a solution separately for each residue. If we use four terms, at least two coincide. The [construction with three shared initial terms](root-3-positive-root-criterion.md) allows all four terms to be distinct. The [earlier five-term proof](../08-earlier-constructions-and-lemmas/root-3-five-terms-and-a-finite-graph.md) selects one of two quadratic forms according to the residue modulo 5. Here we use only the ordinary sum of three squares and two multiplicity patterns. For residue 0 the two candidate norms satisfy
-$$
+```math
 A=24h+11,\qquad B=12h-22,\qquad A=2B+55.
-$$
+```
 Since 2 is a nonsquare modulo 11, when $11\nmid A$ exactly one of $-A,-B$ is a nonzero square modulo 11. If the remaining case also gives divisibility by 5, combining the directions modulo 5 and 11 leaves a single candidate axis. The program checks finitely many congruence states, real directions and cycles, so no upper bound on $h$ is needed.
 
 ## 1. Completing the square and selecting a row
 
 Denote the three odd roots by $u_i$. Set $b_i=(3+|u_i|)/2$ and repeat the entries with multiplicities $t$. Let $r_i$ be the least nonnegative residues modulo 3 of the resulting numerators, and put $Q_t(u)=\sum_{i=1}^3 t_i u_i^2$. When the sum of the numerators has residue $j$ modulo 3, expanding the squares gives the equivalent condition
-$$
+```math
 Q_t(u)=24h+c,\qquad
-c=9\sum t_i-4j(3-j)-8\sum_{i<l}(r_i r_l\bmod3).
-$$
+c=9\sum t_i-4j(3-j)-8\sum_{i \lt l}(r_i r_l\bmod3).
+```
 
 The table covers $h\ge2$ only. Write $N=(24h+c)/a$ and $D=3^k$. In rows with $P=5$ or 11, $-N$ is a nonzero square modulo $P$. In the row with $P=55$ we have $55\mid N$. The last column counts the states at the final level before a forward direction is chosen.
 
@@ -42,29 +42,29 @@ In each row $N>0$ and $N\equiv2\pmod3$. Start with a primitive representation $x
 Use $\lambda=1$ for $j=0,1$ and $\lambda=-1$ for $j=2$. The program checks the residues of twice $\lambda |u_i|$ modulo 3. Their sum, counted with multiplicities, must have residue $J$, where $J=0$ for $j=0$ and $J=1$ for $j=1,2$. Since $2|u_i|\equiv b_i\pmod3$ and simultaneous negation preserves pairwise products, these residues give the required $c$. Thus residues 1 and 2 share a verification, although all eight octants must still be retained for the real directions.
 
 **A primitive starting point.** Write $N=ns^2$ with $n$ squarefree and $s$ odd. By [Legendre's three-square theorem](https://isa-afp.org/entries/Three_Squares.html), $n$ has a representation by three squares, automatically primitive. Restore the square of one odd prime $\ell\mid s$ at a time. Write $\ell=a^2+w^{\mathsf T}w$ with $w\in\mathbb Z^3$ and $a\ne0$. If $\ell\not\equiv7\pmod8$, obtain a representation from the three-square theorem, choose any nonzero coordinate as $a$ and append a zero. If $\ell\equiv7\pmod8$, take $a=1$ and represent $\ell-1\equiv6\pmod8$ by three squares. Put $Sv=w\times v$ and $F=\ell I+2aS+2S^2$. Substituting $S^3=-(\ell-a^2)S$ gives
-$$
+```math
 F^{\mathsf T}F=\ell^2 I,\qquad \operatorname{tr}F=4a^2-\ell\not\equiv0\pmod\ell.
-$$
+```
 The signed permutations of a primitive vector span three-dimensional space modulo $\ell$. Indeed, changing the sign of a nonzero coordinate and taking the difference isolates that coordinate. Thus one can choose a signed permutation whose image under $F$ is nonzero modulo $\ell$. At all other primes $F$ is invertible. This gives a primitive representation of $N$, which we then order by parity.
 
 ## 2. Finitely many states for a counterexample
 
 If a row fails, every primitive starting point of the same norm fails. Write $X=(x,y,z)^{\mathsf T}$ and record the triple
-$$
+```math
 r=\lambda X\bmod3,\qquad e=\lambda X\bmod D,\qquad v=X\bmod F.
-$$
+```
 Here $F$ starts at $P$ and is raised to 25 only for $P=5$. We may multiply $e$ by any unit modulo $D$ congruent to 1 modulo 3, so as to preserve $r$. Normalize the first coordinate that is a unit modulo 3 to whichever of $1$ and $-1$ has the same residue. We may multiply $v$ by any unit modulo $F$. For a prime power, normalize the first unit coordinate to 1. Modulo 55, try all units and take the lexicographically least vector. This works even when no individual coordinate is coprime to 55.
 
-We may apply the same signed permutation to the three records and the real direction. In the $111$ rows we allow all signed permutations. In the $112$ rows we require the first coordinate to stay in place. Denote this group by $G$. Normalize the transformed records as above and take the lexicographically least triple as the state. At the initial level enumerate all $r$ satisfying $\|r\|^2\equiv2\bmod3$ and set $e=r$. For prime $P$, enumerate vectors for which $-\|v\|^2$ is a nonzero square modulo $P$. For $P=55$ enumerate vectors of norm zero modulo 55 that are nonzero both modulo 5 and modulo 11.
+We may apply the same signed permutation to the three records and the real direction. In the $111$ rows we allow all signed permutations. In the $112$ rows we require the first coordinate to stay in place. Denote this group by $G$. Normalize the transformed records as above and take the lexicographically least triple as the state. At the initial level enumerate all $r$ satisfying $`\|r\|^2\equiv2\bmod3`$ and set $e=r$. For prime $P$, enumerate vectors for which $`-\|v\|^2`$ is a nonzero square modulo $P$. For $P=55$ enumerate vectors of norm zero modulo 55 that are nonzero both modulo 5 and modulo 11.
 
 For denominators $p=3,5,11$ the program tabulates integer matrices $M$ satisfying $M^{\mathsf T}M=p^2 I$. Only when $MX\equiv0\bmod p$ do we use $MX/p$. These matrices preserve the required parities. If $p\nmid N$, the new vector remains primitive at $p$ and also at all other primes, where the transformation is invertible. For $P=5,11$ there are two admissible directions for each of $p=3,P$. The program enumerates the directions and checks their number.
 
 **Special rule modulo 55.** Use only denominator 3 for successive steps. At each point visited, also try one step with every available transformation of denominator 5 or 11, checking only for an immediate solution. This step may produce an imprimitive vector, since we never continue from it. Thus $25\mid N$ or $121\mid N$ causes no difficulty.
 
 Suppose the record for denominator $p$ is the residue modulo $p^b$ represented by $u$. The possible updates lie in the set
-$$
-Mu/p+i p^{b-1}w\bmod p^b,\qquad 0\le i<p ,
-$$
+```math
+Mu/p+i p^{b-1}w\bmod p^b,\qquad 0\le i \lt p ,
+```
 where $w$ is a nonzero column of $M$ modulo $p$. Indeed, the column space of $M$ modulo $p$ is a nonzero totally isotropic subspace, necessarily one-dimensional in a nondegenerate space of dimension three. Substituting any lift of $u$ gives the formula. At the other moduli apply $M/p$ directly. For $e$, dividing by 5 or 11 amounts to an additional factor of $-1$. To increase the precision, add one digit to each of the two free coordinates. An allowed unit multiple fixes the unit coordinate. Discard a lift if any required neighbor reduces to a state already excluded at the preceding level.
 
 ## 3. Clipping the regions of directions and interchanging steps
@@ -77,10 +77,10 @@ It suffices to retain polygons with nonempty interior. In any finite sequence of
 
 Each state must have at least one surviving successor in each direction allowed for repeated steps. For $P=5,11$ also check the blocks of real directions. The image of the starting block under the one-step matrix must be able to meet the target block. The program uses a necessary condition. Every inward normal of either block must have positive scalar product with some vertex of the other. When several signed permutations give the same minimal state, include all the transitions they induce.
 
-For distinct denominators $p,q\in\{3,P\}$ the program directly verifies the matrix identity
-$$
+For distinct denominators $`p,q\in\{3,P\}`$ the program directly verifies the matrix identity
+```math
 M_q H M_p=H' M'_p M'_q,\qquad H,H'\in G.
-$$
+```
 For each choice on the left, search the same matrix table for the right-hand side. If the left side gives an actual two-step path, the first step on the right also satisfies divisibility since $M'_p$ is invertible modulo $q$. The identity ensures divisibility at the second step. The intermediate normalizing signed permutation can be absorbed into the next matrix and the final permutation. Right multiplication by $G$ leaves the matrix table unchanged up to left multiplication by $G$.
 
 Suppose a $p$-edge leads from block $X_0$ to $X_1$. For every $q$-direction at $X_1$, at least one surviving successor must also be reachable from $X_0$ by taking a $q$-step followed by a $p$-step. Indeed, the two actual paths can use the same normalization at their common endpoint. Delete the corresponding $p$-edge if no such successor exists. Delete a block if some required direction has no surviving edge. Repeat both operations until stable and remove states with no surviving block.
@@ -90,9 +90,9 @@ Suppose a $p$-edge leads from block $X_0$ to $X_1$. For every $q$-direction at $
 Start each row at $(D,F)=(3,P)$. First raise $D$ to 9. If $P=5$, now raise $F$ to 25. Then multiply $D$ by 3 at each stage until reaching the precision in the table. Apply congruence pruning and directional clipping at every level. For the rows with $P=5,11$ also check the interchange of steps after the initial level.
 
 Finally advance with denominator 3, taking
-$$
+```math
 M=3I-2aa^{\mathsf T},\quad a=(1,\pm1,\pm1)^{\mathsf T},\quad a\cdot e\equiv0\pmod3 .
-$$
+```
 There are exactly two such $a$. Choose one as the forward direction, apply $M/3$ and normalize the state. For the next step choose the direction other than the reverse direction. Obtain the latter by applying the same signed permutation to $a$, negating the whole vector if needed to make its first entry 1. Ties in normalization can be resolved by any fixed choice, since a genuine counterexample must survive every normalization. The program checks that each directed state has exactly one successor still in the table.
 
 If a directed state enters a cycle of length $s$, write the cycle matrix as $T/3^s$. The program verifies $3\nmid\operatorname{tr}T$. This orthogonal matrix cannot have finite order, since its trace would then be a rational algebraic integer and hence an integer. Thus the plane perpendicular to its real eigenaxis contains no nonzero periodic vector. There are only finitely many integer vectors of a given norm, so an actual representation must lie on the real eigenaxis. The program finds a primitive integer vector on the axis, traces it back along predecessors and verifies every edge by substitution. Each axis contributes at most one primitive norm.
@@ -131,7 +131,7 @@ python -B -X utf8 .\d34verify.py --three
 ~~~
 
 By the Chinese remainder theorem, the conditions from the first four primes already cover $4501$ residue classes of the deficit modulo $5005$. For residue 0 the nine primes cover a proportion
-$$
+```math
 1-\prod_{p=5,7,11,13,17,19,23,29,31}\frac{p+1}{2p}>99.6\%.
-$$
-If $3\mid h$, one can also multiply each root in a three-square representation of $8(h/3)+3$ by 3 and use the positive roots to form the numerators. The sum of squares is then $24h+27$ and all three numerators are multiples of 3. Including this independent condition raises the coverage for residue 0 above $99.73\%$. The [common congruence criterion for denominators 3 and 6](root-6-three-term-congruences.md) raises the lower bound for the denominator-3 column with residue 0 to $99.98218\%$. These proportions count only the listed sufficient conditions. It remains to prove that three terms suffice for every deficit.
+```
+If $3\mid h$, one can also multiply each root in a three-square representation of $8(h/3)+3$ by 3 and use the positive roots to form the numerators. The sum of squares is then $24h+27$ and all three numerators are multiples of 3. Including this independent condition raises the coverage for residue 0 above $`99.73\%`$. The [common congruence criterion for denominators 3 and 6](root-6-three-term-congruences.md) raises the lower bound for the denominator-3 column with residue 0 to $`99.98218\%`$. These proportions count only the listed sufficient conditions. It remains to prove that three terms suffice for every deficit.

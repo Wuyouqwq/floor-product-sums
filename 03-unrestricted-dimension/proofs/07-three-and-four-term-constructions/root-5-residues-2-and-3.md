@@ -1,10 +1,10 @@
 # Three terms for residues 2 and 3 on the square-root-of-5 lattice
 
-**Theorem.** For each $j\in\{2,3\}$ and integer $h\ge0$ there exist three positive integers $b_1,b_2,b_3$ and an integer $n\ge0$ such that
-$$
+**Theorem.** For each $`j\in\{2,3\}`$ and integer $h\ge0$ there exist three positive integers $b_1,b_2,b_3$ and an integer $n\ge0$ such that
+```math
 \sum b_i=5n+j,\qquad
-5\binom n2+nj-\sum_{i<k}\left\lfloor b_i b_k/5\right\rfloor=h .
-$$
+5\binom n2+nj-\sum_{i \lt k}\left\lfloor b_i b_k/5\right\rfloor=h .
+```
 The smallest deficit requiring exactly three terms in both columns is $h=6$. Section 7 proves that the set of deficits requiring exactly three terms in both columns has natural density 1. The appendix also proves that for every $h\ge0$ the numerators of the two triples can be paired so that each pair sums to a multiple of 5.
 
 The upper bound involves a finite computation. We classify three-square representations by residues and directions, then repeatedly apply norm-preserving reflections to seek three suitable positive roots. If all reflections fail, the integer point must lie on one of finitely many computable lines. The 28 graphs leave 244 distinct deficits. Direct substitution into the original formula verifies that both columns have solutions in every case.
@@ -25,14 +25,14 @@ If sorting $f|x_i|\bmod5$ gives exactly the first column, take $b_i=(5+|x_i|)/2$
 | 112 | $-29$ | $-1$ | 344 |
 
 Write $r_i=b_i\bmod5$, so $r_i\equiv3|x_i|\pmod 5$. Checking each row gives
-$$
-\sum r_i\equiv j\pmod5,\qquad c=51-8\sum_{i<k}(r_ir_k\bmod5).
-$$
+```math
+\sum r_i\equiv j\pmod5,\qquad c=51-8\sum_{i \lt k}(r_ir_k\bmod5).
+```
 This condition is sufficient. Indeed, for any $s$ numerators satisfying $\sum b_i=5n+j$, if the deficit in the original formula is $H$, expansion gives
-$$
-\sum_i(2b_i-5)^2=40H+25s-24-8\sum_{i<k}(r_ir_k\bmod5).
+```math
+\sum_i(2b_i-5)^2=40H+25s-24-8\sum_{i \lt k}(r_ir_k\bmod5).
 \tag{1}
-$$
+```
 Taking $s=3$ yields $H=h$. The construction requires only some integer representation satisfying the first column. The representation found may have a common factor.
 
 ## 2. Available directions at each reflection
@@ -40,9 +40,9 @@ Taking $s=3$ yields $H=h$. The construction requires only some integer represent
 Each graph specifies several **graph primes** $p$ and at most two **auxiliary primes** $q$. For the former, $-N$ must be a nonzero square modulo $p$. For the latter, $-N$ must be a square modulo $q$, possibly zero. All primes belong to $3,5,7,11,13,17,19$ and are distinct within each graph. Patterns 001, 124 and 112 use 5 as a graph prime. The other three patterns record only residues modulo 5.
 
 Let $\ell$ be one of these odd primes. An isotropic line modulo $\ell$ is spanned by a nonzero vector $a$ satisfying $a\cdot a=0$. For every $\ell$ used, enumerate integer vectors with $|a|^2=\ell$ or $2\ell$ and remove duplicates representing the same line modulo $\ell$. The program verifies the resulting $\ell+1$ representatives for each prime. This list is complete. Indeed, among the $\ell+1$ projective lines through a point of the isotropic conic, one is tangent and each of the others gives one further isotropic point. Put
-$$
+```math
 D_a=\ell I-\frac{2\ell}{|a|^2}aa^{\mathsf T}.
-$$
+```
 If $a\cdot x\equiv0\pmod\ell$, then $D_ax/\ell$ is an integer representation of the same norm. Reflecting twice returns to the starting point.
 
 When $\ell\nmid N$, the plane $x^\perp$ is a nondegenerate binary space whose determinant differs from $N$ by a nonzero square factor. Since $-N$ is a square, the plane contains exactly two isotropic lines. Thus each graph prime has two reflections that must be available. If $\ell=q\mid N$, we can choose $\langle x\bmod q\rangle$ from the primitive representation. When $q\nmid N$, choose either of the two lines.
@@ -63,9 +63,9 @@ Apply the same signed permutation to the representation and all its labels. Take
 ### Transitions and lifts of labels
 
 A reflection of denominator $p$ divides by $p$ using modular inverses at the other primes. At $p$ one digit is lost. If $u$ represents the known label and the true value is $u+p^\alpha z$, then
-$$
+```math
 D_a(u+p^\alpha z)/p=D_au/p+p^{\alpha-1}D_a z .
-$$
+```
 Since $D_a\bmod p$ has rank one, there are at most $p$ candidates at the original precision. It suffices to complete the missing digit along the column space. Normalize each candidate again. If the permutation is $G$, record the integer matrix $GD_a$ on the edge.
 
 Initially all precisions are one digit. Enumerate nonzero labels satisfying the norm conditions and all admissible lines. To increase the precision at $p$, choose the next digits of two coordinates freely, leaving a coordinate nonzero modulo $p$ for the norm condition to determine uniquely. Reject the lift if either reflection of denominator $p$ fails to reach a surviving label at the old precision. Then repeat the directional sieve below. For a genuine counterexample, the old labels of both the original representation and every successor must survive.
@@ -93,15 +93,15 @@ The last graph needs an extra test between two lifts. Its graph primes are $p=7,
 **Commuting-square lemma.** From the same representation choose any admissible line for denominator $p$ and one for denominator $r$. First perform the $p$-reflection, then use the line modulo $r$ transported by the first step for the $r$-reflection. Do the same with the order reversed. The two endpoints differ by a signed permutation and therefore have identical canonical labels.
 
 For the proof we may omit the intermediate normalization by transporting the second reflection back to the original coordinate system. Let $X,Y$ be the integer matrix products for the two paths. Then
-$$
+```math
 XX^{\mathsf T}=YY^{\mathsf T}=(pr)^2I.
-$$
+```
 Modulo $p$ both have rank one with the same row space. When the reflection of denominator $p$ comes first, its row space is the chosen line modulo $p$ and the second step is invertible modulo $p$. Conversely, if the first step is $D/r$, the line for the second is spanned by $Da\bmod p$. The pulled-back row space is spanned by $(Da)^{\mathsf T}D=r^2 a^{\mathsf T}$. The argument modulo $r$ is identical.
 
 Take rows $u,v$, one from each of $X,Y$. If both are nonzero modulo $p$, write $v=\lambda u+pw$ with $p\nmid\lambda$. Since $p^2\mid |u|^2,|v|^2$, expansion gives $p\mid u\cdot w$ and hence $p^2\mid u\cdot v$. If a row vanishes modulo $p$, add another row of the same matrix nonzero modulo $p$, apply the previous argument and subtract. This works because all integral combinations of rows still have squared norm divisible by $p^2$. The same holds for $r$. Consequently
-$$
+```math
 YX^{\mathsf T}/(pr)^2
-$$
+```
 is an integer orthogonal matrix and hence a signed permutation. Both auxiliary primes are coprime to $pr$, so their lines also differ by this same signed permutation. The canonical endpoint labels therefore coincide. This proves the lemma.
 
 Rebuild the edge list among surviving labels. Require each auxiliary reflection also to reach a surviving label. For each candidate edge of denominator $r$ and each required move of denominator $p$, check that some subsequent move of denominator $p$ can reach an endpoint obtained by first taking the given $p$-move and then some $r$-move. If none exists, delete the candidate edge. Repeat with $p,r$ interchanged. Delete the original label if a required move has no edge. For endpoints we require only equality of canonical labels. We do not even insist on the particular second line specified by the lemma, so every edge used by a genuine counterexample survives.
@@ -117,15 +117,15 @@ Starting at any label, record an additional line modulo $p$ for each prime $p$ u
 Finiteness of the state space forces a cycle. Let $F$ be the integer matrix product and $d$ the denominator product around the cycle. Any prime $p$ occurring in the cycle already has a recorded line at the start, since a record never disappears once created. The rank of $F\bmod p$ is at most one and its action on that line is nonzero, so $\operatorname{tr}F\not\equiv0\bmod p$. The program also checks this directly for the first prime in the cycle.
 
 Thus the orthogonal matrix $F/d$ has rational nonintegral trace. If it had finite order, all its eigenvalues would be roots of unity and its trace would be an algebraic integer, a contradiction. Hence it has a real eigenaxis and acts by a rotation of infinite order on the perpendicular plane. On repeated traversal of the cycle an actual integer point always lies in the finite set of vectors of norm $N$, so it must lie on this real axis. An axis vector is
-$$
+```math
 (F_{32}-F_{23},\,F_{13}-F_{31},\,F_{21}-F_{12}),
-$$
+```
 which we divide by the greatest common divisor of its coordinates to obtain a primitive vector. Every denominator $p$ used along the way is coprime to $N$. A reflection preserves primitivity because only $p$ could become a new common factor and $p\nmid N$. Thus $N$ is exactly the squared norm of this primitive vector.
 
 Collect all such axis norms for each graph. Whenever $N$ gives a nonnegative integer $h=(N-c)/40$ satisfying the applicability conditions for that graph, search separately for three positive integers for each $j=2,3$. Fix the three residues $r_i$ and write $b_i$ as $r_i+5a_i$. By (1) the increase in deficit relative to the three residues themselves is
-$$
+```math
 \sum_i\left(a_i r_i+5\binom{a_i}{2}\right).
-$$
+```
 Tabulate the values of these three univariate functions separately, enumerate the first two terms and look up the remainder in the third. Require $a_i\ge1$ for a zero residue. Check each solution found against the original formula.
 
 ## 6. Reproduction checklist
@@ -186,10 +186,10 @@ The first checks congruence coverage only, the second recomputes the last graph,
 ## 7. Optimality of the three-term bound
 
 Appending a numerator 5 preserves the deficit and residue, as is immediate from (1). Thus it suffices to test whether exactly two terms can work. In either column the product of the two numerator residues modulo 5 can only be $0,1,2$. By (1) at least one of the following three integers must be a sum of two squares.
-$$
+```math
 40h+10,\qquad 40h+18,\qquad 40h+26 .
 \tag{2}
-$$
+```
 
 At $h=6$, each of the last two numbers $258=2\cdot3\cdot43$ and $266=2\cdot7\cdot19$ has a prime congruent to 3 modulo 4 occurring exactly once, so neither is a sum of two squares. The first number $250=5^2+15^2=9^2+13^2$ has only these two representations in absolute values. Both terms $2b_i-5$ are at least $-3$, hence both are positive in these representations. The corresponding numerator pairs are $(5,10)$ and $(7,9)$, with sums congruent to 0 and 1 modulo 5 respectively. Thus both columns require three terms. The table gives two-term solutions for the preceding deficits and three-term solutions here.
 
@@ -198,25 +198,25 @@ At $h=6$, each of the last two numbers $258=2\cdot3\cdot43$ and $266=2\cdot7\cdo
 | 2 | 1,1 | 1,6 | 6,6 | 4,8 | 3,9 | 2,10 | 2,6,9 |
 | 3 | 1,2 | 2,6 | 1,7 | 6,7 | 4,9 | 3,10 | 2,8,8 |
 
-For an explicit infinite arithmetic progression take $h\equiv23\pmod {53361}$. Since $53361=3^2\,7^2\,11^2$, the three numbers in (2) are divisible exactly once by $3,7,11$ respectively. Thus both columns require three terms.
+For an explicit infinite arithmetic progression take $h\equiv23\pmod {53361}$. Since $`53361=3^2\,7^2\,11^2`$, the three numbers in (2) are divisible exactly once by $3,7,11$ respectively. Thus both columns require three terms.
 
 Finally fix any constant $c$ in (2). For every prime $p$ congruent to 3 modulo 4, if $40h+c$ is a sum of two squares, $p$ cannot divide it exactly once. Thus at least $p-1$ deficit classes modulo $p^2$ are excluded. By the Chinese remainder theorem, for any finite collection of such primes the upper density of attainable deficits is at most
-$$
+```math
 \prod_p\left(1-\frac{p-1}{p^2}\right).
-$$
+```
 This product tends to zero. Here is a short proof. For $s>1$ let $L(s)=1-3^{-s}+5^{-s}-7^{-s}+\cdots$. The alternating series gives $0<L(s)\le1$. Dividing Euler products yields
-$$
+```math
 \frac{(1-2^{-s})\zeta(s)}{L(s)}
 =\prod_{p\equiv3\bmod4}\frac{1+p^{-s}}{1-p^{-s}}.
-$$
+```
 As $s\downarrow1$ the left side tends to infinity. Taking logarithms shows that $\sum_{p\equiv3\bmod4}1/p$ diverges. Hence the upper density above is zero. The union for the three constants still has density zero, so a set of deficits of density 1 requires exactly three terms in both columns.
 
 ## Appendix. Pairing the numerators of the two columns
 
 **Stronger statement.** For every $h\ge0$ we can simultaneously choose three positive integer numerators in each of columns $j=2$ and $j=3$ and reorder them so that
-$$
+```math
 b_i^{(2)}+b_i^{(3)}\equiv0\pmod5\qquad (i=1,2,3).
-$$
+```
 If all six numerators must satisfy the same lower bound, the complete lists of exceptions are
 
 | Lower bound on numerators | Deficits with no pairing |
@@ -230,7 +230,7 @@ For example, at $h=1$ take $(2,4,1)$ in column 2 and $(3,1,4)$ in column 3. Each
 Fix a deficit and an applicable graph. If the deficit is absent from that graph's checklist, the positive-root condition in the first table is attainable separately in both columns. The representations may differ, but the three root residues are simultaneous negatives of one another, so the numerators can be paired. The roots are positive and odd, so all six numerators are at least 3. Only the 244 deficits on the checklists remain.
 
 Let $m=1,2,3$ be the required lower bound. Write $r$ for the three numerator residues of column 3 in nondecreasing order. There are seven possibilities. Column 2 must use the opposite residues. For each residue $a$ the possible values of $2b-5$ are exactly
-$$
+```math
 2\bigl(m+((a-m)\bmod5)\bigr)-5+10k,\qquad k=0,1,2,\dots .
-$$
+```
 Their squares strictly increase. Use (1) to determine the required sum of three squares. Exhausting the first two terms and looking up the third gives a necessary and sufficient test for each residue pattern. This retains admissible small roots such as $-3,-1$. After all graphs are complete, `paircheck` in the verification program checks the three lists individually.

@@ -4,9 +4,9 @@ English · [简体中文](#中文导读)
 
 Let $x_1,\ldots,x_n$ be nonnegative real numbers, with $n\ge2$ and $\sum_i x_i=t$. **For a fixed sum $t$, how large can the following expression be?**
 
-$$
-\Phi(x)=\sum_{1\le i<j\le n}\lfloor x_i x_j\rfloor.
-$$
+```math
+\Phi(x)=\sum_{1\le i \lt j\le n}\lfloor x_i x_j\rfloor.
+```
 
 Which vectors attain the maximum?
 
@@ -74,12 +74,7 @@ Write $x_i=q_i\sqrt d$ with $q_i$ nonnegative and rational and $d$ a squarefree 
 
 At $213$, six copies of $\sqrt2$ and six of $\sqrt5$ give exactly $\Phi=213$. Have we found a counterexample with mixed radicals? Almost. The unique optimizer has seven numerators equal to $15$, four equal to $21$, and one equal to $35$, all over $\sqrt{105}$. Its sum is smaller, since $224/\sqrt{105}<6\sqrt2+6\sqrt5$.
 
-The conjecture holds through $380$. But [the next target](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md) gives
-
-$$
-g(381)=15\sqrt2+\frac{17}{\sqrt5},
-\qquad g(381)^2=\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q.
-$$
+The conjecture holds through $380$. But [the next target](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md) has minimum sum $g(381)=15\sqrt2+\frac{17}{\sqrt5}$. Squaring gives $g(381)^2=\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q$.
 
 If all entries were of the form $q_i\sqrt d$, the square of their sum would be rational. The value of the minimum alone rules out every optimizer of this form.
 
@@ -92,18 +87,18 @@ Write $N(M)$ for the number of **exact optimizers**, those with $\sum_i x_i=g(M)
 <details>
 <summary>The first 50,000 targets all have exact optimizers. Does every target have one?</summary>
 
-The [first counterexample](../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md) is $58\,324$. Its unique optimizer consists of $233$ copies of $\sqrt2$ and $6$ copies of $\sqrt5$. Substitution gives $2\binom{233}{2}+3\cdot233\cdot6+5\binom{6}{2}=58\,325$. It overshoots by just $1$, leaving $N(58\,324)=0$.
+The [first counterexample](../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md) is $`58\,324`$. Its unique optimizer consists of $233$ copies of $\sqrt2$ and $6$ copies of $\sqrt5$. Substitution gives $`2\binom{233}{2}+3\cdot233\cdot6+5\binom{6}{2}=58\,325`$. It overshoots by just $1$, leaving $`N(58\,324)=0`$.
 
 </details>
 
 <details>
 <summary>The counts are unbounded and include every integer from 1 to 53. Do they include every positive integer?</summary>
 
-The count $53$ occurs infinitely often. [The count $54$ never occurs](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-54-never-occurs.md). The count $55$ occurs at just three targets, $445$, $966$, and $1\,199$.
+The count $53$ occurs infinitely often. [The count 54 never occurs](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-54-never-occurs.md). The count $55$ occurs at just three targets, $445$, $966$, and $`1\,199`$.
 
-Keep the minimum sum fixed and count only exact optimizers with at most three distinct positive values. Now $54$ does occur. At $M=2\,038$ there are $361$ exact optimizers, of which exactly $54$ qualify. With at most two distinct positive values, the [first such target](../03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md) is $1\,360\,159\,208\,100$.
+Keep the minimum sum fixed and count only exact optimizers with at most three distinct positive values. Now $54$ does occur. At $`M=2\,038`$ there are $361$ exact optimizers, of which exactly $54$ qualify. With at most two distinct positive values, the [first such target](../03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md) is $`1\,360\,159\,208\,100`$.
 
-To check $M=2\,038$, run this from the repository root with Python 3.11 or later. It uses only the standard library.
+To check $`M=2\,038`$, run this from the repository root with Python 3.11 or later. It uses only the standard library.
 
 ~~~sh
 python -B -X utf8 lab/math_ai/theory/prices.py 2038 --three --count
@@ -123,15 +118,15 @@ Expect $g=65$, $K_3=54$, and $N=361$. The command checks one target. Ruling out 
 
 ## 中文导读
 
-设 $x_1,\ldots,x_n$ 是非负实数，$n\ge2$，且 $\sum_i x_i=t$。**固定总和 $t$，试估计**
+设 $x_1,\ldots,x_n$ 是非负实数，$`n\ge2`$，且 $\sum_i x_i=t$。**固定总和 $t$，试估计**
 
-$$
-\Phi(x)=\sum_{1\le i<j\le n}\lfloor x_i x_j\rfloor.
-$$
+```math
+\Phi(x)=\sum_{1\le i \lt j\le n}\lfloor x_i x_j\rfloor.
+```
 
 最大值是多少？哪些向量能取到它？
 
-去掉取整符号，$\sum_{i<j}x_ix_j=(t^2-\sum_i x_i^2)/2$ 在各项相等时最大。逐项取整以后呢？
+去掉取整符号，$`\sum_{i<j}x_ix_j=(t^2-\sum_i x_i^2)/2`$ 在各项相等时最大。逐项取整以后呢？
 
 ### 先取总和为 4
 
@@ -168,7 +163,7 @@ $$
 <details>
 <summary>猜想一　每个最优解的最大项都小于 2</summary>
 
-刚才的 $(2,1,1)$ 就是反例。它满足 $\Phi=5$，总和正是 $g(5)=4$。若改成“不超过 2”，$M=11$ 时又有最优解 $(3,2,2,1)/\sqrt2$，其中 $3/\sqrt2>2$。
+刚才的 $(2,1,1)$ 就是反例。它满足 $\Phi=5$，总和正是 $g(5)=4$。若改成“不超过 2”，$`M=11`$ 时又有最优解 $(3,2,2,1)/\sqrt2$，其中 $3/\sqrt2>2$。
 
 但这两个目标都能另选一个解。四个 $1$ 给出 $\Phi=6$，四个 $\sqrt2$ 给出 $\Phi=12$，总和分别仍为 $g(5)$ 和 $g(11)$。[前 30 个目标的最小性证明](../03-unrestricted-dimension/01-minimum-sum/targets-1-to-30.md)
 
@@ -184,23 +179,18 @@ $$
 | 37 | $(2,2,2,3/2,3/2,2/3)$ | $2$ |
 | 38 | $(6,6,4,3,3,2)/\sqrt6$ | $\sqrt6$ |
 
-$37$ 让我们把“小于”改成“不超过”，$38$ 随即推翻了这个修正。否定“每个”只需举出一个解，否定“至少一个”需要[排除其余所有可能](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md)。
+$37$ 让我们把“小于”改成“不超过”，$`38`$ 随即推翻了这个修正。否定“每个”只需举出一个解，否定“至少一个”需要[排除其余所有可能](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md)。
 
 </details>
 
 <details>
 <summary>猜想二　一个最优解的各项总是同一个平方根的有理倍数</summary>
 
-写成 $x_i=q_i\sqrt d$，其中 $q_i$ 为非负有理数，$d$ 是平方自由正整数。前 212 个目标只出现过 $d=1,2,3,5,6$。
+写成 $x_i=q_i\sqrt d$，其中 $q_i$ 为非负有理数，$`d`$ 是平方自由正整数。前 212 个目标只出现过 $d=1,2,3,5,6$。
 
 到 $213$，六个 $\sqrt2$ 和六个 $\sqrt5$ 恰好给出 $\Phi=213$。这个混合根式向量会打破猜想吗？还差一点。唯一最优解的分子是七个 $15$、四个 $21$ 和一个 $35$，公分母是 $\sqrt{105}$，总和 $224/\sqrt{105}<6\sqrt2+6\sqrt5$。
 
-直到 $380$，猜想依然成立。可是[下一个目标](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md)满足
-
-$$
-g(381)=15\sqrt2+\frac{17}{\sqrt5},
-\qquad g(381)^2=\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q.
-$$
+直到 $380$，猜想依然成立。可是[下一个目标](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md)的最小和为 $g(381)=15\sqrt2+\frac{17}{\sqrt5}$。平方后得到 $g(381)^2=\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q$。
 
 若各项都能写成 $q_i\sqrt d$，总和的平方必为有理数。这个反例排除了所有只用一种根号的最优解。
 
@@ -213,24 +203,24 @@ $$
 <details>
 <summary>前五万个目标都有精确最优解。以后也总有吗？</summary>
 
-[首个反例](../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md)是 $58\,324$。唯一最优解由 $233$ 个 $\sqrt2$ 和 $6$ 个 $\sqrt5$ 组成。代入得到 $2\binom{233}{2}+3\cdot233\cdot6+5\binom{6}{2}=58\,325$。只多了 $1$，却有 $N(58\,324)=0$。
+[首个反例](../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md)是 $`58\,324`$。唯一最优解由 $233$ 个 $\sqrt2$ 和 $6$ 个 $\sqrt5$ 组成。代入得到 $`2\binom{233}{2}+3\cdot233\cdot6+5\binom{6}{2}=58\,325`$。只多了 $1$，却有 $`N(58\,324)=0`$。
 
 </details>
 
 <details>
 <summary>解数没有上界，1 到 53 又都出现过。每个正整数都能出现吗？</summary>
 
-$53$ 出现无穷多次。[$54$ 一次也不出现](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-54-never-occurs.md)。$55$ 只出现在 $445$、$966$、$1\,199$ 这三个目标。
+$53$ 出现无穷多次。[54 一次也不出现](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-54-never-occurs.md)。$`55`$ 只出现在 $445$、$`966`$、$`1\,199`$ 这三个目标。
 
-仍在相同的最小和下，只数至多含三种不同正值的精确最优解，$54$ 却出现了。$M=2\,038$ 时，共有 $361$ 个精确最优解，其中恰有 $54$ 个符合。若至多允许两种正值，[首例](../03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md)要到 $1\,360\,159\,208\,100$。
+仍在相同的最小和下，只数至多含三种不同正值的精确最优解，$`54`$ 却出现了。$`M=2\,038`$ 时，共有 $361$ 个精确最优解，其中恰有 $54$ 个符合。若至多允许两种正值，[首例](../03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md)要到 $`1\,360\,159\,208\,100`$。
 
-在仓库根目录用 Python 3.11 或更新版本复算 $M=2\,038$，只需标准库。
+在仓库根目录用 Python 3.11 或更新版本复算 $`M=2\,038`$，只需标准库。
 
 ~~~sh
 python -B -X utf8 lab/math_ai/theory/prices.py 2038 --three --count
 ~~~
 
-应得到 $g=65$、$K_3=54$、$N=361$。这条命令核对单个目标。排除所有目标仍需上面的分类证明。
+应得到 $g=65$、$`K_3=54`$、$`N=361`$。这条命令核对单个目标。排除所有目标仍需上面的分类证明。
 
 </details>
 

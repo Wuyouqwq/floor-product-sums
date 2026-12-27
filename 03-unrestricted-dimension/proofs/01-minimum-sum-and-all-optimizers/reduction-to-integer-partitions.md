@@ -17,9 +17,9 @@ The [interval verification over the reals](real-interval-proof-through-381.md) s
 
 The [global proof](52-families-and-endpoint-optimizers.md) has classified the vectors maximizing $\Phi(x)$ subject to $T(x)\le T$. Here we require only $M\le\Phi=\Phi(x)\le S$. For example, $444\le M\le465$ gives $g(M)=31$. A vector of 31 ones yields $\Phi=465$, while an exact optimizer for $M=444$ satisfies $\Phi=444<465$. The strict comparison available here is
 
-$$
+```math
 \Phi\ge M>F(T^-),
-$$
+```
 
 where $F(T^-)$ is the maximum of $\Phi(x)$ subject to $T(x)<T$. Every vector satisfying the displayed condition with coordinate sum $T$ is optimal and hence admits [weights on tight edges](../../../00-problem-and-methods.md).
 
@@ -29,31 +29,31 @@ For a positive offset, the preceding row with the same numerator gives a strictl
 
 Suppose henceforth that $T$ corresponds to zero offset and that an optimizer lies outside the corresponding lattice in the table. Put
 
-$$
+```math
 B_j=\sum_i\lfloor\sqrt j x_i\rfloor,\quad E_j=\sqrt j T-B_j,\qquad
 (\rho_1,\ldots,\rho_7)=(0.915,1,0.95,0.829,2/3,7/15,1/4).
-$$
+```
 
-We have $E_j>0$ for every $1\le j\le8$. Otherwise each $\sqrt j\,x_i$ would be an integer and so would $T\sqrt j$. Writing $T=p/\sqrt d$, we see that $\sqrt{j/d}$ would be rational, so $j,d$ would have the same squarefree part. Among these indices, only the pairs $1,4$ and $2,8$ share a square class. The table already uses the finer lattice in each pair, contradicting the choice of an optimizer outside it.
+We have $E_j>0$ for every $1\le j\le8$. Otherwise each $`\sqrt j\,x_i`$ would be an integer and so would $T\sqrt j$. Writing $T=p/\sqrt d$, we see that $\sqrt{j/d}$ would be rational, so $j,d$ would have the same squarefree part. Among these indices, only the pairs $1,4$ and $2,8$ share a square class. The table already uses the finer lattice in each pair, contradicting the choice of an optimizer outside it.
 
 Suppose $E_j<\rho_j$ for some index, with the additional condition that $B_4$ be odd when $j=4$. The [minimum-offset theorems for the individual main entries](52-families-and-endpoint-optimizers.md) then give a construction $y$ in the table satisfying $T(y)\le T$ and $\Phi(y)\ge\Phi$. Since $g(M)=T$ we must have $T(y)=T$. The global proof rules out obtaining the same $T$ from another square class or a row with positive offset. Obtaining $T$ with the same unit and zero offset contradicts $0<E_j<1$. Here we use main entry 2 for positive increments at $j=1$ and subsume odd numerators at $j=4$ under positive offsets. All comparisons take place in the range $T>28$, so the required numbers of main entries are nonnegative.
 
-We must still exclude $E_4<0.829$ with even $B_4$. In that case $0<\{T\}=E_4/2$, so $\lfloor T\rfloor$ ones have sum strictly less than $T$. Thus $2\Phi\ge 2\binom{\lfloor T\rfloor}2$, contradicting the corresponding inequality in [Section 3 of the global proof](52-families-and-endpoint-optimizers.md). This establishes $E_j\ge\rho_j$ for $1\le j\le7$.
+We must still exclude $E_4<0.829$ with even $B_4$. In that case $`0<\{T\}=E_4/2`$, so $\lfloor T\rfloor$ ones have sum strictly less than $T$. Thus $2\Phi\ge 2\binom{\lfloor T\rfloor}2$, contradicting the corresponding inequality in [Section 3 of the global proof](52-families-and-endpoint-optimizers.md). This establishes $E_j\ge\rho_j$ for $1\le j\le7$.
 
-## The boundary case when $\sqrt2\,T$ is an integer
+## The boundary case when $`\sqrt2\,T`$ is an integer
 
 Retain the notation $G_R=RT-T^2+2\Phi$ from the global proof. Its equation (2) gives $G_{\sqrt8}\le15.1$. Here we must take
 
-$$
+```math
 u=\sqrt2\, T-(\lceil\sqrt2\,T\rceil-1)\in(0,1].
-$$
+```
 
-The number $\lceil\sqrt2\,T\rceil-1$ is the largest integer $p$ satisfying $p/\sqrt2<T$. When $\sqrt2\,T$ is an integer we must use $u=1$. Using the ordinary fractional part would include vectors of sum equal to $T$ in the comparison. Applying the basic construction with the strictly smaller numerator still gives $G_{\sqrt8}\ge\sqrt2(1-u)T+u+u^2/2\ge1.5$. In both cases below first assume $T\ge31$, which implies $u>0.65$.
+The number $`\lceil\sqrt2\,T\rceil-1`$ is the largest integer $p$ satisfying $p/\sqrt2<T$. When $`\sqrt2\,T`$ is an integer we must use $u=1$. Using the ordinary fractional part would include vectors of sum equal to $T$ in the comparison. Applying the basic construction with the strictly smaller numerator still gives $G_{\sqrt8}\ge\sqrt2(1-u)T+u+u^2/2\ge1.5$. In both cases below first assume $T\ge31$, which implies $u>0.65$.
 
 - If $u<1$, then $E_2\ge1+u$ and $E_8\ge 2u-1>0.3$. Hence $\sqrt j+2E_j/\sqrt j>3$ for both $j=2,8$.
 - If $u=1$, then $T=q/\sqrt2$ with $q\ge44$. The [integer boundary lemma](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) rules out $E_2=1$. That lemma uses only constructions of sum strictly less than $T$ and the local estimate for main entry $\sqrt2$. It is independent of the lattice conclusion here. Since $E_2,E_8$ are both positive integers, we have $E_2\ge2,\ E_8\ge1$, giving the same conclusion.
 
-Thus (3) and (4) of the global proof remain valid, ruling out $T\ge30\,000$. For $63<T<30\,000$, interpret the intervals bisected by the original program as left-open, right-closed intervals $(l,u']$. Even when $T$ lies exactly at a bisection point, we can always retain the branch with $T$ as its **right** endpoint. Hence $l<T$ and necessarily $F_{52}(l)<M\le\Phi$. The original program used only the weaker inequality $\Phi\ge F_{52}(l)$, so its equality checks apply directly. Include $T=63$ in the smaller range below.
+Thus (3) and (4) of the global proof remain valid, ruling out $`T\ge30\,000`$. For $`63<T<30\,000`$, interpret the intervals bisected by the original program as left-open, right-closed intervals $(l,u']$. Even when $T$ lies exactly at a bisection point, we can always retain the branch with $T$ as its **right** endpoint. Hence $l<T$ and necessarily $F_{52}(l)<M\le\Phi$. The original program used only the weaker inequality $\Phi\ge F_{52}(l)$, so its equality checks apply directly. Include $T=63$ in the smaller range below.
 
 ## Four plateaus to check and the reverse splits
 

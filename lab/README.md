@@ -25,9 +25,9 @@ Use **Python 3.11 or later**. These commands use only the standard library. They
 
 **Check the unique solution with three distinct positive values at $M=2{,}713$ by hand.** Take 13 ones, 45 twos and one three, each divided by $\sqrt2$. The numerators sum to 106 and the coordinates sum to $T(x)=106/\sqrt2=53\sqrt2$. A pair with numerators $a,b$ contributes $\lfloor ab/2\rfloor$ to $\Phi(x)$. A pair of ones contributes zero. The other four types of pair contribute a total of
 
-$$
+```math
 13\times45+13+2\binom{45}{2}+3\times45=2{,}713.
-$$
+```
 
 This verifies a vector with $\Phi(x)=2{,}713$. To see why $T(x)$ is minimal, read the [general formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) and the [proof excluding smaller sums over the reals](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/52-families-and-endpoint-optimizers.md). To verify $N=1{,}125$ and $K_3=1$, see the [count of all exact optimizers](../03-unrestricted-dimension/02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) and the [count with at most three distinct positive values](../03-unrestricted-dimension/proofs/06-restricted-counts/counting-with-at-most-three-values.md). The example tests cover only selected inputs and expected results.
 
@@ -56,7 +56,7 @@ Run `prices` with `--json` for one result per line. A triple `[q, d, k]` means $
 
 ## Checking the finite steps in the proofs
 
-**Python alone.** The [article on $31\le M\le36$](../03-unrestricted-dimension/01-minimum-sum/targets-31-to-36.md) ends with a short standalone program that generates three small tables. It also covers $M=36$ with at most six terms. At $M=31$ two solutions survive out of 9,956 candidate tables. For smaller targets, see the [lower bounds and reverse splitting for $M\le30$](../03-unrestricted-dimension/01-minimum-sum/targets-1-to-30.md).
+**Python alone.** The [article on 31 ≤ M ≤ 36](../03-unrestricted-dimension/01-minimum-sum/targets-31-to-36.md) ends with a short standalone program that generates three small tables. It also covers $M=36$ with at most six terms. At $M=31$ two solutions survive out of 9,956 candidate tables. For smaller targets, see the [lower bounds and reverse splitting for M ≤ 30](../03-unrestricted-dimension/01-minimum-sum/targets-1-to-30.md).
 
 **With PowerShell 7.** The following commands use a [Python driver](math_ai/theory/verify_unrestricted.py) to call `pwsh` and compile [ScoreBoxes.cs](native/ScoreBoxes.cs) or [PivotEqual.cs](native/PivotEqual.cs) in memory. Try the first line before starting a long computation. The last two lines are independent.
 
@@ -69,7 +69,7 @@ python -B -X utf8 math_ai/theory/verify_unrestricted.py --critical
 | Range | Expected checks | Reading the output |
 |---|---|---|
 | Entire plateaus containing the specified targets | $N(17)=N(18)=4$, $N(31)=2$ and $N(381)=1$. The last line reports 3 plateaus and 11 exact optimizers. | The option `--vectors` lists the coordinates. For a single radical divide the numerators by the square root associated with the minimum sum in that row. With mixed radicals each term has its own numerator and radicand. |
-| [$1\le M\le381$](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md) | About 434 million interval nodes, 91 plateaus and 1,454 exact optimizers | Targets 213 and 381 require [separate arguments by hand](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md) for 713 and 200 intervals, respectively. |
+| [1 ≤ M ≤ 381](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md) | About 434 million interval nodes, 91 plateaus and 1,454 exact optimizers | Targets 213 and 381 require [separate arguments by hand](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md) for 713 and 200 intervals, respectively. |
 | [Five critical sums](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/five-critical-values.md) | All five rows for 382, 444, 535, 786 and 787 should show `exceptions=0`. Reverse splitting yields 1,879 optimizers across the four plateaus other than 786. | At $M=786$ the output `mixed=183` refers to 183 regions handled by hand. The entry `roots=0` means no table of single-radical numerators was printed. The article proves uniqueness of the mixed-radical optimizer. |
 
 The scripts take a candidate minimum sum and its interval of targets, check boxes of real coordinates and reconstruct the equality cases by reverse splitting. To verify the scope of a conclusion, check the reduction from an infinite problem to finite tests in the [main proof](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/52-families-and-endpoint-optimizers.md).
@@ -114,7 +114,7 @@ python -B -X utf8 -m math_ai.theory.prices 2713 1703087 3924523 --three --count
 python -B -X utf8 native/joint/k3others.py
 ~~~
 
-The first line gives the cases [$K_3=1$](../03-unrestricted-dimension/05-few-distinct-values/one-optimizer-with-at-most-three-values.md), [$K_3=2$](../03-unrestricted-dimension/05-few-distinct-values/two-optimizers-with-at-most-three-values.md) and [$K_3=3$](../03-unrestricted-dimension/05-few-distinct-values/three-optimizers-with-at-most-three-values.md) in order. The second uses a [standard-library script](native/joint/k3others.py) to check the [sieve for five radicals](../03-unrestricted-dimension/proofs/06-restricted-counts/small-restricted-counts-on-five-lattices.md). One run under Python 3.13 took about four minutes. Expect `OK` on the last line. For the three statistical tables see the [frequency proof](../03-unrestricted-dimension/proofs/06-restricted-counts/fixed-restricted-counts.md). The numerator bounds 33 and 85 on the $1/\sqrt2$ lattice have an [independent proof](../03-unrestricted-dimension/proofs/06-restricted-counts/root-2-unique-restricted-optimizer.md).
+The first line gives the cases [K₃ = 1](../03-unrestricted-dimension/05-few-distinct-values/one-optimizer-with-at-most-three-values.md), [K₃ = 2](../03-unrestricted-dimension/05-few-distinct-values/two-optimizers-with-at-most-three-values.md) and [K₃ = 3](../03-unrestricted-dimension/05-few-distinct-values/three-optimizers-with-at-most-three-values.md) in order. The second uses a [standard-library script](native/joint/k3others.py) to check the [sieve for five radicals](../03-unrestricted-dimension/proofs/06-restricted-counts/small-restricted-counts-on-five-lattices.md). One run under Python 3.13 took about four minutes. Expect `OK` on the last line. For the three statistical tables see the [frequency proof](../03-unrestricted-dimension/proofs/06-restricted-counts/fixed-restricted-counts.md). The numerator bounds 33 and 85 on the $1/\sqrt2$ lattice have an [independent proof](../03-unrestricted-dimension/proofs/06-restricted-counts/root-2-unique-restricted-optimizer.md).
 
 ### Four distinct positive values and eight exceptions
 

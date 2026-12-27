@@ -3,32 +3,32 @@
 In the [main theorem for the six residue columns](root-6-only-tie.md), $h+1$ denotes the endpoint of a step. Here we fix the number of numerators in one or two residue classes and first subtract the baseline deficit for the corresponding multiplicity vector $\mathbf m$. Throughout, $n=h+1-s(\mathbf m)$ is the remaining deficit.
 
 Write $r,s$ for nonzero residues and $m,k$ for the respective numbers of numerators in these classes, also called the numbers of slots. Repetitions are allowed. The part weights and generating functions are
-$$
+```math
  g_r(i)=3i(i-1)+ri,\qquad
  S_{r,m}(q)=[z^m]\prod_{i\ge0}(1-zq^{g_r(i)})^{-1},\qquad
  E(q)=\prod_{t=2}^8(1-q^{6\binom t2})^{-1}.
-$$
+```
 Since $g_r(0)=0$, we may pad the positive parts to exactly $m$ entries. We use only the seven factors in $E$. Write
-$$
+```math
  D^r_m(n)=[q^n]\,(1-q)E S_{r,m},\qquad
  D^{r,s}_{m,k}(n)=[q^n]\,(1-q)E S_{r,m}S_{s,k}.
-$$
-These coefficients vanish for $n<0$. Write $B(f,n)=\max_{0\le u\le n}(-f(u))_+$ and $\nu(f)=\sum_{u\ge0}(-f(u))_+$, where $x_+=\max(x,0)$.
+```
+These coefficients vanish for $n<0$. Write $`B(f,n)=\max_{0\le u\le n}(-f(u))_+`$ and $`\nu(f)=\sum_{u\ge0}(-f(u))_+`$, where $`x_+=\max(x,0)`$.
 
 ## 1. Bounds for use in the proofs
 
 The next three estimates serve different purposes. The single-class bound estimates the [negative mass for residue 1 or 5](root-6-large-residue-classes.md). The paired bound applies to [levels with at least 17 numerators each of residue 3 and of one even residue](root-6-two-large-multiplicities.md). The shifted bound allows a different baseline deficit to be subtracted for each number of slots. Sections 3 and 4 of the main theorem use it to combine levels.
 
 **One class.** For $r=1,5$ and $m\ge13$,
-$$
+```math
  D^r_m(n)\ \ge\ \max\left(\frac{n^{10}}{10^{27}},\frac{n^6}{2\cdot10^{13}}\right)
  \qquad(n\ge1000).
-$$
+```
 For $n\ge3500$ the first term also exceeds $n^6/10^{13}$. We need a further comparison with the number of slots fixed. Set
-$$
+```math
  U_{r,k}(n;b,I)=\min_{0\le d\le b}D^r_k(n-d)-\sum_{i\in I} B(D_i^r,n).
-$$
-In the following table, $13\le k\le19$, $I_0=\{0,\ldots,k-1\}$ and $I_6=\{i\in I_0:i\equiv k\bmod6\}$.
+```
+In the following table, $13\le k\le19$, $`I_0=\{0,\ldots,k-1\}`$ and $`I_6=\{i\in I_0:i\equiv k\bmod6\}`$.
 
 | $r$ | $b$ | $I$ | Starting index | Lower bound for $U_{r,k}$ |
 |---|---:|---|---:|---:|
@@ -38,9 +38,9 @@ In the following table, $13\le k\le19$, $I_0=\{0,\ldots,k-1\}$ and $I_6=\{i\in I
 | 1 | 800 | $I_6$ | 4000 | $60n^{10}/10^{28}$ |
 
 **Paired classes.** Take $(r,s)=(2,3),(4,3)$ or interchange the classes. For $m,k\ge17$,
-$$
+```math
  D^{r,s}_{m,k}(n)\ge n^{10}/(5\cdot10^{21})\qquad(n\ge800).
-$$
+```
 For the single classes and pairs above, let $f(n)$ be the pointwise minimum over all slot counts allowed in the corresponding row. The minimizing slot counts may vary with the index. Thus $\nu(f)$ bounds the negative mass for every fixed choice of slot counts. We have yet to multiply by the factors for the other residue classes.
 
 | Classes | $\min f$ | $\nu(f)$ | Last index with $f(n)<0$ |
@@ -51,11 +51,11 @@ For the single classes and pairs above, let $f(n)$ be the pointwise minimum over
 | 4 and 3 | $-1434616$ | 42705846 | 637 |
 
 **Paired classes with deductions for earlier levels.** Set
-$$
+```math
  Z_{m,k}^{r,s}(n;b)=
  \min_{0\le d\le b}D^{r,s}_{m,k}(n-d)
- -\sum_{j<k}B(D^{r,s}_{m,j},n).
-$$
+ -\sum_{j \lt k}B(D^{r,s}_{m,j},n).
+```
 Shift the leading term by any number of steps from $0$ to $b$. Then add back any of the lower levels, each at most once, shifting each independently by any nonnegative number of steps toward higher degrees. The result is always at least $Z$. The following bounds hold for each of $k=17,18,19$.
 
 | Ordering $(r,s)$ | $b$ | $m$ | $n$ | Lower bound for $Z$ |
@@ -70,36 +70,36 @@ Fix the ordering and $k$ and let $z(n)=\min_{m\ge17} Z_{m,k}^{r,s}(n;0)$. For $(
 ## 2. Reducing infinitely many slot counts to finitely many sequences
 
 Let $P_m(n)=[q^n]A(q)S_{r,m}(q)$, where $A$ is independent of $m$. Taking the logarithmic derivative of the bivariate generating function for $S$ with respect to $z$ gives
-$$
- mP_m(n)=\sum_{u\ge0}\sum_{i<m}P_i\big(n-(m-i)g_r(u)\big). \tag{1}
-$$
+```math
+ mP_m(n)=\sum_{u\ge0}\sum_{i \lt m}P_i\big(n-(m-i)g_r(u)\big). \tag{1}
+```
 
 For $Z$ we can vary $A$ as well. Fix $s,k,b$ and take
-$$
+```math
  A(q)=(1-q)E(q)\sum_{j=0}^k q^{d_j}S_{s,j}(q),\qquad
- 0\le d_k\le b,\quad d_j\ge0\ (j<k).
-$$
+ 0\le d_k\le b,\quad d_j\ge0\ (j \lt k).
+```
 For each $n$, minimizing over all these shifts gives exactly $Z_m(n)=Z_{m,k}^{r,s}(n;b)$. To omit a lower level, simply take $d_j>n$. We may use these minima term by term on the right of (1).
 
 ### Pointwise lower bounds on a finite range
 
 Take $R\ge17$ and compute $Z_0,\ldots,Z_R$ directly. For $w=g_r(u)>0$ set
-$$
+```math
  L_w(t)=\sum_{i=0}^R Z_i\big(t-(R-i)w\big),\qquad
  H_w(t)=\min\big(0,\min_{0\le a\le t} L_w(a)\big).
-$$
+```
 Put $H_w(t)=0$ when $t<0$. In increasing order of $n$ define
-$$
+```math
  F(n)=\left\lceil\frac{
  \sum_{i=0}^R Z_i(n)+
  \sum_{w>0}\left(H_w(n-w)-\sum_{j\ge1}(-F(n-jw))_+\right)}
  {R+1}\right\rceil . \tag{2}
-$$
+```
 Here $w$ ranges only over the positive weights above, and $F$ vanishes at negative indices.
 
 Then $Z_m(n)\ge F(n)$ for all $m>R$. We argue by induction on $m$. In (1) the first $R+1$ terms for $u=0$ contribute at least the first sum in (2), and the rest contribute at least $(m-R-1)F(n)$. For each $w>0$ the first $R+1$ terms contribute at least $L_w(n-(m-R)w)\ge H_w(n-w)$, and the remaining terms cost at most the negative part deducted in (2). Hence $mP_m(n)>(m-R-1)F(n)+(R+1)(F(n)-1)\ge m(F(n)-1)$, and integrality gives the claim. In particular this argument retains the cancellation between positive and negative contributions among the first $R+1$ terms.
 
-For $0\le n<T$ put $f_m=Z_m$ when $m\le R$ and $f_m=F$ when $m>R$. Then set $y=\min_{m\ge11}f_m$ and $z_*=\min_{m\ge17} f_m$. The appendix uses the following parameters.
+For $0\le n<T$ put $f_m=Z_m$ when $m\le R$ and $f_m=F$ when $m>R$. Then set $y=\min_{m\ge11}f_m$ and $`z_*=\min_{m\ge17} f_m`$. The appendix uses the following parameters.
 
 | $(r,s)$ | $R$ for $b=0$ | $R$ with shifts |
 |---|---:|---:|
@@ -108,16 +108,16 @@ For $0\le n<T$ put $f_m=Z_m$ when $m\le R$ and $f_m=F$ when $m>R$. Then set $y=\
 | $(3,2)$ | 95 | 110 |
 | $(3,4)$ | 95 | 130 |
 
-Take $T=8000$ without shifts and $T=13000$ with shifts. Direct verification shows that $z_*$ satisfies all the finite-range lower bounds and negative-part estimates required in Section 1 for $Z$ with $m\ge17$. For $y$ the values of $\nu(y)$ in the two cases are at most $1.1\cdot10^{15},1.2\cdot10^{20}$, respectively. Here $\nu$ is summed only through $T-1$.
+Take $T=8000$ without shifts and $T=13000$ with shifts. Direct verification shows that $`z_*`$ satisfies all the finite-range lower bounds and negative-part estimates required in Section 1 for $Z$ with $m\ge17$. For $y$ the values of $\nu(y)$ in the two cases are at most $1.1\cdot10^{15},1.2\cdot10^{20}$, respectively. Here $\nu$ is summed only through $T-1$.
 
 ### Control beyond the finite range
 
 For the first twelve levels in the $m$ direction, write
-$$
+```math
  C(n)=\min_{0\le d\le b}D^{r,s}_{11,k}(n-d)
  -\sum_{\substack{0\le i\le11,\ 0\le j\le k\\(i,j)\ne(11,k)}}
  B(D^{r,s}_{i,j},n).
-$$
+```
 Section 4 proves the bounds in this table.
 
 | Case | Lower bound $-B$ for all $n$ | Lower bound $G(n)$ for $n\ge T$ | Required lower bound $p(n)$ for $Z_m$ |
@@ -126,71 +126,71 @@ Section 4 proves the bounds in this table.
 | With shifts | $-1.2\cdot10^{18}$ | $200n^{10}/10^{21}$ | $8000n^{10}/10^{24}$ |
 
 For all $m\ge11$ and $n\ge T$ we prove $P_m(n)\ge p(n)$ by induction on $m$. When $m=11$ we have $Z_{11}\ge C$. When $m>11$ the row $u=0$ of (1) contributes at least $G(n)+(m-12)p(n)$. For each positive $w$ the first twelve terms sum to at least $C(n-(m-11)w)$, since every other index is at most the unshifted index of the leading term. The remaining terms have distinct indices and cost at most another $\nu(y)$. Since $g_r(u)\ge u^2$, it suffices that
-$$
+```math
  G(n)\ge12p(n)+(B+\nu(y))\sqrt n
-$$
+```
 With the constants in the table this already holds at $n=T$, hence for all larger $n$. This reduces all the bounds for $Z$ in Section 1 to finite checks and the proof of the bounds for $C$.
 
 ## 3. Extending bounds on earlier levels to all slot counts
 
 **One class.** For $n<3500$ we compute $\min_{m\ge13}D^r_m(n)$ directly. Its negative mass is less than $2\cdot10^5$. Write $C_{13}=U_{r,13}(n;0,I_0)$. The bounds in Section 4 and the appendix give
-$$
+```math
  C_{13}(n)\ge-5400000,\qquad
  C_{13}(n)\ge 14n^{10}/10^{27}+5600000\sqrt n\qquad(n\ge3500).
-$$
+```
 We use (1) to induct over $m\ge13$. The case $m=13$ is immediate. When $m>13$, for $u=0$ we take the first fourteen terms together and apply the inductive bound to the remaining terms. Each $u>0$ costs at most $5400000+200000$, giving $D^r_m(n)\ge n^{10}/10^{27}$. This also yields the required sixth-power bound.
 
 **Paired classes.** First fix one of $r=2,4$ and fix $m\ge17$. In the $s=3$ direction we induct on $k$. Set $P(n)=n^{10}/(5\cdot10^{21})$. For $n<2300$ we check the pointwise minimum over all $m,k\ge17$ directly. The negative mass is at most $43000000$ for either ordering.
 
-For $2300\le n<8000$ use the sequences $f_m$ of Section 2 with $b=0$ and terminal level $17$. Put $B_m=\max_{0\le t<8000}(-f_m(t))_+$. The appendix checks pointwise that
-$$
+For $2300\le n<8000$ use the sequences $f_m$ of Section 2 with $b=0$ and terminal level $17$. Put $`B_m=\max_{0\le t<8000}(-f_m(t))_+`$. The appendix checks pointwise that
+```math
  f_m(n)\ge18P(n)+(B_m+43000000)\sqrt{n/3}.
-$$
-When $n\ge8000$ extend $f_m$ by $4n^{10}/10^{21}$. The inequality continues to hold since $B_m\le6.3\cdot10^{12}$. At $k=17$ we have $D_{m,17}^{r,3}\ge Z_{m,17}^{r,3}\ge f_m$. For $k>17$ use (1), grouping the first eighteen terms for each $u$. For $u=0$ they contribute at least $f_m(n)$, and for $u>0$ at least $-B_m$. By induction, the remaining terms contribute another $(k-18)P(n)$ for $u=0$ and cost at most another $43000000$ for each $u>0$. There are at most $\sqrt{n/3}$ relevant positive values of $u$ since $g_3(u)=3u^2$. Thus $D_{m,k}^{r,3}\ge P(n)$, and interchanging the classes has no effect.
+```
+When $`n\ge8000`$ extend $`f_m`$ by $`4n^{10}/10^{21}`$. The inequality continues to hold since $`B_m\le6.3\cdot10^{12}`$. At $`k=17`$ we have $`D_{m,17}^{r,3}\ge Z_{m,17}^{r,3}\ge f_m`$. For $k>17$ use (1), grouping the first eighteen terms for each $u$. For $u=0$ they contribute at least $f_m(n)$, and for $u>0$ at least $-B_m$. By induction, the remaining terms contribute another $(k-18)P(n)$ for $u=0$ and cost at most another $43000000$ for each $u>0$. There are at most $\sqrt{n/3}$ relevant positive values of $u$ since $g_3(u)=3u^2$. Thus $D_{m,k}^{r,3}\ge P(n)$, and interchanging the classes has no effect.
 
 ## 4. Effective tail bounds for finitely many fixed levels
 
 Write
-$$
+```math
  W=\prod_{j=1}^7 3j(j+1),\quad
  f_p(t)=\frac{(t_+)^p}{p!}\ (p>0),\qquad f_0(t)=\mathbf1_{t\ge0}.
-$$
+```
 Take
-$$
+```math
  \begin{aligned}
- P(t)&= f_6+252 f_5+29358 f_4+2063880 f_3+95000000 f_2,\\
+ P(t)&= f_6+252 f_5+29358 f_4+2063880 f_3+95000000 f_2,\\[0pt]
  R(t)&=120960 f_3+35000000 f_2+20300000000 f_1+800000000000 f_0 ,
  \end{aligned}
-$$
+```
 All functions on the right are evaluated at $t$. Then
-$$
+```math
  |W[q^t]E-6\mathbf1_{6\mid t}P(t)|\le R(t).
-$$
+```
 All seven part weights divide $2520$. The partial fraction expansion at the roots of unity of the denominator therefore gives a polynomial of degree at most six for the coefficients in each residue class modulo $2520$. In each class consisting of multiples of $6$ the appendix computes the first seven values. It verifies that subtracting $6P$ leaves a polynomial of degree at most three whose coefficients are bounded in absolute value by the corresponding coefficients of $R$. At most one of two adjacent indices is divisible by $6$, so $R(t)$ still suffices after differencing.
 
 ### Cycle partitions and volume bounds
 
 We now count by $(K,L)$. For a single class take $(K,L)=(13,0),\ldots,(19,0)$. For a pair, put the class $r=2,4$ in the first coordinate and $3$ in the second. Take $(11,j),(j,11)$ with $j=17,18,19$. Write
-$$
+```math
  S_{r,a}=\sum_{\lambda\vdash a}\frac1{z_\lambda}
  \prod_{j\in\lambda}\sum_{u\ge0}q^{j g_r(u)},\qquad
  z_\lambda=\prod_j j^{m_j}m_j!,
-$$
+```
 Here $m_j$ is the multiplicity. This identity follows by taking the logarithm of the bivariate generating function and expanding the exponential. We label each occurrence of a part in the partition separately.
 
 Let $x=\sqrt n$, $\delta_r=|r-3|/6$, $\alpha_r=1+2\delta_r$ and $\beta_j=\sqrt{\pi/(12j)}$. In a list $J$ of labelled variables, each variable carries a label $(j,r)$. Define the linear operator
-$$
+```math
  \mathcal I_p(X^\ell)=\frac{x^{2p+\ell}}{\Gamma(1+p+\ell/2)} .
-$$
+```
 For any $p\ge0$,
-$$
+```math
  \sum_{u_i\ge0} f_p\left(n-\sum_{(j_i,r_i)\in J}j_i g_{r_i}(u_i)\right)
  \le \mathcal I_p\left(\prod_{(j,r)\in J}(\alpha_r+\beta_j X)\right). \tag{3}
-$$
+```
 For the lower bound replace the polynomial in parentheses by
-$$
+```math
  \prod_i(\beta_{j_i} X)-\sum_i\delta_{r_i}\prod_{h\ne i}(\beta_{j_h} X). \tag{4}
-$$
+```
 To prove these two formulas, solve the quadratic inequality. The number of terms $jg_r(u)$ in $[0,t]$ lies between $\sqrt{t/(3j)}-\delta_r$ and $\sqrt{t/(3j)}+\alpha_r$. The test function is nonincreasing in each coordinate. For the upper bound, replace the measure in each coordinate in turn by the continuous measure $d\sqrt{t/(3j)}$ plus a mass $\alpha_r$ at the origin. For the lower bound, remove mass $\delta_r$ from the left end of the continuous measure and bound the total loss by the sum of the losses in individual coordinates. Successive beta integrals give $\mathcal I_p$.
 
 ### Error from sixth roots of unity
@@ -207,7 +207,7 @@ We take the leading term $(K,L)$ once and deduct the worst negative contribution
 
 - Retain the contribution of the root $1$ only in the leading term. For each pair of partitions in this term use (4) and $\mathcal I_5$, adding the first positive term to $G(x)$ and the deductions to $H(x)$.
 - For partitions throughout the rectangle, first bound the terms of $R$ by (3) and then estimate the other five roots as above. Add all these bounds to $H(x)$. They are nondecreasing in $n$. On the levels for which we make deductions, the contribution of the root $1$ is already nonnegative.
-- Retain the weight $1/(z_\lambda z_\mu)$ in every sum, with a factor of $1$ for an empty partition. To clear denominators the program multiplies both $G,H$ by $K!L!\,300000^{K+L}$. The formulas below use the unscaled quantities.
+- Retain the weight $1/(z_\lambda z_\mu)$ in every sum, with a factor of $1$ for an empty partition. To clear denominators the program multiplies both $G,H$ by $`K!L!\,300000^{K+L}`$. The formulas below use the unscaled quantities.
 
 Without shifts the desired difference is at least $(G-H)/W$. For a single class with a shift of up to $800$ toward smaller indices, replacing $G$ by $0.79G$ still gives a lower bound for $n\ge240^2$. Indeed all positive terms have degree at most $15$ in $n$, and $(1-800/240^2)^{15}\ge0.79$. For paired classes a shift of up to $450$ is handled in the same way for $n\ge200^2$, now using $(1-450/200^2)^{20}\ge0.79$.
 
@@ -225,9 +225,9 @@ The analytic estimates agree for $r=1,5$, and likewise for $r=2,4$, since the co
 Use Python 3.10 or later and NumPy with assertions enabled. The program should print `OK 2` followed by `OK 4`. The analytic range uses integer and rational arithmetic. For $\beta_j$ we round outward using $3.14<\pi<22/7$ and integer square roots. For the gamma function at half-integers we use $1.772<\sqrt\pi<1.773$. We round positive terms down and errors up, including all integer partition weights before summation.
 
 To reduce the finite computation we use
-$$
+```math
  S_{p,k}=\sum_{j=0}^k q^{pj}S_{p+6,j}.
-$$
+```
 First determine the number of positive parts, then decrease the original index of each positive part by one, using $g_p(i+1)=p+g_{p+6}(i)$. In computing $fS_{p,k}$, if the current level is needed only through degree $N-hk$, the lower level $j$ is needed only through degree $N-(h+p)j$. Further slots can only add zeros, so we reuse the last row. The program implements this recurrence in `grow` and `chain`.
 
 We use signed $64$-bit integers only when minimizing over all slot counts for a single class with $n<3500$ or a pair with $n<2300$. First compute the undifferenced series with no slot restriction using arbitrary-precision integers and check that the maximum coefficient is less than $2^{63}$. Each intermediate sum in the recurrence is the difference of the cardinalities of two subsets of partitions. If the inner level represents parts whose indices have all been decreased, restoring those indices still gives an original degree within the truncation limit. Thus the same bound controls all intermediate sums. In the actual computation each new row is the old row plus one complete additional branch, so there is no partial double counting.

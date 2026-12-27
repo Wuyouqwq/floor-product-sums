@@ -9,12 +9,12 @@
 
 Superscripts indicate multiplicities. Write $e(M)=\inf_{\Phi(x)=M}T(x)$. Both vectors in the table are exact optimizers, and each is the unique vector satisfying $T(x)=g(M)$ and $\Phi(x)\ge M$ for its target. Thus
 
-$$
-g(213)=e(213)<g(214),\qquad
-g(381)=e(381)<g(382).
-$$
+```math
+g(213)=e(213) \lt g(214),\qquad
+g(381)=e(381) \lt g(382).
+```
 
-The proof has three steps. First merge pairs with product below 1. The interval calculations in Sections 4 and 5 confine the merged feasible vectors to regions (A) and (B), respectively. Sections 2 and 3 prove the lower bounds and equality conditions in these regions by hand. Section 6 excludes reverse splits, establishing uniqueness of the original vectors. Combined with the [plateau-by-plateau verification for $1\le M\le381$](real-interval-proof-through-381.md), this shows that 381 is the first target whose optimizers necessarily involve mixed radicals.
+The proof has three steps. First merge pairs with product below 1. The interval calculations in Sections 4 and 5 confine the merged feasible vectors to regions (A) and (B), respectively. Sections 2 and 3 prove the lower bounds and equality conditions in these regions by hand. Section 6 excludes reverse splits, establishing uniqueness of the original vectors. Combined with the [plateau-by-plateau verification for 1 ≤ M ≤ 381](real-interval-proof-through-381.md), this shows that 381 is the first target whose optimizers necessarily involve mixed radicals.
 
 ---
 
@@ -22,51 +22,51 @@ The proof has three steps. First merge pairs with product below 1. The interval 
 
 Take
 
-$$
+```math
 a=\frac{15}{\sqrt{105}},\qquad
 b=\frac{21}{\sqrt{105}},\qquad
 c=\frac{35}{\sqrt{105}}.
-$$
+```
 
 The three coordinate values occur seven, four and one times, respectively. All three products between distinct groups are integers.
 
-$$
+```math
 a^2=\frac{15}7,\quad b^2=\frac{21}5,\quad
 ab=3,\quad ac=5,\quad bc=7.
-$$
+```
 
 Thus the sum of floored pairwise products is
 
-$$
+```math
 2\binom72+4\binom42+3\cdot7\cdot4
 +5\cdot7+7\cdot4
 =42+24+84+35+28=213.
-$$
+```
 
 The sum of the entries is
 
-$$
+```math
 T_{213}=\frac{7\cdot15+4\cdot21+35}{\sqrt{105}}
 =\frac{224}{\sqrt{105}}.
-$$
+```
 
 Comparing the squared sums of the two constructions gives
 
-$$
+```math
 \frac{7168}{15}
 <
 252+72\sqrt{10}.
-$$
+```
 
 Thus this vector has sum about $0.0415276052$ below the sum of six copies of $\sqrt5$ and six copies of $\sqrt2$ in the old table. This is why the [unified formula](../../01-minimum-sum/minimum-sum-formula.md) treats $M=213$ separately from the 52 families.
 
 How can we find this construction? Prescribe three positive integer products $u,v,w$ across the groups and solve to obtain
 
-$$
+```math
 a=\sqrt{\frac{uv}{w}},\qquad
 b=\sqrt{\frac{uw}{v}},\qquad
 c=\sqrt{\frac{vw}{u}}.
-$$
+```
 
 This gives a triangle on which all three products are integers. Choosing $(u,v,w)=(3,5,7)$ recovers the example.
 
@@ -74,11 +74,11 @@ This gives a triangle on which all three products are integers. Choosing $(u,v,w
 
 Sort the $n$ positive coordinates after merging in increasing order. The interval calculation in Sections 4 and 5 shows that if $T(x)\le T_{213}$ and $\Phi(x)\ge213$, the merged vector lies in the following region.
 
-$$
+```math
 n=12,\qquad
 x_7^2<3,\quad x_{11}^2<5,\quad x_{12}^2<12.
 \tag{A}
-$$
+```
 
 Partition the first seven entries, the middle four and the last into groups $A,B,C$. Condition (A) bounds the floors by edge type. For example, products between groups $A,C$ are strictly below $\sqrt{3\cdot12}=6$, so each pair contributes at most 5.
 
@@ -92,42 +92,42 @@ Partition the first seven entries, the middle four and the last into groups $A,B
 
 The upper bounds sum to exactly 213, forcing equality on every edge. Write the three group sums as $X,Y,Z$. Summing products separately for each pair of groups gives
 
-$$
+```math
 XY\ge84,\qquad XZ\ge35,\qquad YZ\ge28.
-$$
+```
 
 Take
 
-$$
+```math
 X_0=\frac{105}{\sqrt{105}},\quad
 Y_0=\frac{84}{\sqrt{105}},\quad
 Z_0=\frac{35}{\sqrt{105}}.
-$$
+```
 
 These values satisfy the three product equalities above. Write
 
-$$
+```math
 p=X/X_0,\qquad q=Y/Y_0,\qquad r=Z/Z_0.
-$$
+```
 
 Then $pq,pr,qr\ge1$, so each of the three pair sums is at least 2. Distribute the objective coefficients $105,84,35$ among these sums, with first weight $(105+84-35)/2=77$ and the other two obtained similarly. Thus
 
-$$
+```math
 \begin{aligned}
 \sqrt{105}(X+Y+Z)
-&=105p+84q+35r\\
-&=77(p+q)+28(p+r)+7(q+r)\\
+&=105p+84q+35r\\[0pt]
+&=77(p+q)+28(p+r)+7(q+r)\\[0pt]
 &\ge224.
 \end{aligned}
-$$
+```
 
 Equality requires $p=q=r=1$. Every crossing product must then attain its individual lower bound, since each group pair has total product equal to its total demand.
 
 This gives the unique solution
 
-$$
+```math
 \boxed{\frac{(15^7,21^4,35)}{\sqrt{105}}}.
-$$
+```
 
 ---
 
@@ -135,35 +135,35 @@ $$
 
 Take
 
-$$
+```math
 15\text{ copies of }\sqrt2,\qquad
 3\text{ copies of }\sqrt5,\qquad
 1\text{ copy of }\frac2{\sqrt5}.
-$$
+```
 
 The sum of floored pairwise products is
 
-$$
+```math
 2\binom{15}2+5\binom32
 +15\cdot3\cdot3+15+3\cdot2
 =381.
-$$
+```
 
 Write
 
-$$
+```math
 T_{381}=15\sqrt2+\frac{17}{\sqrt5}.
-$$
+```
 
 Again sort the coordinates in increasing order. The interval calculation in Sections 4 and 5 shows that if $T(x)\le T_{381}$ and $\Phi(x)\ge381$, the merged vector lies in the following region.
 
-$$
+```math
 \begin{gathered}
-n=19,\qquad x_1^2<1,\quad x_{16}^2<3,\\
+n=19,\qquad x_1^2<1,\quad x_{16}^2<3,\\[0pt]
 x_{19}^2<6,\qquad x_{16}x_{19}<4.
 \end{gathered}
 \tag{B}
-$$
+```
 
 ### A direct lower bound in this region
 
@@ -181,9 +181,9 @@ Each edge between the middle and largest groups has floor at most 3, using the f
 
 Any two entries in $A$ have product at least 2. Applying the arithmetic–geometric mean inequality to each pair gives
 
-$$
+```math
 \sum_{x\in A}x\ge15\sqrt2,
-$$
+```
 
 Equality requires all fifteen entries to equal $\sqrt2$.
 
@@ -191,31 +191,31 @@ Now consider the three entries in $B$ together with $z$. Let $t=\min B$.
 
 If $t\le\sqrt5$, then every pair in $B$ has product at least 5 and $zt\ge2$, so
 
-$$
+```math
 \sum_{y\in B}y+z
 \ge3\sqrt5+\frac2{\sqrt5}.
-$$
+```
 
 If $t\ge\sqrt5$, then
 
-$$
+```math
 \sum_{y\in B}y+z\ge3t+\frac2t
 \ge3\sqrt5+\frac2{\sqrt5},
-$$
+```
 
 The last step follows from strict increase of $3t+2/t$ on this interval.
 
 Equality in either case requires
 
-$$
+```math
 B=(\sqrt5,\sqrt5,\sqrt5),\qquad z=2/\sqrt5.
-$$
+```
 
 Thus the minimum sum within (B) is precisely
 
-$$
+```math
 \boxed{T_{381}=15\sqrt2+\frac{17}{\sqrt5}},
-$$
+```
 
 with equality only for the vector above.
 
@@ -223,10 +223,10 @@ with equality only for the vector above.
 
 Direct calculation gives
 
-$$
+```math
 T_{381}^2
 =\frac{2539}{5}+102\sqrt{10}\notin\mathbb Q.
-$$
+```
 
 The squared sum of a single-radical vector must be rational. Thus establishing $g(381)=T_{381}$ excludes all single-radical vectors satisfying $T(x)\le T_{381}$ and $\Phi(x)\ge381$. This implication is independent of uniqueness.
 
@@ -246,18 +246,18 @@ If the sum is less than $T$, add the difference to an existing positive coordina
 
 From
 
-$$
+```math
 M\le\frac{n-1}{2n}T^2
-$$
+```
 
 and
 
-$$
+```math
 \sum_i x_i^2+
-2\sum_{i<j}\{x_ix_j\}
+2\sum_{i \lt j}\{x_ix_j\}
 =T^2-2\Phi(x)
 \le T^2-2M
-$$
+```
 
 we obtain the following parameters.
 
@@ -268,9 +268,9 @@ we obtain the following parameters.
 
 In particular,
 
-$$
+```math
 \sum_i\lfloor x_i^2\rfloor\le\lfloor Q\rfloor.
-$$
+```
 
 This reduces the initial search to a small integer partition problem. At most one entry can have square with integer part zero.
 
@@ -278,21 +278,21 @@ This reduces the initial search to a small integer partition problem. At most on
 
 Take
 
-$$
+```math
 D=256,\qquad S=10^5,\qquad H=S^2.
-$$
+```
 
 Use a triple $(a,b,m)$ to represent $m$ coordinates satisfying
 
-$$
+```math
 \frac aD\le x^2<\frac bD.
-$$
+```
 
 The initial intervals are
 
-$$
+```math
 (kD,(k+1)D,m).
-$$
+```
 
 Subsequently bisect one interval at a time and enumerate all $m+1$ ways to distribute its $m$ entries between the two subintervals.
 
@@ -300,10 +300,10 @@ We partition intervals containing real numbers. **The coordinates themselves nee
 
 Define an integer lower bound and a strict upper bound
 
-$$
+```math
 L_a=\left\lfloor S\sqrt{a/D}\right\rfloor,\qquad
 U_b=\left\lfloor S\sqrt{b/D}\right\rfloor+1.
-$$
+```
 
 Then $L_a\le Sx<U_b$.
 
@@ -316,9 +316,9 @@ The exact integer constants used in the program are as follows.
 
 All these constants can be checked with integer square roots. At $M=381$ we can express $J$ as
 
-$$
+```math
 J=\operatorname{isqrt}\bigl(10(102H)^2\bigr)-1271H/5.
-$$
+```
 
 Then $B=\operatorname{isqrt}(2MH+J)$ gives $\lfloor ST\rfloor$.
 
@@ -328,17 +328,17 @@ Consider two interval groups $(a,b,m)$ and $(c,d,r)$.
 
 Since the squared product is strictly less than $bd/D^2$, an upper bound for the floor on any crossing edge is
 
-$$
+```math
 k=\left\lfloor\frac{\sqrt{bd-1}}D\right\rfloor.
-$$
+```
 
 Subtracting one handles the case where the open endpoint coincides with an integer.
 
 If
 
-$$
+```math
 ac\ge k^2D^2,
-$$
+```
 
 then every crossing edge throughout the rectangle has floor $k$.
 
@@ -352,63 +352,63 @@ Suppose there are several interval groups, with group $i$ containing $m_i$ entri
 
 Write
 
-$$
+```math
 y_i=\sum_{x\in G_i}Sx,\qquad
 l_i=m_iL_{a_i},\qquad
 z_i=y_i-l_i.
-$$
+```
 
 Clearly,
 
-$$
+```math
 0\le z_i\le h_i=m_i(U_{b_i}-L_{a_i}).
-$$
+```
 
 Let $E$ be the set of group pairs with fixed crossing floors, denoted by $k_{ij}$.
 
 Retaining the losses on all internal edges and fixed crossing edges, and dropping the nonnegative losses on other edges, gives
 
-$$
+```math
 \begin{aligned}
 HQ\ \ge {}&
-\sum_i\left(y_i^2-Hm_i(m_i-1)k_i\right)\\
+\sum_i\left(y_i^2-Hm_i(m_i-1)k_i\right)\\[0pt]
 &+2\sum_{ij\in E}
 \left(y_i y_j-Hm_i m_jk_{ij}\right).
 \end{aligned}
 \tag{1}
-$$
+```
 
 Indeed, $y_i^2$ includes the sum of squares in the group and twice the sum of internal products. After subtracting $Hm_i(m_i-1)k_i$, each internal pair contributes just twice its flooring loss. For fixed crossing edges, similarly subtract the known integer parts from $y_i y_j$. All internal and crossing losses in this section have been multiplied by $H$.
 
 Substitute $y_i=l_i+z_i$ and drop the nonnegative quadratic remainder to obtain
 
-$$
+```math
 HQ\ge C+2\sum_i w_i z_i,
 \tag{2}
-$$
+```
 
 where
 
-$$
+```math
 \begin{aligned}
-C={}&\sum_i(l_i^2-Hm_i(m_i-1)k_i)\\
-&+2\sum_{ij\in E}(l_il_j-Hm_im_jk_{ij}),\\
+C={}&\sum_i(l_i^2-Hm_i(m_i-1)k_i)\\[0pt]
+&+2\sum_{ij\in E}(l_il_j-Hm_im_jk_{ij}),\\[0pt]
 w_i={}&l_i+\sum_{j:ij\in E}l_j.
 \end{aligned}
-$$
+```
 
 Also, since we need only consider vectors of sum $T$,
 
-$$
+```math
 \sum_i z_i=ST-\sum_i l_i
 \ge B-\sum_i l_i.
-$$
+```
 
 Thus in increasing order of $w_i$, subject to the capacities $h_i$, it suffices to allocate the total
 
-$$
+```math
 B-\sum_i l_i.
-$$
+```
 
 This gives a lower bound on the linear part of the right side, since transferring an amount from a larger weight to a smaller one with spare capacity cannot increase it. All amounts allocated by this rule are integers, so the computed lower bound is integral. If it exceeds $J=\lfloor HQ\rfloor$ it must exceed $HQ$, excluding the entire interval branch.
 
@@ -456,9 +456,9 @@ For each target the unique merged vector satisfies $\Phi(x)=M$. Thus any last me
 
 If some neighbor $y$ satisfies $xy=k$ for a positive integer product, a lossless split requires
 
-$$
+```math
 \theta k\in\mathbb Z.
-$$
+```
 
 Otherwise this edge loses at least 1. The original entries merged had product below 1, so the new pair contributes zero, and the total contribution of all remaining edges cannot increase.
 
@@ -484,4 +484,4 @@ Neither vector therefore admits even the first split preserving the sum of floor
 
 We may also exclude strict inequality directly. Suppose a vector satisfies $\Phi(x)\ge M$ and $T(x)<T$. Merge, then increase one coordinate to reach sum $T$. The result must be the unique equality vector proved above. Each of its positive coordinates has a positive integer product with another coordinate. Decreasing that coordinate alone would take $\Phi$ strictly below $M$, contradicting feasibility before the increase.
 
-[Plateau-by-plateau verification for $1\le M\le381$](real-interval-proof-through-381.md) · [The other five critical values](five-critical-values.md) · [Positive coordinate values of optimizers](../../04-structure/positive-coordinate-values.md) · [Look up $M=381$](../../../reader.html#score/381)
+[Plateau-by-plateau verification for 1 ≤ M ≤ 381](real-interval-proof-through-381.md) · [The other five critical values](five-critical-values.md) · [Positive coordinate values of optimizers](../../04-structure/positive-coordinate-values.md) · [Look up M = 381](../../../reader.html#score/381)

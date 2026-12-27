@@ -20,10 +20,10 @@ Two constructions below give estimates valid for all positive integers $M$. Thre
 
 Set $L(M)=(1+\sqrt{1+8M})/2$. For all positive integers $M$,
 
-$$
+```math
 L(M)\le g(M)\le\lceil L(M)\rceil,\qquad
 0\le g(M)-L(M)<\sqrt2-\tfrac12.
-$$
+```
 
 For the first upper bound one can construct an integer vector satisfying both $T=\lceil L(M)\rceil$ and $\Phi=M$. The second upper bound requires only $\Phi\ge M$. Under the constraints $\Phi=M$ and $\Phi\ge M$, the infimum of $T$ is the same, though the first [need not attain it](../03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md).
 
@@ -31,10 +31,10 @@ For the first upper bound one can construct an integer vector satisfying both $T
 
 **Lower bound.** Write $T=T(x)$. Given a vector with $\Phi(x)\ge M\ge1$, apply the merging lemma repeatedly until every pair of positive entries has product at least 1. The number $r$ of positive entries now satisfies $2\le r\le T$. Merging preserves $T$ and cannot decrease $\Phi$. In what follows, $\Phi$ denotes the sum of floored pairwise products after merging. Since the sum of squares is at least $T^2/r$,
 
-$$
+```math
 M\le\Phi\le\tfrac12(T^2-\textstyle\sum_i x_i^2)
 \le\frac{r-1}{2r}T^2\le \frac{T(T-1)}2 .
-$$
+```
 
 Solving this quadratic inequality gives the lower bound. Taking $\lceil L(M)\rceil$ ones gives the first upper bound.
 
@@ -55,9 +55,9 @@ Choose a positive integer $m$ such that $m(m-1)<M\le m(m+1)$.
 
 On each interval $T$ is fixed and $L(M)$ increases, so $T-L(M)$ is largest at the left endpoint. Substituting $m(m-1)+1$ and $m^2+1$ for the two intervals, respectively, we need only check the following inequalities to bound the difference strictly by $\sqrt2-1/2$.
 
-$$
+```math
 2(2m-1)^2<8m^2-8m+9,\qquad 8m^2<8m^2+9.
-$$
+```
 
 Thus for every $M$ we have $g(M)-L(M)<\sqrt2-1/2$. To prove the constant best possible we must still find a sequence of targets along which the error approaches it.
 
@@ -65,11 +65,11 @@ Thus for every $M$ we have $g(M)-L(M)<\sqrt2-1/2$. To prove the constant best po
 
 Choose $M$ uniformly from $1,\ldots,X$. As $X\to\infty$, the mean of $g(M)-L(M)$ approaches approximately **0.357265**, and the proportion for which $g(M)$ is an integer approaches approximately **48.87%**. For each $\epsilon>0$, a positive proportion of targets have error greater than $\sqrt2-1/2-\epsilon$. Thus the error can approach its upper bound arbitrarily closely without attaining it. See [The error distribution of the minimum sum](error-distribution.md).
 
-**The errors at fixed sum and at fixed target differ.** Given $T=t$, for each $d\in\{1,2,3,5,6,7\}$ take as many copies of $\sqrt d$ as possible and use the remainder as one entry. The [unified formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) shows that the largest $\Phi$ among these six families differs from $F(t)$ by at most 3. Conversely, given $M$, denote the smallest sum in the six families subject to $\Phi\ge M$ by $U_0(M)$. Then
+**The errors at fixed sum and at fixed target differ.** Given $T=t$, for each $`d\in\{1,2,3,5,6,7\}`$ take as many copies of $\sqrt d$ as possible and use the remainder as one entry. The [unified formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) shows that the largest $\Phi$ among these six families differs from $F(t)$ by at most 3. Conversely, given $M$, denote the smallest sum in the six families subject to $\Phi\ge M$ by $U_0(M)$. Then
 
-$$
+```math
 0\le U_0(M)-g(M)<\sqrt2-\sqrt5/2\approx0.29618.
-$$
+```
 
 This constant is also the supremum. [Section 5 of the error distribution article](error-distribution.md) gives a sequence of targets for which the difference tends to this constant.
 

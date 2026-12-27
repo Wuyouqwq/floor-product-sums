@@ -56,11 +56,11 @@ The first three entries have internal edge weight $3\cdot35=105$ and total weigh
 
 For $M=49,357$, respectively, write the sums given by the tables as $P/\sqrt Q$ and put $U=P^2/Q$. Any optimizer must have $T^2\le U$. By the [continuous lower bound and deviation identity](../01-bounds/upper-bounds-and-equality.md), writing $\mu=T/5$ gives
 
-$$
+```math
 M/10\le \mu^2\le U/25,\qquad
 |x_i-\mu|^2\le \tfrac45\sum_j(x_j-\mu)^2
 \le \tfrac85\bigl(\tfrac25U-M\bigr)=:B .
-$$
+```
 
 The first deviation inequality uses the fact that the other four deviations sum to $-(x_i-\mu)$. Taking $\sqrt{M/10}-\sqrt B$ and $\sqrt U/5+\sqrt B$ as lower and upper bounds on the coordinates, respectively, gives the integers $L,H$ below such that $\sqrt L<x_i<\sqrt H$. Thus all five entries are positive, and the weights of edges with integral products range only from $L+1$ to $H-1$.
 
@@ -87,10 +87,10 @@ We generate candidates using only necessary conditions, allowing weight assignme
 
 The program represents the component with an odd cycle by $v/\sqrt D$. A separate edge adds two entries $\sqrt r$, and otherwise $r=0$. Write $s=\sum v_i$, so $T=s/\sqrt D+2\sqrt r$. Isolating the cross term gives
 
-$$
+```math
 u=P^2D-Q(s^2+4rD),\qquad
 T^2\le U\iff u\ge0\ \text{and}\ u^2\ge(4Qs)^2rD .
-$$
+```
 
 In the connected case, if $s^2-\sum v_i^2<2MD$ then even the sum of unrounded products is below $M$. For all remaining candidates we compute each edge weight by integer division and integer square roots. The program checks that every candidate with $T^2\le U$ and $\Phi\ge M$ has $T^2=U$, then multiplies each coordinate by $\sqrt Q$ and verifies that the numerator vectors and $\Phi$ agree exactly with the two tables. This proves minimality and completeness.
 
@@ -164,9 +164,9 @@ If $g_5(M)<g_5(M+1)$, all optimizers have $\Phi=M$. The remaining 45 targets are
 
 Write $M=2N$. Choose a positive integer $a\equiv N\pmod2$ and let $c=(N-3a)/2\ge0$. Four entries equal to $\sqrt a$ and one equal to $c/\sqrt a$ give $\Phi=M$ and
 
-$$
+```math
 T^2=5N+\frac{(N-5a)^2}{4a}.
-$$
+```
 
 For $N\ge14$ choose the integer $a$ of the same parity as $N$ nearest to $N/5$. Then $a\ge2$, $|N-5a|\le4$ and $c\ge0$, so $T^2<5N+5/2\le g_5(M+1)^2$. Substituting $N=1,\ldots,13$ individually, the same criterion covers every positive even target except $M=2,4,8,18$. The four exceptions are handled by exhaustive enumeration of demand graphs.
 
@@ -174,9 +174,9 @@ For $N\ge14$ choose the integer $a$ of the same parity as $N$ nearest to $N/5$. 
 
 Take the vector $(a,a,a,a+u,a+v)/\sqrt a$ and set $s=u+v$ and $k=\lfloor uv/a\rfloor$. Expansion edge by edge gives
 
-$$
+```math
 M=10a+4s+k,\qquad T^2-\tfrac52M=s^2/a-\tfrac52k.
-$$
+```
 
 For $4a\le s^2<5a$ choose integers $u,v$ as nearly equal as possible, requiring nonnegative entries, i.e. $a+u,a+v\ge0$. Then $uv=\lfloor s^2/4\rfloor$, so $a\le uv<2a$, $k=1$ and $T^2<\tfrac52(M+1)$.
 
@@ -252,7 +252,7 @@ Take $M=30$. In dimension six the unique optimizer consists of six copies of $\s
 
 ### Which table entries depend on enumeration?
 
-For $M=1,\ldots,29$ and $31,32$, enumerate all nonnegative integer demands of total $M$ on the fifteen edges of six vertices. Lower bounds from partitions reduce the $636\,660\,496\,020$ labeled weak compositions to $3\,720$ nonisomorphic graphs requiring solution. For graphs attaining the bound, verification uses exact vectors of radicals and nonnegative multipliers. For the others, dual lower bounds and logarithmic computations with error bounds prove that their minima strictly exceed the candidate. Different demand graphs can give the same sorted vector, so remove duplicates before counting.
+For $M=1,\ldots,29$ and $31,32$, enumerate all nonnegative integer demands of total $M$ on the fifteen edges of six vertices. Lower bounds from partitions reduce the $`636\,660\,496\,020`$ labeled weak compositions to $`3\,720`$ nonisomorphic graphs requiring solution. For graphs attaining the bound, verification uses exact vectors of radicals and nonnegative multipliers. For the others, dual lower bounds and logarithmic computations with error bounds prove that their minima strictly exceed the candidate. Different demand graphs can give the same sorted vector, so remove duplicates before counting.
 
 Results for targets 30 and 33 can be recovered from all optimizers for smaller targets. Among the five optimizers at $M=28$, three have $\Phi=28$, one has $\Phi=29$ and one has $\Phi=30$. The last vector consists of six copies of $\sqrt2$. Hence $g_6(30)^2=72$ and the vector attaining equality is unique. At $M=32$ four optimizers have $\Phi=32$, including $(0,1,2,2,2,2)$. The fifth optimizer $(1,1,1,2,2,2)$ satisfies $\Phi=33$, hence $g_6(32)=g_6(33)=9$, and it is the unique optimizer at 33.
 
@@ -276,9 +276,9 @@ The average internal weight over all triples is $M_a/5=3a-1$. Suppose every trip
 
 Some triple therefore has internal weight at least $3a$. By the continuous three-dimensional bound its coordinate sum satisfies $A\ge3\sqrt a$. The weight across the cut to the remaining triple is $9a-3$, so
 
-$$
+```math
 T\ge A+\frac{9a-3}{A}\ge3\sqrt a+\frac{9a-3}{3\sqrt a}=T_a .
-$$
+```
 
 This proves $g_6(M_a)=T_a$. The last two rows give vectors with $T=T_a$ satisfying $\Phi=M_a-1$ and $\Phi=M_a-2$, respectively. Equality of the three adjacent minimum sums for general $a$ still requires excluding $g_6(M_a-2)<T_a$.
 
@@ -297,9 +297,9 @@ For minimality and completeness it suffices to prove that every six-tuple satisf
 
 Split the six coordinates into triples of sums $A,B$. A given edge crosses a uniformly random balanced cut with probability $3/5$, so for some cut the nine crossing edges have total weight at least $\lceil34\cdot3/5\rceil=21$. On the other hand,
 
-$$
+```math
 21\le AB\le T^2/4\le169/8=21+1/8.
-$$
+```
 
 Thus the cut weight is exactly 21 and the nine products have total fractional part at most $1/8$. From $A+B\le13/\sqrt2$ and $AB\ge21$ both $A,B$ belong to $[3\sqrt2,7/\sqrt2]$.
 
@@ -307,9 +307,9 @@ Thus the cut weight is exactly 21 and the nine products have total fractional pa
 
 First we show that every pairwise product is below 8. Write $V=\sum_i(x_i-T/6)^2$. Since the sum of unrounded products is at least 34,
 
-$$
+```math
 V\le 5T^2/6-68\le29/12.
-$$
+```
 
 For any two entries let $z$ be the sum of their deviations. The other four deviations sum to $-z$, so $V\ge z^2/2+z^2/4$. The two entries sum to at most $13/(3\sqrt2)+\sqrt{29}/3<5$ and have product at most $25/4<8$.
 
@@ -319,9 +319,9 @@ The integer matrix has no zero row. Otherwise $x_i B\le1/8$ for that row and thu
 
 Hence the matrix has rank 1 and all its entries are positive. Divide a row by its greatest common divisor to obtain a primitive positive integer triple $b$. Every row is a positive integer multiple of this triple, since the denominator of a reduced rational multiplier giving integral entries must divide the greatest common divisor of all three entries. Thus the matrix has entries $a_i b_j$ and
 
-$$
+```math
 \left(\sum_i a_i\right)\left(\sum_j b_j\right)=21.
-$$
+```
 
 Both factors are at least 3, so they must be 3 and 7. Interchanging sides if needed, take $a=(1,1,1)$ and $b_1+b_2+b_3=7$.
 
@@ -331,15 +331,15 @@ Set $t=\min_i x_i$. Since $y_j\ge b_j/t$ gives $B\ge7/t$, we have $t\ge\sqrt2$. 
 
 If every pair satisfied $y_jy_h<b_jb_h/2$, each floor would be at most $(b_jb_h-1)/2$. Among partitions of 7 into three positive integers, $\sum_{j<h}b_jb_h$ has maximum 16 at $(2,2,3)$. The internal weight would be at most $(16-3)/2<7$, a contradiction. Thus at least one pair satisfies
 
-$$
+```math
 y_j/b_j+y_h/b_h\ge2\sqrt{\frac{y_jy_h}{b_jb_h}}\ge\sqrt2 .
-$$
+```
 
 Every term $y_i/b_i-1/t$ is nonnegative and $b_i\ge1$. Including the excess of this pair in $B$ gives $B\ge7/t+\sqrt2-2/t$. Hence
 
-$$
+```math
 T\ge 3t+5/t+\sqrt2\ge13/\sqrt2 .
-$$
+```
 
 The last expression increases strictly for $t\ge\sqrt2$. Equality requires $t=\sqrt2$, every $x_i=\sqrt2$ and every $y_j=b_j/\sqrt2$. The only partitions of 7 into three positive integers are $(1,1,5),(1,2,4),(1,3,3),(2,2,3)$. The corresponding internal weights are 4, 7, 6 and 8, respectively. Only the second and fourth satisfy $\Phi\ge34$, giving precisely the two rows above.
 
@@ -372,9 +372,9 @@ The previous deviation calculation gives $V\le5T^2/6-72\le77/24$. Any two entrie
 
 In each table all edges within the first triple have weight at least 4. Thus each pair of coordinates there sums to at least 4, and adding gives $B\ge6$ for the sum of the first three entries. The cut weight to the other triple is 21, so
 
-$$
+```math
 T\ge B+\frac{21}{B}\ge6+\frac{21}6=\frac{19}2.
-$$
+```
 
 The function on the right is strictly increasing for $B\ge6$. Equality requires the first three entries all to be 2 and the nine crossing products all to be integral. Thus the last three entries equal the corresponding crossing weights divided by 2, giving row by row the three solutions above. Each satisfies $\Phi=36$, so the exact and total optimizer counts both equal 3.
 
@@ -382,9 +382,9 @@ The function on the right is strictly increasing for $B\ge6$. Equality requires 
 
 In dimension seven, if $M$ is sufficiently large and has residue 0 or 1 modulo 3, then $g_7(M)<g_7(M+1)$. Residue 2 behaves differently. For every positive integer $m$ we have
 
-$$
+```math
 g_7(21m-1)=g_7(21m)=7\sqrt m.
-$$
+```
 
 Seven copies of $\sqrt m$ give $\Phi=21m$. Replace two entries by $(m-h)/\sqrt m,(m+h)/\sqrt m$ with $h$ a positive integer and $h^2\le m$. Then $\Phi=21m-1$. These are all the exact optimizers at $21m-1$, numbering $\lfloor\sqrt m\rfloor$. Including the equal-coordinate vector adds 1 to the total optimizer count. For example, $g_7(83)=g_7(84)=14$, with exact counts 2 and 1 and total counts 3 and 1, respectively.
 

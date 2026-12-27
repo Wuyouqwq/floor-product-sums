@@ -1,9 +1,9 @@
 # Strict increase of the counts with the deficit on the $1/\sqrt7$ lattice
 
 **Theorem.** Let $g(M)=p/\sqrt7$, $j=p\bmod7$ and $h=H_7(p)-M$. For $j=0,\ldots,6$ the seven residue columns given by the [counting formula within a plateau](../../02-counts-and-inverse-questions/recurring-counts.md) are all strictly increasing. More precisely,
-$$
+```math
 A_{7,j}(h+1)>A_{7,j}(h)\qquad (h\ge L_j).
-$$
+```
 
 | Numerator residue $j$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,7 +11,7 @@ $$
 | Minimum one-step increase | 6 | 6 | 9 | 10 | 11 | 3 | 9 |
 | All left endpoints $h$ attaining the minimum | $-2$ | 0 | 0 | 0 | 0, 1 | 2 | 0 |
 
-**The smallest increment across the seven columns is 3.** For example, [$M=6\,862\,098$](../../../reader.html#score/6862098) and $M-1=6\,862\,097$ both have minimum sum $9805/\sqrt7$. Here $j=5$ and the reference value is $H_7(p)=6\,862\,100$. As $h$ increases from 2 to 3, the number of exact optimizers increases from 59 to 62. The right endpoint of the plateau is 6,862,101, so the initial target $M$ lies at distance $h-L_5=3$ from it.
+**The smallest increment across the seven columns is 3.** For example, [M = 6,862,098](../../../reader.html#score/6862098) and $`M-1=6\,862\,097`$ both have minimum sum $9805/\sqrt7$. Here $j=5$ and the reference value is $`H_7(p)=6\,862\,100`$. As $h$ increases from 2 to 3, the number of exact optimizers increases from 59 to 62. The right endpoint of the plateau is 6,862,101, so the initial target $M$ lies at distance $h-L_5=3$ from it.
 
 To apply this result to counts of exact optimizers we require $g(M)=g(M-1)=p/\sqrt7$, in which case $N(M-1)>N(M)$. The existence proof for the counting formula within a plateau ensures that every fixed finite initial segment of each column occurs on infinitely many plateaus.
 
@@ -20,148 +20,148 @@ Counts on a single multiplicity level can decrease. We also prove the following 
 ## 1. Notation and outline of the proof
 
 Let $m_i$ count the numerators of residue $i$ for $1\le i\le6$. Write
-$$
+```math
 H_{ik}=ik\bmod7,\quad b_i=i(7-i)+H_{ii},\quad
 j=\sum i m_i\bmod7,\qquad
 s(m)=\frac{m^{\mathsf T}Hm-b\cdot m+j(7-j)}{14}.
-$$
+```
 Note that $b=(7,14,14,14,14,7)$. For each $j$ we sum only over the corresponding vectors $m$. Throughout, $n=h+1$ is the deficit at the right endpoint of an adjacent comparison. Write
-$$
+```math
 g_r(t)=7\binom t2+rt,\qquad
 S_{r,k}=[z^k]\prod_{t\ge0}(1-zq^{g_r(t)})^{-1}\quad(1\le r\le6),
 \qquad E=\prod_{t=2}^8(1-q^{g_0(t)})^{-1}.
-$$
+```
 The series $S_{r,k}$ allows at most $k$ positive weights, with zeros filling unused slots. After omitting numerator 7, we temporarily allow only the seven types of parts with numerator divisible by 7 in $E$. The contribution of this level to the difference is
-$$
+```math
 D_m(n-s(m)),\qquad D_m(v)=[q^v]\,(1-q)E
 \prod_{i=1}^6 S_{i,m_i}.
 \tag{1}
-$$
+```
 Coefficients at negative indices are zero. Here $n$ is the right endpoint for the entire column, and $v=n-s(m)$ is the remaining deficit after subtracting the baseline deficit of one level. **The proof must control both indices.** Sections 2 and 3 fix the multiplicities and bound the increment on one level when $v$ is large. Section 4 divides the range of $n$ into intervals, sums positive and negative contributions, and restores all parts with numerator divisible by 7. Section 5 proves the starting thresholds needed for the single-class estimate. The computational appendix gives the two finite checks used in Section 4 for $n\le2000$.
 
 ## 2. Retaining a single nonzero residue
 
 Write $D_{r,k}=(1-q)E S_{r,k}$ and denote its coefficients by $D_{r,k}(v)$. When discussing a single residue class we omit $r$ and write $D_k(v)$, where $k$ is an integer. Let $F(v)=5\cdot10^6(v/3000)^8$. We prove in this section that for every $r$ and $k\ge10$,
-$$
+```math
 D_{r,k}(v)\ge-300,\qquad
 D_{r,k}(v)\ge0\ (v\ge600),\qquad
 D_{r,k}(v)\ge F(v)\ (v\ge3000).
 \tag{2}
-$$
+```
 For the first 3000 terms it suffices to compute directly through $k=\lfloor2999/r\rfloor$. Each positive weight is at least $r$, so further slots merely add zeros.
 
 Let
-$$
+```math
 B_i(v)=\max\bigl(0,\max_{0\le u\le v}(-D_i(u))\bigr),
 \quad G(v)=D_{10}(v)-\sum_{i<10}B_i(v).
-$$
+```
 Section 5 proves the following three bounds.
-$$
+```math
 G(v)\ge-160000,\quad G(v)\ge16 F(v)\ (v\ge3000),\quad
 \sum_{i<10} B_i(v)\le F(v)/10\quad(r=1,\ v\ge20000).
 \tag{3}
-$$
+```
 Taking the logarithmic derivative of the partition generating function with respect to $z$ gives
-$$
+```math
 k D_k=\sum_{t\ge0}\sum_{i=0}^{k-1}q^{(k-i)g_r(t)}D_i.
-$$
+```
 For $v\ge3000$ we induct on $k$. Equation (3) already gives the case $k=10$. For $k>10$ the contribution from $t=0$ is at least $16F(v)+(k-11)F(v)$. For each $t>0$ the terms $i=0,\ldots,10$ together contribute at least $G(v-(k-10)g_r(t))$, with negative indices interpreted as zero. Terms with $i>10$ can be negative only at remaining indices from 0 to 599. There are at most 600 of them, each at least $-300$. Since $g_r(t)\ge t^2$, the total loss is at most
-$$
+```math
 (160000+600\cdot300)\sqrt v<5F(v).
-$$
+```
 This proves (2).
 
 ## 3. Combining arbitrarily many residue classes
 
 Let $S$ be the product of all factors in (1) except $D_{r,m_r}$. We need a single bound valid for all other multiplicities. Set
-$$
+```math
 p_r(a)=\sum_{g\mid a}g
-$$
+```
 Here $g$ runs over all positive weights from the other five residue classes and $g_0(t),t\ge9$, restricted to divisors of $a$. This choice of $p_r$ covers both versions of $S$. We may restore just the five residue classes or also restore every unused part with numerator divisible by 7. In the first case the extra weights only relax the upper bound. All weights are distinct. For fixed $t$ adjacent residues give weights differing by $t$, and the minimum in the next group exceeds the maximum in the current one. Write $S(u)=[q^u]S$. Then
-$$
+```math
 u S(u)\le\sum_{a=1}^u p_r(a) S(u-a).
 \tag{4}
-$$
+```
 This counts each tuple of partitions with weights given by its parts. Count $g$ once whenever weight $g$ occurs at least $l$ times. For each $l\ge1$ delete $l$ such parts. The resulting multiplicities still satisfy the same upper bounds, and the deleted parts can be restored uniquely. Summing gives (4).
 
 Given a coefficient lower bound $f(v)$, we seek an estimate of $\sum_v f(v)S(n-v)$ valid for every $n\ge L$. Process the indices in increasing order from $a=0$. Whenever $f(a)<0$ require $a<L$ and set
-$$
+```math
 c_a=\frac{\lceil10^6(-f(a))/(L-a)\rceil}{10^6},
 \qquad
 f(w)\leftarrow f(w)-c_a p_r(w-a)\quad(w>a),
 \qquad f(a)\leftarrow0.
 \tag{5}
-$$
+```
 Each operation can only decrease the convolution, because in (4) we have $u=n-a\ge L-a$. Thus if the resulting coefficients are all nonnegative, the original convolution is at least the sum of all retained terms. Write $C=\sum c_a$. Since $p_r(a)\le a(1+\log a)$, for $w\ge3000$ the total deduction over all operations is at most $10Cw^2/3000$.
 
 For $0\le v<3000$ take the pointwise minimum in (2) over all $k\ge10$, and for $v\ge3000$ take $F(v)$. With $L=2000$ the program checks that all negative terms in the initial range are eliminated before $L$, that $C\le40$, and that at least 22000 remains for $L\le v<3000$. The tail also satisfies
-$$
+```math
 F(v)-400v^2/3000\ge22000 .
-$$
+```
 Consequently, whenever $m_r\ge10$ and $v=n-s(m)\ge2000$, keeping only the term with $S(0)=1$ in the convolution gives a difference of at least 22000 on that level. This remains true after restoring all parts with numerator divisible by 7. For levels with $v<2000$, Section 4 need only control the negative contributions in the truncated formula (1).
 
 ### Combining several levels of residue 1
 
 First consider the levels with all $m_i<10$. Fix $m_2,\ldots,m_6<10$. Given $j$ let $a\in[0,6]$ be the prescribed residue of $m_1$, and put $u=\sum_{i=2}^6 i m_i\le180$. Take the baseline deficit $s_0=s(a,m_2,\ldots,m_6)$. Then for $m_1=a+7t$,
-$$
+```math
 s(m)=s_0+\delta_t,\qquad \delta_t=t(a+u)+7\binom t2 .
-$$
+```
 Combine all levels with $m_1<10$ and half of the corresponding level with $10\le m_1\le16$. Temporarily multiply the sum by 2 to obtain the following single-class series.
-$$
+```math
 \sum_{\substack{k=a+7t\\0\le k\le16}}
 (1+[k<10])\,q^{\delta_t}D_{1,k}(q).
 \tag{6}
-$$
+```
 Every shift lies in $[0,380]$.
 
 For $0\le w<3000$ take the pointwise minimum in (6) over all choices of $a,u$. For $3000\le w<20500$ use the lower bound
-$$
+```math
 \min_{\substack{10\le k\le16\\w-380\le v\le w}}D_{1,k}(v)-2\sum_{i<10} B_i(w).
-$$
+```
 For larger indices (2) and (3) give the lower bound $F(w-380)-F(w)/5\ge F(w)/2$. Apply (5) to this sequence of lower bounds with $L=7000$. In the first 20500 terms the program verifies $C<2500$ and a remaining contribution of at least $w^3/3$ from 7000 onward. At larger indices $F(w)/2-25000w^2/3000>w^3/3$. Thus we can retain a strictly positive term whenever $n-s_0\ge7000$.
 
 ## 4. From finite-range lower bounds to the global theorem
 
 In this section $M=\sum_i m_i$ denotes the total number of numerators of nonzero residue, independently of the target in the original problem. Since $H_{ij}\ge1$ and $b_i\le14$, we have $14s(m)\ge M^2-14M$. Thus the number of vectors with $s(m)\le n$ is at most
-$$
+```math
 B_*(n)=\binom{6+\lfloor7+\sqrt{49+14n}\rfloor}{6}.
-$$
+```
 We treat vectors with at least one $m_i\ge10$ separately from vectors with every $m_i\le9$.
 
 ### At least one residue class has multiplicity at least 10
 
 For any such vector and any remaining deficit $v$ we have
-$$
+```math
 D_m(v)\ge-2000.
 \tag{7}
-$$
+```
 Section 3 covers $v\ge2000$. For $0\le v<2000$ choose any $m_r\ge10$. Take each of $m_r=10,\ldots,16$ as a separate group, then use one group for $17\le m_r\le22$ and one for $m_r\ge23$. In each group first take the pointwise minimum of the single-class differences. Add the other five classes one at a time in increasing order of residue. If the preceding lower bound is $f$ and the new class $i$ has allowed multiplicity interval $J$, then
-$$
+```math
 f_{\mathrm{new}}(v)=\min_{k\in J}\sum_{a=0}^v f(v-a)[q^a]S_{i,k}
-$$
-is still a lower bound, since the multiplying series have nonnegative coefficients. Split $J$ into $\{0\},\{1\},[2,3],[4,7],[8,\infty)$ and continue separately for each interval. For the last class we may compare all multiplicities directly. Each multiplicity need only run through $\lfloor1999/i\rfloor$. The program checks (7) index by index, ending a branch early whenever an intermediate lower bound is everywhere nonnegative.
+```
+is still a lower bound, since the multiplying series have nonnegative coefficients. Split $J$ into $`\{0\},\{1\},[2,3],[4,7],[8,\infty)`$ and continue separately for each interval. For the last class we may compare all multiplicities directly. Each multiplicity need only run through $\lfloor1999/i\rfloor$. The program checks (7) index by index, ending a branch early whenever an intermediate lower bound is everywhere nonnegative.
 
 ### Right endpoints up to 2000
 
-The computational appendix first checks all differences for $L_j<n\le300$. They are strictly positive in every column, with minima and locations as in the opening table. For $301\le n\le2000$ the appendix uses the congruence condition to give an upper bound $B(n)$ on the number of vectors in a single column satisfying $s(m)\le n$. It verifies that levels with all six multiplicities at most 9 contribute more than $8000B(n)$ in total. By (7) the remaining levels can offset at most $2000B(n)$, so each column still has a positive increment exceeding $6000B(n)$. The coarser bound $B_*(n)$ above suffices for the next two ranges.
+The computational appendix first checks all differences for $L_j<n\le300$. They are strictly positive in every column, with minima and locations as in the opening table. For $301\le n\le2000$ the appendix uses the congruence condition to give an upper bound $B(n)$ on the number of vectors in a single column satisfying $s(m)\le n$. It verifies that levels with all six multiplicities at most 9 contribute more than $8000B(n)$ in total. By (7) the remaining levels can offset at most $2000B(n)$, so each column still has a positive increment exceeding $6000B(n)$. The coarser bound $`B_*(n)`$ above suffices for the next two ranges.
 
 ### Right endpoints from 2001 to 8499
 
 When every $m_i\le9$, each row of the matrix $H$ sums to 21, so $s(m)\le(6\cdot21\cdot9^2+12)/14<730$. More precisely, $m^{\mathsf T}Hm\le189M$ and $b\cdot m\ge7M$, hence $s(m)\le(182\cdot54+12)/14<703$. Also $s(m)\ge-2$. It suffices to compute for $1280\le v\le8502$.
 
-In this range the program proves $D_m(v)\ge-10^{10}$ for every vector with all $m_i\le9$. Treat each value of $m_1$ separately and first take the pointwise minima above for the other multiplicities grouped into $\{0\},\{1\},[2,3],[4,9]$. If the resulting bound is insufficient, bisect the relevant interval, return to the preceding step and recompute. Large positive numbers may be capped at $2^{60}$ at any time. All updates use only addition, coefficient extraction and minima, so capping can only weaken the lower bound.
+In this range the program proves $D_m(v)\ge-10^{10}$ for every vector with all $m_i\le9$. Treat each value of $m_1$ separately and first take the pointwise minima above for the other multiplicities grouped into $`\{0\},\{1\},[2,3],[4,9]`$. If the resulting bound is insufficient, bisect the relevant interval, return to the preceding step and recompute. Large positive numbers may be capped at $2^{60}$ at any time. All updates use only addition, coefficient extraction and minima, so capping can only weaken the lower bound.
 
 On the other hand, for $m=(a,9,9,9,9,9)$ with $3\le a\le9$ a direct check gives $D_m(v)\ge7\cdot10^{17}$. These seven vectors lie one in each column. Combining this with (7), the total increment in each column is at least
-$$
+```math
 7\cdot10^{17}-10^6\cdot10^{10}-2000 B_*(8500)>10^{17}.
-$$
+```
 
 ### Right endpoints of at least 8500
 
-Now $B_*(n)\le(\sqrt{14n}+14)^6/720<5n^3$. At the end of Section 3 we have $s_0<703$, so $n-s_0\ge0.9n$ and this quantity is at least 7000. Given $j$, each choice of $m_2,\ldots,m_6\in[0,9]$ determines a unique $a$. Apply the convolution bound for (6) and divide out the factor of 2 introduced in summation. Each group contributes at least $(0.9n)^3/6$. All remaining levels satisfy (7), including those from which we already took half. Thus the total increment in each column is at least
-$$
+Now $`B_*(n)\le(\sqrt{14n}+14)^6/720<5n^3`$. At the end of Section 3 we have $`s_0<703`$, so $`n-s_0\ge0.9n`$ and this quantity is at least 7000. Given $`j`$, each choice of $`m_2,\ldots,m_6\in[0,9]`$ determines a unique $`a`$. Apply the convolution bound for (6) and divide out the factor of 2 introduced in summation. Each group contributes at least $`(0.9n)^3/6`$. All remaining levels satisfy (7), including those from which we already took half. Thus the total increment in each column is at least
+```math
 10^5(0.9n)^3/6-2000 B_*(n)>2000n^3 .
-$$
+```
 
 ### Restoring all parts with numerator divisible by 7
 
@@ -170,50 +170,50 @@ Set the coefficients before the first term of each column to zero. The first ter
 ## 5. An effective threshold for the single-class estimate
 
 We give the analytic part of (3). The program checks indices below $N=160000$ directly. Write
-$$
+```math
 f_p(x)=x_+^p/p!,\quad W=\prod_{t=2}^8g_0(t),\quad
 P=f_6+294f_5+3262(7/2)^2f_4.
-$$
-Multiplying every weight in the periodic estimate (4) for the [$1/\sqrt2$ lattice](root-2-last-drop.md) by $7/2$ gives, when $7\mid u$,
-$$
+```
+Multiplying every weight in the periodic estimate (4) for the [1/√2 lattice](root-2-last-drop.md) by $7/2$ gives, when $7\mid u$,
+```math
 |W[q^u]E-7P(u)|\le 7\cdot160000(7/2)^3 f_3(u+140).
-$$
+```
 The coefficients vanish elsewhere. Taking $\zeta=e^{2\pi i/7}$ and forming adjacent differences gives
-$$
+```math
 W[q^u]\,(1-q)E=\sum_{a=0}^6\zeta^{au}\{P(u)-\zeta^{-a}P(u-1)\}+\rho_u,
 \qquad |\rho_u|\le50000000 f_3(u+140).
-$$
+```
 At most one of two adjacent terms comes from a multiple of 7. Negative indices give zero.
 
-For $\lambda=(l_1,\ldots,l_s)\vdash m$ write $z_\lambda=\prod l_i\prod_j(\#\{i:l_i=j\})!$. Expanding the cycle type formula for $S_{r,m}$ amounts to summing the expression above for each $\lambda$ with weight $1/z_\lambda$ over $u=n-\sum l_i g_r(t_i)$, $t_i\ge0$.
+For $\lambda=(l_1,\ldots,l_s)\vdash m$ write $`z_\lambda=\prod l_i\prod_j(\#\{i:l_i=j\})!`$. Expanding the cycle type formula for $S_{r,m}$ amounts to summing the expression above for each $\lambda$ with weight $1/z_\lambda$ over $u=n-\sum l_i g_r(t_i)$, $t_i\ge0$.
 
 The main term for $a=0$ is at least $f_5(u-1)$. When $a\ne0$ each $7\nmid l_i$ gives a nontrivial factor $\zeta^{-arl_i t_i}$. In $f_p$ we may eliminate up to $p$ such coordinates, each introducing a factor of $5/2$. Specifically, choose $k\le p$ coordinates to eliminate. Write
 $f_p(x-\sum l_i g_r(t_i))$ as the $k$-fold integral of $f_{p-k}(x-\sum y_i)$ over $y_i\ge l_i g_r(t_i)$, where $f_0=[x>0]$. Interchanging summation and integration gives $k$ partial sums of geometric series, each of modulus at most $1/\sin(\pi/7)<5/2$. The absolute value is therefore at most $(5/2)^k f_p(x)$.
 
 Define
-$$
+```math
 I_{p,s}(x)=\frac{(\pi/14)^{s/2} x^{p+s/2}}{\Gamma(1+p+s/2)},\qquad
 U_{p,s}(x)=\sum_{k=0}^s\binom sk2^{s-k}I_{p,k}(x).
-$$
+```
 The former is the integral of $f_p(x-\frac72\sum y_i^2)$ over the nonnegative orthant. Since $g_r(t)\ge\frac72(t-1)^2$ for $t\ge1$, using twice the value at zero plus the integral in each coordinate gives the upper bound $U_{p,s}(x)$. When all $l_i=1$ we reverse the comparison using $g_r(t)\le\frac72(t+1)^2$ and take the integral over $[1,\infty)^s$ as a lower bound. Accounting for the $s$ omitted strips of width 1, the sum is at least $I_{p,s}(x)-sI_{p,s-1}(x)$.
 
 Therefore for $n\ge N$ the main term of $W D_m(n)$, even counting only the identity permutation, is at least
-$$
+```math
 L_m(n)=\frac{0.999 I_{5,m}(n)-mI_{5,m-1}(n)}{m!}\qquad(5\le m\le10),
-$$
+```
 Here we used $(1-1/n)^{5+m/2}\ge0.999$. For $0\le v\le n$ the error in $W D_m(v)$ is uniformly bounded by
-$$
+```math
 V_m(n)=\sum_{\lambda\vdash m}\frac1{z_\lambda}
 \left\{51000000 U_{3,s}(n)+
 12\sum_{p=4}^6 c_p(5/2)^{k_p} U_{p,s-k_p}(n)\right\},
-$$
-where $(c_4,c_5,c_6)=(40000,294,1)$ and $k_p=\min(p,\#\{i:7\nmid l_i\})$. Here $(1+140/n)^8<1.02$. The quantity $V_m$ also bounds $WB_m(n)$ because the main term is nonnegative.
+```
+where $(c_4,c_5,c_6)=(40000,294,1)$ and $`k_p=\min(p,\#\{i:7\nmid l_i\})`$. Here $(1+140/n)^8<1.02$. The quantity $V_m$ also bounds $WB_m(n)$ because the main term is nonnegative.
 
 At $N$ the program uses the rational bounds $\pi/14\in[11/50,9/40]$ and $1/\sqrt{14}\in[4/15,27/100]$ to verify
-$$
-V_m<L_m\ (5\le m\le10),\qquad L_{10}-\sum_{m=0}^{10}V_m>16WF,\qquad
-\sum_{m=0}^4 V_m<WF/20 .
-$$
+```math
+V_m \lt L_m\ (5\le m\le10),\qquad L_{10}-\sum_{m=0}^{10}V_m>16WF,\qquad
+\sum_{m=0}^4 V_m \lt WF/20 .
+```
 All three inequalities continue to hold for $n\ge N$. Divide each by the power corresponding to its leading positive term. The ratios of the other terms to that power are nonincreasing. The leading exponents are $5+m/2$ in the first inequality, 10 in the second and 8 in the third, as one checks by substituting the definition of $s-k_p$. This proves the first two bounds in (3). For the last bound, the negative parts for $5\le i<10$ can arise only below $N$. At $N-1$ the program has already checked that the sum of all prefix bounds on the negative parts is at most $F(N-1)/20$. Adding the third inequality gives the result.
 
 ## 6. Verification program
@@ -450,10 +450,10 @@ core()
 ### The two finite checks
 
 Use the single-level difference $D_m$ from (1) and bound each multiplicity by $K$. For the right endpoint $n=h+1$ write
-$$
+```math
 F_{j,K}(n)=\sum_{\substack{\sum a m_a\equiv j\bmod7\\0\le m_a\le K}}
 D_m(n-s(m)),
-$$
+```
 In $F_{j,\infty}$ we remove only the multiplicity restrictions $m_a\le K$. The product $E$ still has just seven factors.
 
 1. When $L_j<n\le300$, $F_{j,\infty}(n)$ is strictly positive. Taking the minimum in each column and converting all minimizing positions to left endpoints $h=n-1$ gives the opening table.
@@ -464,43 +464,43 @@ The second check counts only levels with all six multiplicities at most 9. Secti
 ### How the congruence condition reduces the counting bound
 
 The program function `s` expands the matrix expression of Section 1 into diagonal and cross terms,
-$$
+```math
 14s(m)=j(7-j)+\sum_{a=1}^6\{a(a-7)m_a+(a^2\bmod7)m_a(m_a-1)\}
- +2\sum_{a<c}(ac\bmod7)m_a m_c .
-$$
+ +2\sum_{a \lt c}(ac\bmod7)m_a m_c .
+```
 Write $r=\sum m_a$. Since $a(a-7)\ge-12$ and the nonzero residue of a product of two numerators is at least 1, we obtain
-$$
+```math
 14s(m)\ge r^2-13r.
-$$
+```
 Thus $s(m)\le n$ implies $r\le R(n)=\lfloor(13+\sqrt{169+56n})/2\rfloor$. This justifies the truncation for the first short table.
 
 Group complementary residues into three pairs and write $x=m_1+m_6$, $y=m_2+m_5$ and $z=m_3+m_4$. The quadratic terms within the three pairs are respectively
-$$
+```math
 x^2+10m_1m_6,\qquad 4y^2-2m_2m_5,\qquad 2z^2+6m_3m_4.
-$$
+```
 The middle term is at least $7y^2/2$. The minimum product residues between the three pairs are 2, 3 and 1 respectively, so
-$$
+```math
 28s(m)\ge 2x^2+7y^2+4z^2+8xy+12xz+4yz-14x-28y-28z.
-$$
+```
 For each fixed triple, first determine the individual multiplicities in the last two pairs. The residue condition then fixes $m_1\bmod7$. Hence there are at most $(\lfloor x/7\rfloor+1)(y+1)(z+1)$ possibilities. We may likewise leave either other pair to the end, since $2,4,6$ are all invertible modulo 7. Define $B(n)$ by summing the minimum of these three bounds over triples with $x+y+z\le R(n)$ for which the right side above is at most $28n$. For example, $B(300)=3963547$ and $B(2000)=718570496$.
 
 The program considers $x+y+z\le R(2000)$ in a single pass. For each triple it adds the counting bound at the first index allowed by the quadratic expression and then takes prefix sums. This also respects $x+y+z\le R(n)$ at every smaller index. Indeed, writing $r=x+y+z$ and subtracting $2r^2-26r$ from the right side above leaves
-$$
+```math
  y(5y-2)+2z(z-1)+4xy+8xz+12x\ge0.
-$$
+```
 Thus the quadratic constraint already implies the constraint on the total count.
 
 ### Reducing a sixfold sum to a few polynomial multiplications
 
 Let $X=(m_1,m_2,0,0,m_5,m_6)$ and $Y=(0,0,m_3,m_4,0,0)$. Apart from the column index, combining the two groups requires us to record just two quantities for $X$,
-$$
+```math
 u=m_1+m_2+m_5+m_6,\qquad t=3m_1+6m_2+m_5+4m_6.
-$$
+```
 since the first gives the total count and the second gives the sum of residues after multiplication by a numerator of residue 3. The corresponding sum after multiplication by a numerator of residue 4 is therefore $7u-t$. Let the total residues of $X,Y$ be $i,l$ and let $j=(i+l)\bmod7$. Then
-$$
+```math
 s(X+Y)-s(X)-s(Y)
 =\frac{2tm_3+2(7u-t)m_4+j(7-j)-i(7-i)-l(7-l)}{14}.
-$$
+```
 Thus we first sum the polynomials of $X$ by $(u,t,i)$. Next, for each $Y$, sum the appropriately shifted $X$ polynomials by $j$. Only one multiplication is then needed for each $Y,j$. To construct $X$ we precompute the products for the two pairs $(1,6)$ and $(2,5)$ separately. This avoids a long multiplication for each sextuple.
 
 The program multiplies the full generating function by $q^5$ before truncating, so zero-based array index $n+5$ corresponds to right endpoint $n$. By the counting formula within a plateau every vector has fixed weight at least $-2$. Combining two groups changes the fixed weight by an additional amount of at least $-1$, since the two subtracted terms in the numerator sum to at most 24 and the numerator is a multiple of 14. Adding 2 within $X$ and then 3 upon multiplication by $Y$ makes all shifts nonnegative. If the weight of any pair reaches $N+7$, even taking $-2$ for each other pair and subtracting 1 at both combinations cannot produce a contribution at $n\le N$.
@@ -509,7 +509,7 @@ The program multiplies the full generating function by $q^5$ before truncating, 
 
 First allow unrestricted repetitions of all positive weights for the six nonzero residues and sum the partition counts over the truncated range. This sum bounds every retained coefficient for any fixed multiplicity vector. An intermediate polynomial involves at most $(K+1)^6$ vectors, so multiplying by this factor gives a coefficient bound. The program uses the bound to select a whole number of bytes per coefficient, preventing carries between retained terms during packed multiplication. It incorporates $E$ and takes differences only after unpacking.
 
-The last two groups of assertions check the two claims above respectively. The short table uses array index $i=n+5$, so the minimizing positions are written as $i-6$. In the middle range the program prints the minimum of $F_{j,9}(n)-2000B(n)$ over $301\le n\le2000$ for each column. The smallest across the seven columns is $29\,321\,883\,029$.
+The last two groups of assertions check the two claims above respectively. The short table uses array index $i=n+5$, so the minimizing positions are written as $i-6$. In the middle range the program prints the minimum of $F_{j,9}(n)-2000B(n)$ over $301\le n\le2000$ for each column. The smallest across the seven columns is $`29\,321\,883\,029`$.
 
 ~~~python
 from math import isqrt

@@ -1,19 +1,19 @@
 # The largest decrease on the $1/\sqrt6$ lattice when both class multiplicities are at least 17
 
-**The count on a single level can drop sharply while the whole column remains nondecreasing.** The [main theorem for the $1/\sqrt6$ lattice](root-6-only-tie.md) sums the increments over all multiplicity levels in a column. Here we fix the multiplicity vector $m=(a,x,z,y,b)$, recording the numbers of numerators of residues $1,2,3,4,5$ modulo 6, respectively. We require at least 17 numerators of residue 3 and at least 17 of some even nonzero residue, that is,
-$$
+**The count on a single level can drop sharply while the whole column remains nondecreasing.** The [main theorem for the 1/√6 lattice](root-6-only-tie.md) sums the increments over all multiplicity levels in a column. Here we fix the multiplicity vector $m=(a,x,z,y,b)$, recording the numbers of numerators of residues $1,2,3,4,5$ modulo 6, respectively. We require at least 17 numerators of residue 3 and at least 17 of some even nonzero residue, that is,
+```math
 z\ge17,\qquad \max(x,y)\ge17.
-$$
+```
 Both $a,b$ and the multiplicity of the remaining even residue may be arbitrary nonnegative integers. Let
-$$
+```math
 g_r(t)=3t(t-1)+rt,\quad
 S_{r,k}=[u^k]\prod_{t\ge0}(1-uq^{g_r(t)})^{-1},\quad
 E_T=\prod_{t=2}^{T}(1-q^{3t(t-1)})^{-1}.
-$$
+```
 Since $g_r(0)=0$, $S_{r,k}$ counts unordered sums of at most $k$ positive weights. Set
-$$
+```math
 D_{T,m}(v)=[q^v]\,(1-q)E_T\prod_{r=1}^5 S_{r,m_r}.
-$$
+```
 
 Write $n=h+1$ for the total deficit at the right endpoint of an adjacent comparison. Subtracting [the baseline deficit of this level](root-6-only-tie.md#how-the-proofs-cover-the-entire-table) gives $v=n-s(m)$, so the formula above compares the counts on this level as the remaining deficit goes from $v-1$ to $v$. For $T=8$ we use only seven types of parts with numerator divisible by 6, as required in Section 2 of the main theorem. Taking $T=\infty$ restores all such parts and gives the largest decrease for the full multiplicity level.
 
@@ -21,51 +21,51 @@ Write $n=h+1$ for the total deficit at the right endpoint of an adjacent compari
 
 | $T$ | Exact minimum | Last possible $v$ with a negative value | $L$ | Lower bound for $v\ge L$ |
 |---|---:|---:|---:|---:|
-| 8 | $-503\,783\,786$ | 637 | 638 | $27v^{10}/10^{24}$ |
-| $\infty$ | $-521\,292\,457$ | 649 | 650 | $13v^{10}/10^{24}$ |
+| 8 | $`-503\,783\,786`$ | 637 | 638 | $27v^{10}/10^{24}$ |
+| $\infty$ | $`-521\,292\,457`$ | 649 | 650 | $13v^{10}/10^{24}$ |
 
 Both minima are attained at $m=(0,267,18,133,0)$ and $v=535$. With just seven types of parts with numerator divisible by 6, the partition count on this level falls from 465,909,834,936 to 465,406,051,150. With all such parts restored it falls from 467,288,214,732 to 466,766,922,275. Both adjacent counts increase, as does the size of the drop.
 
 The last negative value in each row is attained with $m=(0,0,18,18,0)$, giving $-8634,-187807$ respectively. For the total negative mass we have
-$$
+```math
 \sum_{v\ge0}\max_m(-D_{T,m}(v))_+
 \le
 \begin{cases}
-32\,482\,239\,600 & T=8,\\
+32\,482\,239\,600 & T=8,\\[0pt]
 33\,797\,086\,327 & T=\infty.
 \end{cases}
-$$
+```
 
 ## 1. Nonnegativity at large indices
 
 Take $r=2$ or 4. First retain only the two classes $r,3$, both with multiplicity at least 17. For $v<800$ let $f_r(v)$ be the pointwise minimum of
-$$
+```math
 [q^v]\,(1-q)E_8 S_{r,i}S_{3,k},\qquad i,k\ge17
-$$
+```
 over the allowed multiplicities. By the paired estimate in Section 1 of [Lower bounds for differences with one class, paired classes, and shifts on the lattice with denominator six](root-6-shifted-differences.md), for $v\ge800$ we can use $f_r(v)=\lfloor v^{10}/(5\cdot10^{21})\rfloor$ as a lower bound.
 
 Multiply the factors for the other three classes by the tail of parts with numerator divisible by 6 appropriate to $T$. Denote the product by $S(q)$ and its coefficients by $S(u)$. Take the set of weights
-$$
+```math
 \mathcal G=\{g_i(t):i=1,5,6-r,\ t\ge1\}\ \cup\ \{g_0(t):t\ge9\},
 \qquad p(d)=\sum_{\substack{w\in\mathcal G\\w\mid d}}w.
-$$
+```
 These weights are distinct. For fixed $t$ they increase with the residue, and $g_5(t)<g_0(t+1)$. Weighting each positive part by its weight and deleting $l\ge1$ identical copies gives
-$$
+```math
 u S(u)\le\sum_{d=1}^{u}p(d) S(u-d).
-$$
+```
 Indeed, a part of multiplicity $k$ is counted once for each $l=1,\ldots,k$. Deleting copies respects every multiplicity limit, and specifying the weight and the number deleted allows unique reconstruction. When $T=8$ the extra tail of parts with numerator divisible by 6 in $\mathcal G$ only relaxes the upper bound.
 
 Fix $v\ge1300$. Process $f_r(0), f_r(1),\ldots$ in order. At a negative term $f_r(i)$ verify that $i<1300$ and take
-$$
+```math
 c_i=\left\lceil\frac{-f_r(i)}{1300-i}\right\rceil .
-$$
+```
 Replace that term by 0 and subtract $c_i p(w-i)$ at every $w>i$. Since $v-i\ge1300-i$, the weighted inequality above shows that this can only decrease the convolution $\sum_i f_r(i)S(v-i)$.
 
 Checking through 4000 gives $C=\sum_i c_i$ equal to $90035,356945$ for the two orderings respectively. All negative terms are eliminated before 1300, and at least $195w^{10}/10^{24}$ remains for $1300\le w\le4000$. If $w>4000$ then $p(w-i)\le w(1+\log w)\le10w^2/4000$, so even after all deductions we have
-$$
+```math
 \left\lfloor\frac{w^{10}}{5\cdot10^{21}}\right\rfloor
 -357000\frac{10w^2}{4000}\ \ge\ \frac{195w^{10}}{10^{24}} .
-$$
+```
 To see this, allow a rounding loss of 1, divide by $w^2$ and substitute $w=4000$. Keeping just the term with $S(0)=1$ in the convolution proves the claim for the upper range.
 
 ## 2. Six cases on the finite range

@@ -1,6 +1,6 @@
 # Can there be 54 exact optimizers with at most two distinct positive values?
 
-**Yes. The first example is [$M=1\,360\,159\,208\,100$](../../reader.html#score/1360159208100), with minimum sum 1,649,340.** Each of these 54 optimizers has exactly two distinct positive values. Of the 50 integral solutions, 22 have least positive value 1 and 28 have least positive value 2. In the other four solutions the two values are 2 and a nonintegral half-integer.
+**Yes. The first example is [M = 1,360,159,208,100](../../reader.html#score/1360159208100), with minimum sum 1,649,340.** Each of these 54 optimizers has exactly two distinct positive values. Of the 50 integral solutions, 22 have least positive value 1 and 28 have least positive value 2. In the other four solutions the two values are 2 and a nonintegral half-integer.
 
 First minimize the sum subject to $\Phi(x)\ge M$ over all finite-dimensional nonnegative real vectors, obtaining $g(M)$. Let $N$ count the exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, and let $K_r$ count those with at most $r$ distinct positive values. Ignore permutations and zeros. The table compares the first target giving 54 under each counting rule.
 
@@ -14,7 +14,7 @@ More generally, $N=13$ occurs only once, whereas **every fixed nonnegative integ
 
 ## Why does $K_2=58$ occur before $K_2=54$?
 
-Over $1\le M\le10^6$ the count $K_2$ takes every value from 0 through 16, skips 17 and 18, and attains 19 only at [$M=403\,920$](../../reader.html#score/403920). Extending the range to $M\le10^{12}$ reveals another gap. Both 53 and 58 occur, but none of the four integers between them do.
+Over $1\le M\le10^6$ the count $K_2$ takes every value from 0 through 16, skips 17 and 18, and attains 19 only at [M = 403,920](../../reader.html#score/403920). Extending the range to $M\le10^{12}$ reveals another gap. Both 53 and 58 occur, but none of the four integers between them do.
 
 The table lists all values $K_2\ge49$ attained from target 1 through the first occurrence of $K_2=54$. Each count is the sum of two divisibility counts and a small number of half-integral solutions with nonintegral entries. All three terms can fluctuate with $M$.
 
@@ -30,47 +30,47 @@ The table lists all values $K_2\ge49$ attained from target 1 through the first o
 
 ## Counting the 54 solutions in the first example by hand
 
-Put $k=1\,649\,340$ and $M=1\,360\,159\,208\,100$. By the [unified formula](../01-minimum-sum/minimum-sum-formula.md) the plateau with $g(M)=k$ runs from $1\,360\,159\,142\,899$ to $1\,360\,160\,393\,130$. Set
-$$
+Put $`k=1\,649\,340`$ and $`M=1\,360\,159\,208\,100`$. By the [unified formula](../01-minimum-sum/minimum-sum-formula.md) the plateau with $g(M)=k$ runs from $`1\,360\,159\,142\,899`$ to $`1\,360\,160\,393\,130`$. Set
+```math
 h=\binom k2-M=1\,185\,030,\qquad L=2h-k=720\,720 .
-$$
+```
 
 Using only 1 and 2 would require $h$ twos, but $2h>k$. If all entries were integers at least 3, the loss would be at least $k>h$. Thus an integral solution must contain 1 or 2. By the [criterion for at most two distinct positive values](../04-structure/minimum-number-of-distinct-values.md), every half-integral solution with nonintegral entries under the present restrictions must contain 2. These three classes are disjoint.
 
 **1. Using 1 and $b$.** Merging $b$ ones into a single entry $b$ incurs a loss of $\binom b2$. Thus we need $h/\binom b2$ copies of $b$. Exactly 22 values $b\ge3$ satisfy the divisibility condition.
-$$
+```math
 \begin{gathered}
-3,4,5,6,7,10,11,12,15,19,20,\\
+3,4,5,6,7,10,11,12,15,19,20,\\[0pt]
 21,22,28,36,45,55,77,133,190,210,1540.
 \end{gathered}
-$$
-The largest corresponds to $1\,185\,030=\binom{1540}2$. Taking **one 1540 and all other entries equal to 1** gives exactly $\Phi=M$. This solution also has the fewest exceptional entries among the 54.
+```
+The largest corresponds to $`1\,185\,030=\binom{1540}2`$. Taking **one 1540 and all other entries equal to 1** gives exactly $\Phi=M$. This solution also has the fewest exceptional entries among the 54.
 
 **2. Using 2 and an integer $b\ge3$.** With $u$ twos and $v$ copies of $b$ we have $2u+bv=k$ and $u+\binom b2v=h$. Eliminating $u$ gives $b(b-2)v=2h-k=L$. There are 28 values satisfying the divisibility condition.
-$$
+```math
 \begin{gathered}
-3,4,5,6,7,8,9,10,11,12,13,14,15,20,\\
+3,4,5,6,7,8,9,10,11,12,13,14,15,20,\\[0pt]
 22,24,26,28,30,35,42,44,65,72,90,132,156,182.
 \end{gathered}
-$$
+```
 
 **3. Using 2 and a nonintegral half-integer $a+1/2$.** The latter must have even multiplicity, say $2v$. We require
-$$
+```math
  L=v(v-2)+2va(a-1),\qquad
  (v,a)=(72,71),(198,42),(440,25),(728,12).
-$$
+```
 Enumerate only positive divisors $v\mid L$ with $v\le1+\sqrt{1+L}$ and check whether $(L/v-v+2)/2$ has the form $a(a-1)$. For example, the first solution has 144 copies of $71.5$ and 819,522 twos to complete the sum. Omitting this class would give only 50 solutions.
 
 ## Excluding every smaller target
 
-Put $K=1\,649\,340$. By monotonicity of $g$, all targets up to and including the first example satisfy $g(M)\le K$.
+Put $`K=1\,649\,340`$. By monotonicity of $g$, all targets up to and including the first example satisfy $g(M)\le K$.
 
-1. The [small table for $M\le381$](../../04-computations/exact-results-through-381.md) shows that the maximum of $N$ is just 29, attained at $M=158$. Beyond this range, for positive offsets or mixed radicals the [list of all optimizers at right endpoints](../proofs/01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md) suffices. There are at most six.
+1. The [small table for M ≤ 381](../../04-computations/exact-results-through-381.md) shows that the maximum of $N$ is just 29, attained at $M=158$. Beyond this range, for positive offsets or mixed radicals the [list of all optimizers at right endpoints](../proofs/01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md) suffices. There are at most six.
 2. For a minimum sum $p/\sqrt d$ with $d=2,3,5,6,7$ we have $h=H_d(p)-M\ge-2$. Also $M>H_d(p-1)$ gives $h\le\lfloor K/\sqrt d\rfloor+1$. Use the [criterion for at most two distinct positive values](../04-structure/minimum-number-of-distinct-values.md) to enumerate the multiplicity $v$ of the other numerator $b$. Temporarily ignoring whether the main numerator can complete the sum only enlarges the count. For the five denominators the respective upper bounds on the lattice counts are 30, 26, 28, 30 and 29. For $d=2$ there are at most two further solutions off the lattice, leaving the count below 49.
 3. For an integral minimum sum $k$ we have $0\le h\le k-2$. The count in the first class depends only on $h$. Precompute it as $A(h)$, omitting $b=2$ for now. The second and third classes depend only on $L$. For $L>0$ write their combined count as $B(L)$. Over $1\le h,L\le K$ the two maxima are 29 and 35. For $L\le0$ there is at most one additional solution using 1 and 2 and at most two with nonintegral half-integers outside the first class. For $h=0$ there is only the all-ones vector. None of these cases can reach 49.
 4. Hence only pairs of positive integers with $A(h)+B(L)\ge49$ need be considered. Recover $k=2h-L$ and $m=\binom k2-h$, then check $g(m)=k$. Each target has a unique minimum sum, so there is no double counting.
 
-Even when all divisibility conditions hold, another lattice may admit a feasible vector of smaller sum. The final check is therefore essential. The first occurrences of the two counts have the same $L$, namely 720,720, giving 32 solutions containing 2. The first occurrence of $K_2=58$ has $h=942\,480$ and admits 26 further solutions by triangular divisibility, whereas the first occurrence of $K_2=54$ admits only 22.
+Even when all divisibility conditions hold, another lattice may admit a feasible vector of smaller sum. The final check is therefore essential. The first occurrences of the two counts have the same $L$, namely 720,720, giving 32 solutions containing 2. The first occurrence of $K_2=58$ has $`h=942\,480`$ and admits 26 further solutions by triangular divisibility, whereas the first occurrence of $K_2=54$ admits only 22.
 
 ### Reproducing the first occurrence
 

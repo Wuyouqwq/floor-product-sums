@@ -2,7 +2,7 @@
 
 Given a positive integer target $M$, first find the minimum sum $g(M)$ subject to $\Phi(x)\ge M$ over vectors with any finite number of nonnegative real coordinates. Then count the exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$. Write $N(M)$ for their number up to permutation and insertion or deletion of zeros, and $\mu(r)$ for the number of targets satisfying $N(M)=r$. Call two counts adjacent if they are consecutive in the increasing list of distinct attainable counts.
 
-The targets [$M=1859$](../../reader.html#score/1859) and [$M=1984$](../../reader.html#score/1984) differ by 125 and their minimum sums differ by 2, yet each has 97 exact optimizers. Among **all positive integer targets**, only these two satisfy $N(M)=97$.
+The targets [M = 1859](../../reader.html#score/1859) and [M = 1984](../../reader.html#score/1984) differ by 125 and their minimum sums differ by 2, yet each has 97 exact optimizers. Among **all positive integer targets**, only these two satisfy $N(M)=97$.
 
 | $M$ | $k=g(M)$ | Reference value $\binom k2$ | $h=\binom k2-M$ | Integral solutions | Half-integral solutions with nonintegral entries | Total |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -21,20 +21,20 @@ So far we have proved only $\mu(97)\ge2$. Checking the 24 columns in the [invers
 
 Replace 32 by $h$ and take $k=2h$ and $k=2h-2$ in turn. Put $M=\binom k2-h$. If both choices of $k$ are the minimum sums for their respective targets and both are at least 12, the counts become
 
-$$
+```math
 \begin{array}{rcl}
-k=2h &\longrightarrow& P(h)+5,\\
+k=2h &\longrightarrow& P(h)+5,\\[0pt]
 k=2h-2&\longrightarrow& (P(h)-1)+6 .
 \end{array}
-$$
+```
 
-Both candidate targets still require verification. Another lattice may admit a feasible vector of smaller sum, and a third target may give the same count. For example, for [$N(M)=874$](../../reader.html#inverse/874) we have $P(60)+5=874$, with 6,843 and 7,080 forming the pair above. Yet $g(5194)=103$ with a deficit of 59 from the reference value, and still $N(5194)=874$.
+Both candidate targets still require verification. Another lattice may admit a feasible vector of smaller sum, and a third target may give the same count. For example, for [N(M) = 874](../../reader.html#inverse/874) we have $P(60)+5=874$, with 6,843 and 7,080 forming the pair above. Yet $g(5194)=103$ with a deficit of 59 from the reference value, and still $N(5194)=874$.
 
 Among $1\le h\le H$, as $H\to\infty$ the proportion of indices $h$ satisfying $\mu(P(h)+5)=2$ tends to approximately **22.20%**. Hence infinitely many counts occur exactly twice. More precisely, for every fixed $\epsilon>0$,
-$$
+```math
 \#\{1\le h\le H:\mu(P(h)+5)=2\}
 =(\sqrt2-1)(4-2\sqrt3)H+O_\epsilon(H^{7/9+\epsilon}).
-$$
+```
 The key is to [exclude repetitions from other minimum sums and other indices](../proofs/03-inverse-counts/counts-that-occur-twice.md). The proportion 22.20% is over indices $h$, with denominator $H$. Sampling distinct attainable counts instead changes the proportion.
 
 ## Inverse results for seven consecutive integers
@@ -52,9 +52,9 @@ Now consider $P(71)=1,722$. The count [1,722](../../reader.html#inverse/1722) al
 ## Gaps between attainable counts on either side of $P(h)$
 
 For any $h\ge0$ the count $P(h)$ itself recurs infinitely often. Put
-$$
+```math
 g_+(h)=\min\{a\ge1:\mu(P(h)+a)>0\}.
-$$
+```
 **We always have $g_+(h)\le12$.** It suffices to show that at least one of the offsets 2, 3, 5, 8 and 12 gives an attainable count. The smallest attainable count above the partition number need not come from these five offsets. For example, $P(6)=4$ and [5 is attainable](../../reader.html#inverse/5), so $g_+(6)=1$. Whether 12 can be reduced uniformly remains open.
 
 As $H$ increases, apart from a proportion tending to zero among $1\le h\le H$, the only values of $g_+(h)$ are 2, 3 and 5. The three proportions are again taken over $h$ and rounded separately.

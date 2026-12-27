@@ -2,7 +2,7 @@
 
 Let $D(M)$ be the minimum number of distinct positive values among vectors satisfying $T(x)=g(M)$ and $\Phi(x)=M$. Each positive value counts once regardless of its multiplicity. If [no exact optimizer exists](../01-minimum-sum/when-exact-optimizers-do-not-exist.md), that is, if $N(M)=0$, we leave $D(M)$ undefined.
 
-**If $N(M)>0$ and $g(M+1)=g(M)$, then $D(M)\le3$.** Thus any target with $D(M)=4$ must be the right endpoint of a plateau. The assumption $N(M)>0$ is essential. For instance, $58\,324$ and $58\,325$ lie on the same plateau, but the former has no exact optimizer.
+**If $N(M)>0$ and $g(M+1)=g(M)$, then $D(M)\le3$.** Thus any target with $D(M)=4$ must be the right endpoint of a plateau. The assumption $N(M)>0$ is essential. For instance, $`58\,324`$ and $`58\,325`$ lie on the same plateau, but the former has no exact optimizer.
 
 The table counts targets in each range by $D(M)$, listing targets with $N(M)=0$ separately.
 
@@ -28,7 +28,7 @@ First find the [minimum sum](../01-minimum-sum/minimum-sum-formula.md) $g(M)$. W
 | $p/\sqrt6$ | $j=3,\ h=-1,\ p>15$ | $(2,3,4)$ or $(2,3,3,3,4)$, remaining numerators 6 | [33,709](../../reader.html#score/33709) |
 | $s\sqrt3+14/\sqrt6$ | $s>0$, mixed radicals | $(2,3,3,6)$ plus $s$ copies of $\sqrt3$ | [19,325](../../reader.html#score/19325) |
 
-The three rows give 1, 2 and 1 exact optimizers, respectively. The two smallest targets with $D(M)=4$ are $38$ and $15\,770$.
+The three rows give 1, 2 and 1 exact optimizers, respectively. The two smallest targets with $D(M)=4$ are $38$ and $`15\,770`$.
 
 **Why is there no fourth class?** For $M\le381$, check [all real solutions](../proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md) directly. Beyond this range use the [table of equality cases at plateau right endpoints](../proofs/01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md) for positive offsets. No splitting or replacement of the remainder entries reduces the number of distinct positive values below that of the representative vector. Only the mixed radicals in the third row require four values. For zero offset with $h<0$, inspect the representative vectors satisfying $\Phi>H_d(p)$ in the [unified formula](../01-minimum-sum/minimum-sum-formula.md). Only in the first two rows do the remainders contain three distinct positive values. On the same plateau, if $h=-1,j=0$, we can split one numerator $d$ into $3,d-3$. The endpoint table and the [lattice counts](../02-counts-and-inverse-questions/recurring-counts.md) determine the counts and all vectors in the first two rows.
 
@@ -36,9 +36,7 @@ For $h\ge0$ the following construction gives an optimizer with at most three dis
 
 - If $g(M)=k$ is an integer, write $h=3q+r,\ 0\le r\le2$. Take $q$ copies of 3, $r$ of 2 and $k-3q-2r$ of 1. Since $h\le k-2$, we have $3q+2r\le k$.
 - Otherwise take the largest nonnegative integer $a$ satisfying $H_d(da+j)\le h$ and write $u=da+j,\ v=h-H_d(u)$. We need only the following three numerators.
-  $$
-  1^{[u-v]},\qquad (d+1)^{[v]},\qquad d^{[n-a-v]}.
-  $$
+  $`\displaystyle 1^{[u-v]},\qquad (d+1)^{[v]},\qquad d^{[n-a-v]}.`$
   Start with $u$ copies of numerator 1 and merge $v$ of them, each with a numerator $d$, to form $d+1$. Each merger removes just the pair formed by those two numerators, decreasing $\Phi$ by 1. Since $0\le v<u$ and $H_d(u)\ge a-1$, we have $a+v\le h+1\le n$, so all multiplicities are nonnegative.
 
 Thus for $h\ge0$ we can determine $D(M)$ simply by deciding whether one or two distinct positive values suffice, without enumerating all optimizers.
@@ -72,20 +70,20 @@ In the first two rows use $h/\binom b2$ and $L/(b(b-2))$ copies of $b$, respecti
 For $h=j=0$ one positive value suffices. If $j=0$ and $h>0$ is a multiple of $d$, merging $h/d$ pairs of numerators $d$ gives an optimizer with at most two distinct positive values. There are also [two off-lattice optimizers](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) for $d=2,\ 4\mid p,\ M=H_2(p-1)+3$, each with only two distinct positive values.
 
 It remains to try $v$ copies of numerator $b$, with all other numerators equal to $d$. Put $a=b\bmod d$. Then $a\ne0$ and both of the following conditions are necessary.
-$$
+```math
 va\equiv j\pmod d,\qquad vb\le p,\qquad
 v b(b-d)+v(v-1)(a^2\bmod d)=w,\quad w=2dh-j(d-j).
-$$
+```
 This is precisely the [deficit identity](../02-counts-and-inverse-questions/recurring-counts.md). With $v,a$ fixed we need only solve a quadratic equation. From $a^2\bmod d\ge1$ and $b(b-d)\ge-d^2/4$ we obtain
-$$
+```math
 v\le 1+d^2/4+\sqrt{\max(0,w)} .
-$$
+```
 If none of these criteria hold, then $D(M)=3$ except for the targets in Section 1 that require four distinct positive values.
 
-**Why must a lattice optimizer with at most two distinct positive values usually include numerator $d$?** For $d=2$ the [remainder lemma](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) shows that the other numerators sum to strictly less than $p$. For $d=3,5,6,7$ they sum to at most $dh+d(d-1)$. On the $1/\sqrt2$ lattice take the largest total numerator giving a sum strictly below $p/\sqrt d$. Its standard vector gives $M>p^2/(2d)-\sqrt{2/d}\,p$, so
-$$
-dh+d(d-1)<(\sqrt{2d}-d/2)p+d^2/8+d(d-1)<p\qquad(p>150).
-$$
+**Why must a lattice optimizer with at most two distinct positive values usually include numerator $d$?** For $d=2$ the [remainder lemma](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) shows that the other numerators sum to strictly less than $p$. For $d=3,5,6,7$ they sum to at most $dh+d(d-1)$. On the $1/\sqrt2$ lattice take the largest total numerator giving a sum strictly below $p/\sqrt d$. Its standard vector gives $`M>p^2/(2d)-\sqrt{2/d}\,p`$, so
+```math
+dh+d(d-1)<(\sqrt{2d}-d/2)p+d^2/8+d(d-1) \lt p\qquad(p>150).
+```
 The program below checks smaller $p$. First find the theoretical maximum of $\Phi$ on the corresponding lattice at $T=p/\sqrt d$. If a smaller sum already attains this maximum, $p/\sqrt d$ cannot be the minimum sum for any target. In the remaining cases check every vector that omits numerator $d$ and has at most two distinct numerators.
 
 ~~~python
@@ -113,16 +111,16 @@ for d in (3,5,6,7):
 
 Let $w_d(x)$ denote the [plateau counting coefficient for a fixed residue and offset](../../04-computations/plateau-and-mixed-radical-frequencies.md), $J_d(x)$ the [lattice proportion by target](../../01-bounds/error-distribution.md) and $R(x)$ the tail distribution of lengths of plateaus with integer $g$ in the latter article. First consider the extremes $D(M)=1,4$.
 
-$$
+```math
 \begin{aligned}
 \#\{M\le X:D(M)=1\}
-&\sim\left(\sum_{d=1,2,3,5,6,7}w_d(0)+\frac{R(1/2)}{\sqrt2}\right)\sqrt X\\
-&\approx2.99685124\sqrt X,\\
+&\sim\left(\sum_{d=1,2,3,5,6,7}w_d(0)+\frac{R(1/2)}{\sqrt2}\right)\sqrt X\\[0pt]
+&\approx2.99685124\sqrt X,\\[0pt]
 \#\{M\le X:D(M)=4\}
-&\sim\left(2w_6(0)+w_3(7\sqrt2-9)\right)\sqrt X\\
+&\sim\left(2w_6(0)+w_3(7\sqrt2-9)\right)\sqrt X\\[0pt]
 &\approx0.02533304\sqrt X .
 \end{aligned}
-$$
+```
 
 The first formula counts targets with $j=h=0$ and even integers $k$ whose plateaus contain the target with $2h=k$. Joint equidistribution still holds along the even subsequence. When candidate values are close, a plateau with $j=0$ occasionally contains only targets with $h<0$. By the narrow-band estimate in the plateau frequency formula, this affects only the $O(\log X)$ term. The second formula counts the three classes in Section 1 directly.
 
@@ -142,11 +140,11 @@ For $2h\le k$ at most two distinct positive values suffice. In the remaining cas
 The proportion failing both tests is $UV$. First truncate $b$ at a fixed $B$ so that only finitely many moduli occur. The integer matrix of $(k,h)\mapsto(h,2h-k)$ has determinant 1, hence the map is bijective modulo every integer. Joint equidistribution still holds in each residue class of $k$. Within each plateau $h$ runs through a consecutive interval of integers, so counts for different residues differ by at most 1. Thus even under $2h>k$, the residues of $h$ and $L$ remain independent and uniform. When we remove the truncation, the omitted reciprocal sums are $2/B$ and $(1/(B-1)+1/B)/2$, respectively. On each plateau the count of positive multiples is at most the upper limit divided by the modulus. Thus the truncation error tends to zero as $B\to\infty$.
 
 Combining the contributions gives
-$$
+```math
 \boxed{\displaystyle
 \lim_{X\to\infty}\frac{\#\{M\le X:D(M)=2\}}X
 =J_1(0)-J_1(1/2)UV+\sum_{d=2,3,5,6,7}\frac{J_d(0)}{d^2}.}
-$$
+```
 There are also only $O(\sqrt X)$ targets with $N(M)=0$, so the limiting proportion with $D(M)=3$ is 1 minus the preceding expression.
 
 ## 4. Reproducing the proportions and the small table

@@ -1,9 +1,9 @@
 # A square-factor criterion for three terms on the square-root-of-3 lattice
 
-Put $H_3(3m+j)=3\binom m2+mj$. Given a residue $j\in\{0,1,2\}$ and a deficit $h\ge0$, seek three positive integer numerators $b_i$ satisfying
-$$
-W=\sum b_i\equiv j\pmod3,\qquad H_3(W)-\sum_{i<k}\lfloor b_i b_k/3\rfloor=h.
-$$
+Put $H_3(3m+j)=3\binom m2+mj$. Given a residue $`j\in\{0,1,2\}`$ and a deficit $h\ge0$, seek three positive integer numerators $b_i$ satisfying
+```math
+W=\sum b_i\equiv j\pmod3,\qquad H_3(W)-\sum_{i \lt k}\lfloor b_i b_k/3\rfloor=h.
+```
 The numerator 3 corresponds to the main term $\sqrt3$ and may be grouped with the other main terms.
 
 **Theorem.** Each row of the following table gives a sufficient condition. Here $p$ denotes a prime.
@@ -20,9 +20,9 @@ The numbers in the first two rows are automatically coprime to 6. Both criteria 
 ## 1. Conditions on positive odd roots
 
 Take three positive odd integers $x_i$ and set $b_i=(x_i+3)/2$. Completing the square using $b_i\equiv-x_i\pmod3$ gives
-$$
-24h=\sum x_i^2-27+4j(3-j)+8\sum_{i<k}(b_i b_k\bmod3).
-$$
+```math
+24h=\sum x_i^2-27+4j(3-j)+8\sum_{i \lt k}(b_i b_k\bmod3).
+```
 The table shows only the nonzero residues modulo 3 of the positive roots. Here $+$ stands for $1$ and $-$ for $-1$.
 
 | Sum of squares $N$ | $j=0$ | $j=1$ | $j=2$ |
@@ -32,29 +32,29 @@ The table shows only the nonzero residues modulo 3 of the positive roots. Here $
 | $24h+3$ | $+++$ or $---$ | | |
 | $24h-21$ | | $+--$ | $++-$ |
 
-If $p^2\mid N$, then $n=N/p^2\equiv3\pmod8$. [Legendre's three-square theorem](https://isa-afp.org/entries/Three_Squares.html) gives a representation of $n$ by three squares, with all three roots necessarily odd. The two values $n\bmod3=1,2$ force exactly one and two roots, respectively, to be nonzero modulo 3. If $3\mid n$, we can choose all three roots to be units modulo 3. Indeed, if all three are divisible by 3, first divide out the full common power of 3. Then restore the factors of 9 in the sum of squares one at a time. At each step choose $e\in\{\pm1\}^3$ such that $e\cdot u\not\equiv0\pmod3$ and replace $u$ by $(3I-2ee^{\mathsf T})u$. All three roots are then odd and nonzero modulo 3.
+If $p^2\mid N$, then $n=N/p^2\equiv3\pmod8$. [Legendre's three-square theorem](https://isa-afp.org/entries/Three_Squares.html) gives a representation of $n$ by three squares, with all three roots necessarily odd. The two values $n\bmod3=1,2$ force exactly one and two roots, respectively, to be nonzero modulo 3. If $3\mid n$, we can choose all three roots to be units modulo 3. Indeed, if all three are divisible by 3, first divide out the full common power of 3. Then restore the factors of 9 in the sum of squares one at a time. At each step choose $`e\in\{\pm1\}^3`$ such that $e\cdot u\not\equiv0\pmod3$ and replace $u$ by $(3I-2ee^{\mathsf T})u$. All three roots are then odd and nonzero modulo 3.
 
 ## 2. Quaternion rotations
 
 Set $\ell=4$ if $p\equiv1\pmod3$ and $\ell=2$ if $p\equiv2\pmod3$. Put $L=\ell p$ and take
-$$
+```math
 L=a^2+B^2+u^2+v^2,\qquad a>0,\qquad B\ge u\ge v\ge0,\qquad 3\mid B,u,v.
-$$
+```
 Let $w=(B,u,v)^{\mathsf T}$ and use the matrix
-$$
+```math
 A z=(a^2-w^{\mathsf T}w)z+2(w^{\mathsf T}z)w+2a(w\times z),\qquad M=A/\ell .
-$$
+```
 Direct expansion gives $A^{\mathsf T}A=L^2 I$. If $\ell=2$, all entries of $A$ are even. If $\ell=4$, the four quaternion components are either all even or all odd, and substitution gives $4\mid A$. Thus
-$$
+```math
 M\in\operatorname{Mat}_3(\mathbb Z),\qquad M^{\mathsf T}M=p^2I,\qquad M\equiv pI\pmod3.
-$$
+```
 The roots remain odd since the sum of the squares in each row of $M$ is odd. We may also use $M^{\mathsf T}$, the conjugate $S^{-1}MS$ by any signed permutation $S$, and the trivial matrix $pI$. All send the sum of squares $n$ to $N$. If output $i$ is negative, taking its absolute value reverses its residue relative to the trivial matrix.
 
 ### One root is a unit
 
 It suffices to find a negative diagonal entry of $M$. Place the unit root in that position and choose signs for the other two entries so that their contributions to that row are nonpositive. This reverses the residue of the unit root. Here is a short independent proof.
 
-If $\ell=2$, choose $a\in\{1,2,4\}$ with $a^2\equiv L\pmod9$. If $\ell=4$, instead choose $a\in\{1,5,7\}$. For $p>49$ we have $4a^2<L$. Now $(L-a^2)/9$ has residue in $1,2,5,6$ modulo 8 when $\ell=2$, and residue 3 modulo 8 when $\ell=4$. Thus it is a sum of three squares. Multiplying the three roots by 3 gives $B,u,v$. Since $\operatorname{tr}A=4a^2-L<0$, the desired diagonal entry exists. For the small primes use the following table, with quaternion components in the order $(a,B,u,v)$.
+If $\ell=2$, choose $`a\in\{1,2,4\}`$ with $a^2\equiv L\pmod9$. If $\ell=4$, instead choose $`a\in\{1,5,7\}`$. For $p>49$ we have $4a^2<L$. Now $(L-a^2)/9$ has residue in $1,2,5,6$ modulo 8 when $\ell=2$, and residue 3 modulo 8 when $\ell=4$. Thus it is a sum of three squares. Multiplying the three roots by 3 gives $B,u,v$. Since $\operatorname{tr}A=4a^2-L<0$, the desired diagonal entry exists. For the small primes use the following table, with quaternion components in the order $(a,B,u,v)$.
 
 | $p$ | Quaternion | $p$ | Quaternion |
 |---:|---|---:|---|
@@ -91,13 +91,13 @@ For two roots, including mask 0 from the trivial matrix gives all four possibili
 Enumerate $S^{-1}AS$, allowing arbitrary input permutations and two independent signs. Multiply each row by $1$ or $-1$ according to the required output mask. Replace every matrix entry by the lower endpoint of its interval. For positive roots the resulting linear form bounds the original form from below. If all lower bounds for a single choice are nonnegative, the actual output has the specified signs, since each actual output is a nonzero odd integer times a positive number.
 
 Represent the input directions by extreme rays. For two roots take the following three input regions, respectively,
-$$
+```math
 \begin{array}{lll}
-(1,0,0),&(1,1,0),&(0,0,1),\\
-(1,0,0),&(2,1,0),&(0,0,1),\\
+(1,0,0),&(1,1,0),&(0,0,1),\\[0pt]
+(1,0,0),&(2,1,0),&(0,0,1),\\[0pt]
 (2,1,0),&(1,1,0),&(0,0,1).
 \end{array}
-$$
+```
 For three roots take $(1,0,0),(1,1,0),(1,1,1)$. From each region of directions successively remove the parts where a given set of linear forms are all strictly positive. If $f$ takes opposite signs on adjacent vertices $P,Q$, the intersection ray is $|f(Q)|P+|f(P)|Q$. It suffices to cover a dense subset of the interior, since the success set defined by weak inequalities is a finite union of closed sets and contains its closure.
 
 For the 2816 primes $5\le p\le25600$ first check the available $a$ in the same way. If an interval is missed, directly enumerate the nonnegative integer solutions of $L=a^2+9(b^2+c^2+d^2)$ and apply the same direction test to the actual matrices and their transposes. Only $7,13,17$ remain for two roots and $5,7,13,19$ for three roots. Of these, $p=5$ fails only for the target masks of $24h-21$.
@@ -107,10 +107,10 @@ For the 2816 primes $5\le p\le25600$ first check the available $a$ in the same w
 Now $n\equiv2\pmod3$ and two roots are units. For $p=7,13,17$ consider the rotation numerators arising from all integral quaternions of norm $p$, allowing transposition and signed permutations of the output. Include the trivial matrix $pI$. Suppose for a contradiction that these transformations fail to give the desired pattern from every representation of $n$ as a sum of squares.
 
 Allow signs on the starting vector so that the residue vector $r$ is a permutation of $(0,1,-1)$. When the target residues coincide, we may multiply all recorded residues simultaneously by $1$ or $-1$, so it suffices to check that both are $+$. This sign does not act on the real direction. Write $\mathbf1=(1,1,1)^{\mathsf T}$ and put
-$$
+```math
 R=3I-2\mathbf1\mathbf1^{\mathsf T},\qquad T_i=D_i R,
-$$
-where $D_i$ reverses only coordinate $i$. Since $3\mid\sum u_i$, the vector $Ru/3$ is an integer triple with the same sum of squares $n$. Its record modulo 3 is $r+q\mathbf1$ for some $q\in\{0,1,2\}$. Let $i$ be the unique zero position. Reversing that sign leaves the record unchanged, so we can continue iterating $u\mapsto T_i u/3$.
+```
+where $D_i$ reverses only coordinate $i$. Since $3\mid\sum u_i$, the vector $Ru/3$ is an integer triple with the same sum of squares $n$. Its record modulo 3 is $r+q\mathbf1$ for some $`q\in\{0,1,2\}`$. Let $i$ be the unique zero position. Reversing that sign leaves the record unchanged, so we can continue iterating $u\mapsto T_i u/3$.
 
 The program starts from the eight octants and the six initial records. At each position it first tests all rotation numerators against the target. For such a numerator $M$ set $g=Mr\bmod3$ and let $a,b$ be the indices of the two nonzero residues. Both roots have residue $+$ precisely when $g_a(Mu)_a>0$ and $g_b(Mu)_b>0$, using representatives $0,\pm1$. For opposite residues, test whether the two products have opposite signs. Successively remove successful directions and enumerate the possible values of $q$ for three steps. Only the following sequences of zero positions remain, indexed from 0.
 
@@ -135,9 +135,9 @@ Put $X_t=t(3t-1)/2$, $Y_t=t(3t+1)/2$ and $D_t=3t(t+1)/2$ for $t\ge0$. Let $X,Y,D
 For example, $j=0$ includes sums of three ordinary nonnegative pentagonal numbers. Even for this subset alone, [MathWorld's entry on pentagonal numbers](https://mathworld.wolfram.com/PentagonalNumber.html) lists the exact set of exceptions as a conjecture. Universal representation by generalized pentagonal numbers allowing negative indices does not settle the question here. The column $j=0$ is closed under simultaneous sign reversal, while $j=1,2$ are interchanged. The last two columns can share the same geometric check, but one must still check the specific orientation of the target residues.
 
 There is also a local obstruction. For $h=188$ we have $24h+11=4523$. The following four representations form a closed set under arbitrary sign changes and permutations followed by admissible reflections of denominator 3 and reordering of the positive roots.
-$$
+```math
 (3,17,65),\quad(33,35,47),\quad(19,21,61),\quad(31,31,51).
-$$
+```
 This can be checked by substituting each into $u\mapsto u-2e(e\cdot u)/3$ for $e=(1,\pm1,\pm1)$. Their two units modulo 3 always have the same residue, yet the same number has another admissible representation $(3,5,67)$. Thus starting with an arbitrary primitive representation and using reflections of denominator 3 alone need not lead to opposite residues.
 
 
@@ -145,7 +145,7 @@ This can be checked by substituting each into $u\mapsto u-2e(e\cdot u)/3$ for $e
 
 Another three-term criterion requires $-(24h+11)$ to be a nonzero square at some small prime. See the [corollary to the four-term proof](root-3-four-term-construction.md). The next result shows that extending such criteria to all candidate norms and adding any finite set of primes still leaves infinitely many deficits uncovered.
 
-**Proposition.** Fix any finite set of primes at least 5. For each column $j$ a set of $h$ of positive lower density satisfies the following conditions. Put $A=24h+11$. For $j=0$ use $\mathcal N=\{A,A-8\}$, and for $j=1,2$ use $\mathcal N=\{A,A+8,A-32\}$.
+**Proposition.** Fix any finite set of primes at least 5. For each column $j$ a set of $h$ of positive lower density satisfies the following conditions. Put $A=24h+11$. For $j=0$ use $`\mathcal N=\{A,A-8\}`$, and for $j=1,2$ use $`\mathcal N=\{A,A+8,A-32\}`$.
 
 - We have $3\nmid h$, and every member of $\mathcal N$ is a positive squarefree integer.
 - For each fixed prime $p$ and each $N\in\mathcal N$, the residue of $-N$ modulo $p$ is never a nonzero square. We may even require $5\parallel A$ and, at every fixed $p\ge7$, that $-N$ be a nonzero quadratic nonresidue.
@@ -155,21 +155,21 @@ This limits only the stated sufficient conditions. The proposition gives no coun
 **Proof.** For $j=0$ prescribe $h\equiv2\bmod3$, and for $j=1,2$ prescribe $h\equiv1\bmod3$. This prevents every listed norm from being divisible by 9. Prescribe also $u=-A\equiv5\bmod25$. Then modulo 5 we have $u=0$, $u+8=3$ and $u-8=u+32=2$.
 
 Fix $p\ge7$. Let $\chi$ be the quadratic character modulo $p$ with $\chi(0)=0$. For distinct $a,b$ we have
-$$
+```math
 \sum_u \chi((u-a)(u-b))=-1,
-$$
+```
 since for $u\ne b$ the ratio $(u-a)/(u-b)$ runs through every value except 1. For $j=0$ summing $(1-\chi(u))(1-\chi(u+8))$ over $u$ gives $p-1$. Removing the contributions at the two roots reduces the sum by at most 4, so an admissible $u$ remains.
 
 For $j=1,2$ consider the sum of
-$$
+```math
 (1-\chi(u))(1-\chi(u-8))(1-\chi(u+32))
-$$
+```
 over all residues. The cubic $f(u)=u(u-8)(u+32)$ has distinct roots. Applying [Hasse's theorem, MIT notes, Section 8.1](https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf#page=1) to $y^2=f(u)$ gives $|\sum_u\chi(f(u))|\le2\sqrt p$. After discarding the contributions at the three roots, the remaining sum is at least $p-3-2\sqrt p-12$, positive for $p\ge29$. For $p=7,11,13,17,19,23$ take $u=6,7,2,5,2,5$ respectively.
 
 The Chinese remainder theorem gives an arithmetic progression $h=h_0+mt$, where $m$ is 75 times the product of all fixed $p\ge7$. Discard finitely many initial terms to make all norms positive. They are odd, and we have already excluded square factors at $p\mid m$. For any remaining $p\ge7$, each norm is divisible by $p^2$ for just one residue class of $t$ modulo $p^2$. Thus the total number of values in $1\le t\le X$ removed by any square factor is at most
-$$
+```math
 3X\sum_{n\ge7}n^{-2}+O_m(\sqrt X)\le X/2+O_m(\sqrt X).
-$$
+```
 The error term comes from the bound $O_m(\sqrt X)$ on all possible primes. This gives the required positive lower density.
 
 ## Reproducing the computation

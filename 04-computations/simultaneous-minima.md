@@ -4,11 +4,11 @@ Count the distinct positive values occurring among the coordinates. Among exact 
 
 Write $D$ for the least number of distinct positive values among all exact optimizers. From each optimizer delete zeros and then all occurrences of one most frequent positive value. Call the remaining entries exceptions. Let $E$ be the minimum number of exceptions and $D_E$ the least number of distinct positive values among optimizers attaining $E$. **The two minima are attained simultaneously when $D_E=D$. We call $D_E>D$ a conflict.** Count each target only once and list targets without exact optimizers separately.
 
-The first conflict occurs at [$M=39$](../reader.html#score/39). With at most two distinct positive values, at least three exceptions are needed. Reducing the number of exceptions to two requires at least three distinct positive values.
+The first conflict occurs at [M = 39](../reader.html#score/39). With at most two distinct positive values, at least three exceptions are needed. Reducing the number of exceptions to two requires at least three distinct positive values.
 
 ## When do targets with a conflict outnumber those without one?
 
-Count targets in $1\le M\le X$. At $X=37{,}892$ the cumulative counts with and without a conflict agree. At [$X=37{,}893$](../reader.html#score/37893) the conflict count first exceeds the count without conflicts. From [$X=38{,}519$](../reader.html#score/38519) through $10^{12}$ this strict inequality holds throughout.
+Count targets in $1\le M\le X$. At $X=37{,}892$ the cumulative counts with and without a conflict agree. At [X = 37,893](../reader.html#score/37893) the conflict count first exceeds the count without conflicts. From [X = 38,519](../reader.html#score/38519) through $10^{12}$ this strict inequality holds throughout.
 
 | Limit $X$ | No conflict | Conflict | Conflicts minus nonconflicts |
 |---:|---:|---:|---:|
@@ -61,7 +61,7 @@ The table groups targets by $D_E-D$. The columns for differences 1 and 2 sum to 
 
 ## Joint distribution of the three statistics for $M\le10^{12}$
 
-Rows are ordered by the first target realizing each combination. Select a target to view the corresponding vectors. The combination $(D,E,D_E)=(2,4,2)$ first occurs at [$M=897{,}841{,}530$](../reader.html#score/897841530), whose unique optimizer contains 18,949 copies of $\sqrt5$ and four of $\sqrt2$. Among cases requiring only two distinct positive values, the first targets with minimum exception counts of 5 and 6 both occur earlier.
+Rows are ordered by the first target realizing each combination. Select a target to view the corresponding vectors. The combination $(D,E,D_E)=(2,4,2)$ first occurs at [M = 897,841,530](../reader.html#score/897841530), whose unique optimizer contains 18,949 copies of $\sqrt5$ and four of $\sqrt2$. Among cases requiring only two distinct positive values, the first targets with minimum exception counts of 5 and 6 both occur earlier.
 
 | $D$ | $E$ | $D_E$ | First target | Number of targets |
 |---:|---:|---:|---:|---:|
@@ -87,10 +87,10 @@ Rows are ordered by the first target realizing each combination. Select a target
 | 3 | 8 | 3 | [1,984,658,083](../reader.html#score/1984658083) | 75 |
 
 **Relation to the table of minimum exception counts.** Fix the second column $E$ and sum the target counts in the corresponding rows to reconstruct the [distribution of minimum exception counts](two-versus-three-exceptions.md). For instance, for $E=2$ the three rows give
-$$
+```math
 167{,}909{,}924{,}640+1{,}639{,}237{,}028+271{,}343{,}740{,}622
 =440{,}892{,}902{,}290.
-$$
+```
 All 20 rows together account for 999,999,998,435 targets. Adding the 1,565 targets without an exact optimizer gives exactly one trillion.
 
 ## Counting method
@@ -102,10 +102,10 @@ Write the remaining minimum sums as $T=p/\sqrt d$. Put $p=dn+j$, $H_d(p)=d\binom
 ### Determining the mode with at most three exceptions
 
 For $M>381$ the [proof for two exceptions](../03-unrestricted-dimension/proofs/05-values-and-exceptions/minimum-two-exceptions.md) gives $T>28$ and
-$$
-\Delta=T^2-2M=\sum x_i^2+2\sum_{i<k}\{x_i x_k\}
+```math
+\Delta=T^2-2M=\sum x_i^2+2\sum_{i \lt k}\{x_i x_k\}
 \le\sqrt8\,T-7/2.
-$$
+```
 By the [classification of real optimizers](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/reduction-to-integer-partitions.md), optimizers lie on the half-integer lattice when the minimum sum is integral, and generally on the $1/\sqrt d$ lattice otherwise. The two additional solutions off the lattice for $d=2$ both have exactly two distinct positive values, each with multiplicity at least 5, so they have more than three exceptions.
 
 Suppose a mode $x$ occurs $s$ times and the remaining at most three entries sum to $W$. If $x^2$ is nonintegral, multiply all copies of $x$ by $1-\epsilon$ and divide the other entries by the same factor. For sufficiently small $\epsilon>0$ this cannot decrease $\Phi$. Minimality of $T$ requires $W\ge T/2$.
@@ -130,11 +130,11 @@ Use main numerator $d$. For an integral minimum sum $k$ the second choice of mod
 This order first minimizes the number of exceptions, then the number of distinct positive values. If a numerator is zero, equals the main numerator or duplicates another numerator, a smaller statistic has already appeared in an earlier column. The same applies if completion leaves no copies of the main value or gives another value higher multiplicity. In each column record only deficits not previously seen. By the [proof of coverage by three entries](../03-unrestricted-dimension/proofs/05-values-and-exceptions/four-values-suffice-for-minimum-exceptions.md), for $M\le10^{12}$ every nonnegative deficit absent from the first six columns belongs in the last one. For the special negative deficits consult the right-endpoint table directly. For $d=6,7$, the cases $j=0,h=-2$ have four exceptions each, requiring four and three distinct positive values, respectively. The case $d=6,j=3,h=-1$ has three exceptions and four distinct positive values.
 
 Use bits to mark attainable deficits. After fixing the residues $r_i$ of the exceptional numerators, take $b_i=r_i+dt_i$. The deficit is
-$$
+```math
  H_d\!\left(\sum_i r_i\right)
- -\sum_{i<k}\left\lfloor r_i r_k/d\right\rfloor
+ -\sum_{i \lt k}\left\lfloor r_i r_k/d\right\rfloor
  +\sum_i\left(r_i t_i+d\binom{t_i}{2}\right).
-$$
+```
 For a numerator repeated $v$ times, add $v$ times its increment directly. For two distinct numerators, shift one bit vector by each allowed increment of the other and take the union. Intersect with the [criterion for at most two distinct positive values](../03-unrestricted-dimension/04-structure/minimum-number-of-distinct-values.md) to determine $D$. Apart from the special cases above, if two distinct positive values do not suffice, three do. Finally count the marked positions in each plateau's index interval. Bisect only intervals in which the cumulative difference could change sign to locate all crossings.
 
 ### Reproducing the counts
@@ -153,4 +153,4 @@ For $X=10^5$ the four counts should be 45,728, 49,405, 4,866 and 1. The option `
 python -B -X utf8 -c "from math_ai.theory.joint_counts import census; print(next(census([100000], transitions=True))[3])"
 ~~~
 
-[Counting program](../lab/math_ai/theory/joint_counts.py) · [Three constraints compared at $M=514$](../03-unrestricted-dimension/04-structure/fewest-values-at-minimum-exceptions.md) · [Comparing cumulative counts for three and two exceptions](two-versus-three-exceptions.md)
+[Counting program](../lab/math_ai/theory/joint_counts.py) · [Three constraints compared at M = 514](../03-unrestricted-dimension/04-structure/fewest-values-at-minimum-exceptions.md) · [Comparing cumulative counts for three and two exceptions](two-versus-three-exceptions.md)

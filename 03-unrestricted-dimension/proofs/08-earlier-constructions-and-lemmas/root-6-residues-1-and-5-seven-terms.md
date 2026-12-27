@@ -3,11 +3,11 @@
 The [four-entry proof](../07-three-and-four-term-constructions/root-6-residues-1-and-5.md) now covers every nonnegative deficit in both columns, still with at most three distinct exceptional values. The seven-entry construction here shows how to combine records modulo 3 with those modulo 5 or modulo 7.
 
 **Theorem.** For every integer $h\ge0$ and $j=1,5$ there are at most seven positive integer numerators $b_i$ taking at most three distinct values and satisfying
-$$
+```math
 W=\sum_i b_i\equiv j\pmod6,\qquad
-H_6(W)-\sum_{i<l}\left\lfloor b_i b_l/6\right\rfloor=h,\qquad
+H_6(W)-\sum_{i \lt l}\left\lfloor b_i b_l/6\right\rfloor=h,\qquad
 H_6(6n+j)=6\binom n2+nj.
-$$
+```
 
 The proof of the seven-entry bound has two parts. For $h\equiv4\pmod8$ use Section 5 of [Positive numerator constructions on the lattice with denominator √6](root-6-positive-numerators.md). For $h\equiv6\pmod8$ use $a=0$ in Section 3 of that article. Both cases require at most five entries. Treat the remaining six classes by the table below. For denominator-3 reflections and primitivity see Sections 2 and 3 of the [proof for residues 2 and 4](root-6-residues-2-and-4-eight-terms.md). For the two-modulus sieve see Sections 2–4 of the [proof for residue 0 with denominator 5](root-5-residue-0-six-terms.md).
 
@@ -31,19 +31,19 @@ Let $R=1$ correspond to $j=1$ and $R=-1$ to $j=5$. Use the table to choose the a
 | 5 | 3 | 7 | $(3h-11)/2$ | 421 | $-44$ | E | 122, 400 |
 | 5 | 4 | 7 | $6h-25$ | 421 | $-50$ | U | 414, 452 |
 
-If two rows apply, use the higher one. In every row $N>0$, $N\bmod3=2$, $N\bmod8\in\{1,2,3,5,6\}$ and
-$$
+If two rows apply, use the higher one. In every row $N>0$, $N\bmod3=2$, $`N\bmod8\in\{1,2,3,5,6\}`$ and
+```math
 q=7\ \Longrightarrow\ N\bmod7\in\{3,5,6\},\qquad
 q=5\ \Longrightarrow\ N\bmod5\in\{1,4\}.
-$$
+```
 The least $h$ for F, E and U are 17, 23 and 39, respectively. By Legendre's three-square theorem and the primitivity lemma cited above, take a primitive integral three-square representation of $N$. Take the absolute values of the roots. Write $x,y$ for the two roots that are units modulo 3 and $z$ for the remaining multiple of 3. Unless all roots are odd, mark the root whose parity differs from the other two. If all are odd, mark any root.
 
 We construct offsets $v=(v_1,v_2,v_3)$ and take $m_i$ copies of each numerator $3+|v_i|$. List all numerators individually and write $r_i=b_i\bmod6$. Direct expansion shows that it suffices to verify
-$$
+```math
 \sum_i r_i\equiv j\pmod6,\qquad
 \sum_i m_i v_i^2=12h+c,\qquad
-c=9\sum_i m_i-j(6-j)-2\sum_{i<l}(r_i r_l\bmod6).
-$$
+c=9\sum_i m_i-j(6-j)-2\sum_{i \lt l}(r_i r_l\bmod6).
+```
 For the leftmost and rightmost relations simply substitute the last column. We now show that each test suffices. All congruences of roots refer to modulus 3. Write $L=\max(x,y)$. Of $x+y,|x-y|$ exactly one is divisible by 3 and the other is congruent to $-L$.
 
 ### Test C
@@ -94,9 +94,9 @@ Suppose every primitive representation fails the selected test. We show that onl
 For a signed column vector $\xi$ of the three roots, take $-1,0,1$ as coordinate representatives of the label $r=\eta\xi\bmod3$. Multiply each root prime to 3 by its label entry and write the two products as $X,Y$. Write the remaining root as $Z$. Thus $x=|X|$, $y=|Y|$ and $z=|Z|$, with $X>0$ if and only if $x\equiv\eta$. Also $X+Y>0$ if and only if $L\equiv\eta$, since when the two absolute values agree, $X,Y$ have the same sign.
 
 The table lists success regions to remove from the possible directions. If the marked root is prime to 3, place it in position $X$. The notation $\mathcal F(X,Y)$ means
-$$
+```math
 (Y<0,\ |Z|>|X|)\quad\text{or}\quad(Y>0,\ -X>|Z|).
-$$
+```
 
 | Test | $X$ marked | $Z$ marked |
 |---|---|---|
@@ -128,14 +128,14 @@ First apply a signed permutation to $\xi$ to obtain $r=(1,1,0)$. If a unit coord
 Start at $(\alpha,\beta)=(1,1)$. Initially $u=(1,1,0)$ and $e$ ranges over projective vectors whose sum of squares modulo $q$ meets the corresponding condition in Section 1. Increase one modulus by a single digit at a time. Its first invertible coordinate is already fixed at 1. Append a digit to each other coordinate and normalize again. Any genuine counterexample at a lower level has its higher-level record among these lifts.
 
 **Generating neighboring states.** For denominator 3 the following formula exhausts the records for $B\xi/3$ at $m$.
-$$
+```math
 \frac{B(u+mw)}3=\frac{Bu}3+\frac m3 Bw .
-$$
+```
 Since $B\bmod3$ has rank one there are only three choices for the last term. For the other record take the projective class of $Be\bmod p$. With denominator $q$ we similarly get $q$ candidates at $p$ and use $qBu$ at $m$. Indeed $q\equiv q^{-1}\pmod3$, ensuring that $qBu\bmod3$ remains the actual label while higher digits need only the projective class. Renormalizing each candidate gives a neighboring state and the actual integer matrix $GB$. Delete any state for which a move has no surviving candidate and iterate to stability.
 
 ### Checking real directions
 
-From each state first walk at most $\alpha-1$ steps in each denominator-3 direction. From every position visited, including the center, walk at most $\beta$ steps in each direction with denominator $q$. When continuing with the same denominator after a step with matrix $B$, choose the available matrix $B'$ satisfying $B'B\bmod l\ne0$. The available digits determine every required divisibility test. Each denominator-3 move costs one digit of $u$ while preserving the precision of $e$. Each denominator-$q$ move costs one digit of $e$ and changes the label directly to $qBr\bmod3$.
+From each state first walk at most $\alpha-1$ steps in each denominator-3 direction. From every position visited, including the center, walk at most $\beta$ steps in each direction with denominator $q$. When continuing with the same denominator after a step with matrix $B$, choose the available matrix $B'$ satisfying $B'B\bmod l\ne0$. The available digits determine every required divisibility test. Each denominator-3 move costs one digit of $u$ while preserving the precision of $e$. Each denominator-$`q`$ move costs one digit of $e$ and changes the label directly to $qBr\bmod3$.
 
 Remove the corresponding success region at every visited position. The program divides directions among eight octants and cuts each into polygons. Each vertex is stored as a ray with the inward normal of the preceding edge. A new ray at a cut is the cross product of the two normals. To remove an intersection of strict inequalities, keep the opposite side at each step in order and continue subdividing the remainder.
 
@@ -161,9 +161,9 @@ The table gives the number of surviving states at each level with column heading
 At the final level use only state connections. The program verifies individually that each of the four moves has a unique candidate. Now follow only denominator-3 moves. From each initial state begin with $v=(1,-1,1)^{\mathsf T}$. Thereafter choose the direction whose matrix times the previous one is nonzero modulo 3. This direction is unique. Indeed the preceding reflection direction, after the signed permutation, remains one of the two available directions. It is perpendicular to itself modulo 3 but not to the other direction. Thus the pair consisting of state and next direction must enter a cycle.
 
 Let a cycle have length $d$ and let $F$ be the ordered product of all its integer matrices $GB$. The program verifies $\operatorname{tr}F\not\equiv0\pmod3$ for every cycle. Thus the orthogonal matrix $O=F/3^d$ has nonintegral rational trace and $O$ cannot have finite order, since its trace would then be a rational algebraic integer. Its eigenvalues are a real number $\pm1$ and two conjugate complex numbers that are not roots of unity. Repeating the cycle visits only finitely many integer points on the same sphere. Hence the vector entering the cycle must lie on the real eigenaxis. An axis direction is
-$$
+```math
 (F_{23}-F_{32},\ F_{31}-F_{13},\ F_{12}-F_{21}).
-$$
+```
 Divide out the common factor of the three coordinates to obtain the primitive axis vector. Since the actual representation stays primitive, $N$ must equal the squared norm of this vector.
 
 Substitute the candidate norms from each row back into Section 1. Within each residue class of $h$ modulo 280 the selected row is fixed and $N$ is linear with known slope. Solving at most one linear equation for each candidate decides whether the class gives that norm. There are 49 values of $h$ to check separately, with maximum 46675. The program ends with 98 three-numerator witnesses checked individually against the original equation. These deficits therefore also have solutions, proving the theorem.

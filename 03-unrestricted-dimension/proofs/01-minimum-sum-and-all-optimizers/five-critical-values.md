@@ -1,6 +1,6 @@
 # Lower bounds over the reals and all optimizers at five critical targets
 
-The [global proof](52-families-and-endpoint-optimizers.md) reduces the lower bound on the minimum sum to six targets. The case [$M=381$](uniqueness-at-213-and-381.md) has a separate proof. The other five are the left endpoints of the intervals below. For a nonnegative real vector $x$ of any finite dimension, write $T(x)=\sum_i x_i$ and $\Phi(x)=\sum_{i<j}\lfloor x_i x_j\rfloor$. Let $g(M)$ be the minimum sum subject to $\Phi(x)\ge M$. We identify vectors up to permutation and zero padding.
+The [global proof](52-families-and-endpoint-optimizers.md) reduces the lower bound on the minimum sum to six targets. The case [M = 381](uniqueness-at-213-and-381.md) has a separate proof. The other five are the left endpoints of the intervals below. For a nonnegative real vector $x$ of any finite dimension, write $T(x)=\sum_i x_i$ and $\Phi(x)=\sum_{i<j}\lfloor x_i x_j\rfloor$. Let $g(M)$ be the minimum sum subject to $\Phi(x)\ge M$. We identify vectors up to permutation and zero padding.
 
 | Target range | Minimum sum $g(M)$ | Vector attaining the right endpoint of the interval |
 |---|---|---|
@@ -24,16 +24,16 @@ Choose a bound $T^2\le B^2=C/F$. Except at 786, take equality with $(C,F)=(2500,
 $40951397<10^6 T<40951398$, which follows by squaring and using $T^2=(5324+968\sqrt{10})/5$.
 
 Set $A=2M$ and write $K_i=\sum_{j\ne i}\lfloor x_ix_j\rfloor$. Choose a pivot maximizing $K_i/x_i$, denote its coordinate by $t$ and the sum of the floors in its row by $K$. Taking a weighted average with weights proportional to the coordinates gives
-$$
+```math
 \frac Kt\ge\sum_i\frac{x_i}{T}\frac{K_i}{x_i}
 =\frac{2\Phi}{T}\ge\frac AT.
-$$
+```
 We also have $K\le t(T-t)$, so $t\le T-A/T<T/2$, where the last inequality follows from $B^2<2A$ in all five cases. On this interval $t(T-t)$ is increasing, so $K\le A(1-A/T^2)\le A(C-AF)/C$. Using $\sum x_i^2\ge T^2/n$ as well gives
 
-$$
+```math
 \left\lceil\frac C{C-AF}\right\rceil\le n\le\lfloor B\rfloor,\qquad
 n-1\le K\le\left\lfloor\frac{A(C-AF)}C\right\rfloor.
-$$
+```
 
 ## 2. Enumerating integer partitions of the pivot row sum
 
@@ -41,28 +41,28 @@ Write $y_i$ for the remaining entries and $k_i\ge1$ for the floors of their prod
 
 Writing $Y=\sum y_i$, we have
 
-$$
+```math
 y_i\ge k_i/t\ge A k_i/(KB),\qquad
 Y\le (B+\sqrt{B^2-4K})/2.
-$$
+```
 
-For $p\ge p_0$, put $f=\{p_0\}$. For any $\alpha\ge0$, the flooring loss $p-\lfloor p\rfloor$ is at least
+For $p\ge p_0$, put $`f=\{p_0\}`$. For any $\alpha\ge0$, the flooring loss $p-\lfloor p\rfloor$ is at least
 
-$$
+```math
 \min(f,\alpha(1-f))-\alpha(p-p_0).
-$$
+```
 
-Before the next integer the loss is at least $f$, and from that integer onward the right-hand side is nonpositive. Apply this bound to $p=y_i y_j$. Put $D=FA^2,\ Z=CK^2,\ p_0=D k_i k_j/Z$ and $f_{ij}=\{p_0\}$. Choose $V$ greater than the square of the upper bound on $Y$ above multiplied by $Z$. Since $Zy_i^2\ge Dk_i^2$ and $\sum k_i=K$,
-$$
-2Z\sum_{i<j}(y_i y_j-Dk_i k_j/Z)
+Before the next integer the loss is at least $f$, and from that integer onward the right-hand side is nonpositive. Apply this bound to $p=y_i y_j$. Put $D=FA^2,\ Z=CK^2,\ p_0=D k_i k_j/Z$ and $`f_{ij}=\{p_0\}`$. Choose $V$ greater than the square of the upper bound on $Y$ above multiplied by $Z$. Since $Zy_i^2\ge Dk_i^2$ and $\sum k_i=K$,
+```math
+2Z\sum_{i \lt j}(y_i y_j-Dk_i k_j/Z)
 =ZY^2-DK^2-\sum_i(Zy_i^2-Dk_i^2)\le V-DK^2.
-$$
+```
 The pairs not involving the pivot contribute at least $M-K$ in total. Substituting the lower bounds on the sum of squares and the edgewise losses into the expansion of $ZY^2$ gives the necessary condition
 
-$$
-D\sum k_i^2+2Z\sum_{i<j}\min(f_{ij},\alpha(1-f_{ij}))
+```math
+D\sum k_i^2+2Z\sum_{i \lt j}\min(f_{ij},\alpha(1-f_{ij}))
 \le V-2Z(M-K)+\alpha(V-DK^2).
-$$
+```
 
 Use $\alpha=1,1/4,4$ in turn. During enumeration, bound the sum of squares of the undetermined entries from below by the value for equal entries, and use 0 as the lower bound for undetermined flooring losses. The program takes an integer square root and then allows one extra unit in $V$. All comparisons use integers.
 
@@ -70,10 +70,10 @@ Use $\alpha=1,1/4,4$ in turn. During enumeration, bound the sum of squares of th
 
 Multiply every coordinate by $S\sqrt F$, where $S=10^6$, and put $H=FS^2$. The scaled sum belongs to $[U-c,U]$, with $c=1,U=40951398$ at 786 and $c=0,U=S\sqrt C$ otherwise. Write $z$ for the scaled pivot. The inequalities $z(U-z)\ge HK$ and $z\le UK/A$ give an initial interval $(a,b]$. If an entry has floored product $k$ with the pivot, its scaled value must lie in
 
-$$
+```math
 \left(\left\lfloor (Hk-1)/b\right\rfloor,\ 
 \left\lceil H(k+1)/a\right\rceil\right].
-$$
+```
 
 The routine `Init` groups entries with the same interval and the same floored product with the pivot. The routine `Visit` narrows the pivot interval using the sum and pairwise constraints. If $r$ is a lower bound on the sum of the floors in the row of an entry, the choice of pivot also implies that the scaled entry exceeds $ar/K$. For $r$ one can use either the sum of the edgewise lower bounds or the sum of the row's upper bounds minus the total shortfall allowed over the entire table.
 
@@ -91,12 +91,12 @@ The routine `Reject` relaxes the sum constraint outside the pivot to $P=\min(U-a
 
 The routine `Anchor` tries a reference vector with entries $q_i/\sqrt d$ and sum at least $B$. Join indices $i,j$ precisely when the upper bound on their floored product is at least $q_i q_j/d$. Let $r_i$ be the ratio of the actual entry to the reference entry. **Suppose that the real vector differs from the reference vector.** Then there exists $h>0$ such that
 
-$$
+```math
 I=\{i:r_i\le1-h\}\ne\varnothing,\quad J=\{j:r_j>1+h\},\quad
 \sum_I q_i\ge\sum_J q_j.
-$$
+```
 
-Integrating the two weights in $h$ from zero to infinity gives $\sum q_i(1-r_i)_+$ and $\sum q_i(r_i-1)_+$, respectively. The first integral is at least the second, and the first is positive. Otherwise every $r_i$ would be at least 1 and the sum constraint relative to the reference vector would force equality entry by entry. Hence throughout the interval of positive length on which $I$ is nonempty, it is impossible for $J$ always to have greater weight.
+Integrating the two weights in $h$ from zero to infinity gives $`\sum q_i(1-r_i)_+`$ and $`\sum q_i(r_i-1)_+`$, respectively. The first integral is at least the second, and the first is positive. Otherwise every $r_i$ would be at least 1 and the sum constraint relative to the reference vector would force equality entry by entry. Hence throughout the interval of positive length on which $I$ is nonempty, it is impossible for $J$ always to have greater weight.
 
 On each edge from $I$ to a vertex outside $J$, the actual product is at most $1-h^2$ times the reference product. It is **strictly below** the upper bound on the floored product, so the floor falls short by at least 1. Count edges internal to the set only once.
 
@@ -150,7 +150,7 @@ To recover the original vectors, split a numerator $w$ into $u,v$, trying only $
 
 ## Counts by target after reversing the merges
 
-At each plateau's left endpoint, apply the same reverse splitting procedure as for [$1\le M\le381$](real-interval-proof-through-381.md). The program uses rational numerators, allows the denominator to change after each split, and finally checks that every resulting numerator is an integer. The table gives the results.
+At each plateau's left endpoint, apply the same reverse splitting procedure as for [1 ≤ M ≤ 381](real-interval-proof-through-381.md). The program uses rational numerators, allows the denominator to change after each split, and finally checks that every resulting numerator is an integer. The table gives the results.
 
 | Target interval | Total optimizers after splitting | Counts of exact optimizers in increasing order of target | Lattice containing all positive coordinates |
 |---|---:|---|---|

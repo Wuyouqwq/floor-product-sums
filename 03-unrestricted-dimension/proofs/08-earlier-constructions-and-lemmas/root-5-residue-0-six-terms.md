@@ -3,10 +3,10 @@
 The [four-entry construction](../07-three-and-four-term-constructions/root-5-residue-0-four-terms.md) retains type 111 from the first two rows in Section 1 and changes the row selection only for $h\equiv2\bmod3$. The [known conditions for a three-entry construction](../07-three-and-four-term-constructions/root-5-residue-0-three-term-test.md) also use the type 111 sieving graph. Section 2 gives the bidirectional reflections, Section 3 checks real directions and adjacent states, and Section 4 extracts a finite set of candidate norms from cycles.
 
 The earlier construction sought at most eight positive integer numerators taking at most three distinct values and satisfying
-$$
+```math
 W=\sum b_i\equiv0\pmod5,\qquad
-5\binom{W/5}{2}-\sum_{i<k}\left\lfloor b_i b_k/5\right\rfloor=h .
-$$
+5\binom{W/5}{2}-\sum_{i \lt k}\left\lfloor b_i b_k/5\right\rfloor=h .
+```
 
 **Six-entry bound.** For every integer $h\ge0$ the relation above can be realized with at most six numerators taking at most three distinct values. No lower threshold on $h$ is needed. If the parameters correspond to the minimum sum for some target, remove numerators equal to 5 and fill with main entries as in the [plateau remainder theorem](../../02-counts-and-inverse-questions/recurring-counts.md).
 
@@ -29,9 +29,9 @@ Every row has $N\equiv2\bmod3$ and $f^2N\equiv1\bmod5$. The first three have $N\
 - For type 114 two roots are odd and one is divisible by 2 exactly once. Put the even root third and take $b_1=(5+u_1)/2$, $b_2=(5+u_2)/2$ and four copies of $b_3=(5+u_3/2)/2$. The residues of $2b_i-5$ modulo 5 at the three positions are then 123 or 342, allowing interchange of the first two positions.
 
 In each row multiply $2b_i-5$ by 3 modulo 5 to obtain the numerator residues $r_i$. Expanding according to multiplicity gives total numerator zero modulo 5 in every case. Substitution into
-$$
-40h=\sum_i(2b_i-5)^2-25\,\#\{i\}+8\sum_{i<k}(r_i r_k\bmod5)
-$$
+```math
+40h=\sum_i(2b_i-5)^2-25\,\#\{i\}+8\sum_{i \lt k}(r_i r_k\bmod5)
+```
 verifies the constants in the table. The program also checks $0\le h\le5$ directly using the original deficit formula.
 
 ## 2. Bidirectional reflections and two residue vectors
@@ -44,10 +44,10 @@ Fix $p=3$ or $5$. For $|a|^2=p$ take the matrix $B=pI-2aa^{\mathsf T}$. Then $B^
 Each list gives all isotropic lines modulo $p$. Since $-N$ is a nonzero square at both primes, each representation admits exactly two reflections at each prime. Indeed, the determinant square class of the binary form on $x^\perp\bmod p$ is $1/N$, so it has two isotropic lines. Membership of $a$ in one of these lines is equivalent to $p\mid Bx$. The reflected vector remains primitive since $p\nmid N$ and the matrix is invertible at all other primes.
 
 Put $m=3^\alpha,\ n=5^\beta$. Choose units $\lambda,\mu$ so that
-$$
+```math
 u=\lambda x\bmod m,\quad |u|^2\equiv2\bmod m,\qquad
 v=\mu x\bmod n,\quad |v|^2\equiv1\bmod n.
-$$
+```
 Unit square roots modulo 3 and 5 lift one digit at a time. At each prime there are two choices differing by sign. We have $\mu\bmod5=\pm f$ and both targets allow simultaneous negation. For type 114 also record the position of the unique even root.
 
 The program chooses one representative of $(u,v)$ under simultaneous coordinate permutations, simultaneous sign changes in corresponding coordinates and global negation of $u$. These operations also generate global negation of $v$. Specifically, try both overall signs of $u$. For each coordinate first make the centered representative of $v_i$ nonnegative. If it is zero, make $u_i$ nonnegative. Sort by $(v_i,u_i,[i\text{ is the even root position}])$ and take the lexicographically smaller of the two results. Denote the normalizing signed permutation by $G$. Transform the actual vector to $Gx$ and move the even root position accordingly.
@@ -61,9 +61,9 @@ To raise the state by one level, retain all new digits satisfying the norm congr
 Check the positive-root conditions at every intermediate result. If all three coordinates are nonzero modulo 5, their absolute residues must be $1,1,2$. Take the dot product of each row of the product of reflection matrices with the initial direction. Its sign determines how taking the absolute value of the integer coordinate changes the residue. Use target 113 for type 111 and target 112 for type 114, requiring in the latter case that the even root have absolute residue 1. For each possible target exclude two antipodal regions of successful directions, each defined by three strict homogeneous linear inequalities. The program cuts these regions successively from four octants representing the antipodal pairs. Specifically, if adjacent vertex rays $a,b$ have dot products $s,t$ of opposite signs with a boundary normal, introduce a primitive ray in direction $|t|a+|s|b$. When removing the intersection of three inequalities, successively keep the pieces defined by the first failed inequality. All operations use integers.
 
 **Second step.** The two available lines at each prime give four required moves. For each move the possible directions of the old and new states must intersect after transformation. If $p=3$, the new state is already determined modulo $m/3,n$. To restore modulus $m$, observe from
-$$
+```math
 B(u+mz)/3=Bu/3+(m/3)Bz
-$$
+```
 that the last digit can change only along the column space of $B\bmod3$. Thus there are just three candidates. Similarly denominator 5 gives only five candidates. Normalize each candidate as above. The actual transformation is $GB/p$. On lifting a level the program first checks the two moves for the prime whose exponent is increased. The state after each move, reduced by one digit, must occur at the preceding level.
 
 For each direction polygon check whether every one of these four moves can connect it to a retained polygon. If any move has no candidate, delete the piece. Iterate to stability. The program uses boundary normals for a necessary test. If the target polygon lies across a boundary, the interiors do not intersect. We must allow global negation of the target since only one hemisphere is kept. Retaining a few disjoint pieces merely relaxes the conditions. Before proceeding to the next level record only whether at least one piece of each state survives.
@@ -90,18 +90,18 @@ Finally discard all direction restrictions and connect states by modular informa
 Apply transformations with denominator 5 successively, starting in either direction and avoiding immediate backtracking. Write $A$ for the integer matrix just used and $B$ for the next, choosing a step with $BA\bmod5\ne0$. Both matrices have rank one modulo 5. The image line of the previous step is exactly the isotropic line that would reverse it. Distinct isotropic lines are not perpendicular, so the choice is possible. There are only finitely many states and possible previous matrices. Choosing in a fixed order must lead to a cycle.
 
 Let $l$ be the cycle length and $F$ the product of its integer matrices. Then $Q=F/5^l$ is orthogonal. The program checks $\operatorname{tr}F\not\equiv0\bmod5$ for every starting point. Thus $Q$ has a nonintegral rational trace and cannot have finite order. Otherwise its trace, a sum of roots of unity, would be an algebraic integer, and a rational algebraic integer is an integer. Consequently $Q$ has one real eigenaxis and a conjugate pair of eigenvalues that are not roots of unity. The actual vector repeats this cycle while remaining an integer point on the same sphere, so it must recur. At the start of the cycle it must therefore lie on the real eigenaxis. A direction for this axis is
-$$
+```math
 (F_{32}-F_{23},F_{13}-F_{31},F_{21}-F_{12}).
-$$
+```
 Divide out the common factor of the coordinates. Since the actual representation is primitive, the resulting axis vector has squared norm $N$.
 
-- Type 111 gives 74 candidate norms, the largest $26\,729\,891$. Substitution into the first three rows of the opening table, together with $0\le h\le5$, leaves 57 values of $h$ to check, the largest $1\,336\,499$.
-- Type 114 gives 134 candidate norms, the largest $325\,943\,894$. Substitution into the last row of the opening table requires only the additional checks $14,20,26,134,1490,5186,6704,195362$.
+- Type 111 gives 74 candidate norms, the largest $`26\,729\,891`$. Substitution into the first three rows of the opening table, together with $0\le h\le5$, leaves 57 values of $h$ to check, the largest $`1\,336\,499`$.
+- Type 114 gives 134 candidate norms, the largest $`325\,943\,894`$. Substitution into the last row of the opening table requires only the additional checks $14,20,26,134,1490,5186,6704,195362$.
 
 All 65 deficits can be realized directly with at most three numerators. In three positions enumerate the residues $r_i\in[0,4]$ whose sum is divisible by 5, writing $b_i=r_i+5a_i$. By the original formula the deficit equals that of the residue triple plus
-$$
+```math
 \sum_i\left(r_i a_i+5\binom{a_i}{2}\right).
-$$
+```
 If the remaining required difference is $t\ge0$, it suffices to enumerate each $a_i$ up to $\lfloor\sqrt{2t/5}\rfloor+2$. Use the sum of the first two terms to look up the third and verify the result with the original formula. Zero numerators can be deleted directly. Removing a numerator equal to 5 also preserves both the deficit and the residue. This eliminates every candidate counterexample and proves the theorem.
 
 ## 5. Independent reproduction

@@ -2,11 +2,11 @@
 
 **Theorem.** In unrestricted dimension, $g(M)<g(M+1)$ implies $1\le N(M)\le6$. Here $g(M)$ is the minimum sum subject to $\Phi(x)\ge M$, and $N(M)$ counts only exact optimizers, which satisfy $T(x)=g(M)$ and $\Phi(x)=M$, up to permutation and zero padding. The strict inequality means that $M$ is the right endpoint of a plateau, so every optimizer is exact. The upper bound is first attained at $M=216$ and is attained infinitely often thereafter. Although $N(215)=11$, we have $g(215)=g(216)$, so the hypothesis fails.
 
-For $1\le M\le380$ see the [table of individual results](../../../04-computations/exact-results-through-381.md) and the [interval proof over the reals](real-interval-proof-through-381.md). We treat $M\ge381$ below. First use the [unified formula](../../01-minimum-sum/minimum-sum-formula.md) to determine the main entry, numerator residue and offset attaining the minimum sum. Here we determine all equality cases row by row. The [global proof](52-families-and-endpoint-optimizers.md) separately rules out competing rows and real solutions outside the table. There are also independent uniqueness proofs for [$M=381$](uniqueness-at-213-and-381.md) and [$M=786$](five-critical-values.md).
+For $1\le M\le380$ see the [table of individual results](../../../04-computations/exact-results-through-381.md) and the [interval proof over the reals](real-interval-proof-through-381.md). We treat $M\ge381$ below. First use the [unified formula](../../01-minimum-sum/minimum-sum-formula.md) to determine the main entry, numerator residue and offset attaining the minimum sum. Here we determine all equality cases row by row. The [global proof](52-families-and-endpoint-optimizers.md) separately rules out competing rows and real solutions outside the table. There are also independent uniqueness proofs for [M = 381](uniqueness-at-213-and-381.md) and [M = 786](five-critical-values.md).
 
 ## Reading the two tables
 
-**Zero offset.** All scaled entries $t_i=\sqrt d\,x_i$ are integers. Since the total numerator satisfies $p=\sqrt d\,g(M)>28\sqrt d\ge3d$, we can directly use the table of periodic counts in [Maximum and number of equality cases on a fixed lattice](../../01-minimum-sum/fixed-lattices.md). After consolidation, odd numerators for main entry 2 have positive offset, so they add no zero-offset optimizer. The counts below are in order of $p\bmod d=0,1,\ldots,d-1$, combining both parities for $d=1$.
+**Zero offset.** All scaled entries $`t_i=\sqrt d\,x_i`$ are integers. Since the total numerator satisfies $`p=\sqrt d\,g(M)>28\sqrt d\ge3d`$, we can directly use the table of periodic counts in [Maximum and number of equality cases on a fixed lattice](../../01-minimum-sum/fixed-lattices.md). After consolidation, odd numerators for main entry 2 have positive offset, so they add no zero-offset optimizer. The counts below are in order of $p\bmod d=0,1,\ldots,d-1$, combining both parities for $d=1$.
 
 | $d$ | Exact optimizers when the zero-offset row gives the minimum sum |
 |---:|---|
@@ -33,7 +33,7 @@ For $1\le M\le380$ see the [table of individual results](../../../04-computation
 | 6 | 1 to 5 | 2 |
 | 7 | All | No positive offset |
 
-We use scaled coordinates $t_i=\sqrt d\,x_i$, with superscripts denoting multiplicity. We may append copies of $d$, their number uniquely determined by $g(M)$. Write $b_i=\lfloor t_i\rfloor,\ f_i=\{t_i\},\ B=\sum b_i,\ E=\sum f_i$. For $B=dn+j$ put $\Delta=\Phi-H_d(B)$, where $H_d(B)=d\binom n2+nj$.
+We use scaled coordinates $`t_i=\sqrt d\,x_i`$, with superscripts denoting multiplicity. We may append copies of $d$, their number uniquely determined by $g(M)$. Write $`b_i=\lfloor t_i\rfloor,\ f_i=\{t_i\},\ B=\sum b_i,\ E=\sum f_i`$. For $B=dn+j$ put $\Delta=\Phi-H_d(B)$, where $H_d(B)=d\binom n2+nj$.
 
 **Why must a reverse split preserve the contribution on each edge?** When two entries with product less than $d$ merge, $E<1$ ensures that $B,E$ are preserved and the objective cannot decrease. At a plateau's right endpoint the objective is already maximal among vectors of sum at most $g(M)$, so it must stay unchanged. A reverse split $u+v=t_i$ requires $uv<d$. The two entries contribute zero against one another and their total contribution against each other entry cannot increase, so each such contribution must remain unchanged. If $t_i t_k=md$, both $u t_k/d$ and $v t_k/d$ must be positive integers. In particular, $m=1$ precludes splitting either endpoint, and $m=2$ permits only equal halves. For smaller targets on the same plateau we must [allow the objective to decrease](reduction-to-integer-partitions.md).
 
@@ -41,11 +41,11 @@ We use scaled coordinates $t_i=\sqrt d\,x_i$, with superscripts denoting multipl
 
 By the [table of equality cases for main entries 1 and 2](main-value-1-or-2.md), the minimum offset for main entry 1 under $\Delta\ge1$ strictly exceeds $2/3$. Both positive offsets use main entry 2, with scaling parameter $d=4$. For offset $2/3$ take $(4/3,3^a)$, where $a=2,4$ correspond to odd and even numerators after consolidation, respectively. For offset $5/6$ take $(8/3,3^a)$, where $a=3,5$ correspond to odd and even numerators, respectively. The entry $8/3$ may also split into two copies of $4/3$. Since each extra 4 increases the consolidated numerator by 2, only one value of $a$ works for a given parity. The two offsets therefore give 1 and 2 optimizers, respectively.
 
-For [main entry $\sqrt2$](main-value-root-2.md) each positive offset gives a unique equality case. In particular, the last offset for even numerators corresponds to $\Delta=3$ and still gives only one optimizer.
+For [main entry √2](main-value-root-2.md) each positive offset gives a unique equality case. In particular, the last offset for even numerators corresponds to $\Delta=3$ and still gives only one optimizer.
 
 ## Main entry $\sqrt3$
 
-Uniqueness for offset $7\sqrt2-9$ was proved in the [analysis of main entry $\sqrt3$](main-value-root-3.md). For $\Delta\ge1$ the original program checked the open range $E<1/2$. We now include the boundary $E=1/2$ with $\Delta\ge1$. In the notation of that proof, $S=6\Delta+j(3-j)$ and $j=B\bmod3$, so $S\ge6$.
+Uniqueness for offset $7\sqrt2-9$ was proved in the [analysis of main entry √3](main-value-root-3.md). For $\Delta\ge1$ the original program checked the open range $E<1/2$. We now include the boundary $E=1/2$ with $\Delta\ge1$. In the notation of that proof, $S=6\Delta+j(3-j)$ and $j=B\bmod3$, so $S\ge6$.
 
 After merging we still have $b_i\le5$. At $E=1/2$ the bracketed expression controlling large integer parts in the original proof is at most $b(4-b)$. Thus if any $b\ge6$ occurs, even subtracting only 12 gives $S<18-12=6$. Repeatedly delete entries whose removal does not decrease $S$. Only integer entries can be deleted, since otherwise we would have $E<1/2$ while still satisfying $S\ge6$, contrary to the established lower bound.
 
@@ -61,9 +61,9 @@ Raising the upper endpoint by one integer unit puts $E=1/2$ strictly within the 
 
 After merging, the integer 1 cannot coexist with $3/2$. If a 5 occurs, split it into 3 and 2. The new pair contributes 2, the contribution against $3/2$ changes from 2 to $1+1$, and all other contributions remain unchanged, contradicting maximality of $\Phi$. Omit the copies of 3, which do not affect the increment, and let $a,b$ count the copies of 2 and 4, respectively. Substitution gives
 
-$$
+```math
 S=2+5a-a^2+b-b^2-4ab.
-$$
+```
 
 The condition $S\ge6$ requires $b=0,\ 1\le a\le4$. The four patterns $(3/2,2^a)$ give residues $0,2,1,0$, respectively. Each 2 has product exactly 3 with $3/2$, so neither endpoint can split. Splitting an integer 3 into 1 and 2 would decrease the total contribution against an external 2. Thus residue 0 gives exactly two optimizers and the other two residues give one each.
 
@@ -94,13 +94,13 @@ The only possible reverse split of an integer 5 is $1+4$, which reduces the tota
 
 ## Main entry $\sqrt6$
 
-We need only consider a nonzero residue with $E=2/5$ and $\Delta=2$. Then $C=24+j(6-j)\ge29$. Use the [quadratic bound for main entry $\sqrt6$](main-value-root-6-or-root-7.md). If no pair of type $(2,5)$ has a carry after merging, the rows with no carries and with carries only of type $(1,5)$ still give $C\le28+(2/5)^2<29$ at $e=2/5$. We have made the bound on the sum of the fractional parts non-strict, but the sole additional possible carry type $(2,5)$ was excluded separately. Thus some pair of type $(2,5)$ must have a carry. Its product is at least 12, forcing the entire fractional part onto the entry of class 2. This entry is $12/5$ and all others are integers.
+We need only consider a nonzero residue with $E=2/5$ and $\Delta=2$. Then $C=24+j(6-j)\ge29$. Use the [quadratic bound for main entry √6](main-value-root-6-or-root-7.md). If no pair of type $(2,5)$ has a carry after merging, the rows with no carries and with carries only of type $(1,5)$ still give $C\le28+(2/5)^2<29$ at $e=2/5$. We have made the bound on the sum of the fractional parts non-strict, but the sole additional possible carry type $(2,5)$ was excluded separately. Thus some pair of type $(2,5)$ must have a carry. Its product is at least 12, forcing the entire fractional part onto the entry of class 2. This entry is $12/5$ and all others are integers.
 
 If an integer $b\ge7$ occurs, split it into $6,b-6$. The new pair contributes $b-6$. Only the total contribution against $12/5$ can decrease, by at most 1, and for $b=7$ even that contribution stays unchanged. In all cases this contradicts maximality of $\Phi$. After merging, no 1 or 2 can remain, since its product with $12/5$ would be less than 6. Omit the copies of 6, which do not affect the increment, and let $a,b,m$ count the copies of 3, 4 and 5, respectively, with $m\ge1$. Substitution gives
 
-$$
+```math
 C=8+m(10-m)+3a(4-a-2m)+4b(2-b-m).
-$$
+```
 
 For $m=1,2$ the expression is at most 20 and 24, respectively. When $m\ge3$ and $a+b>0$, the last two terms sum to at most $-8$, again precluding 29. Hence $a=b=0,\ 3\le m\le7$. The five values of $m$ give distinct nonzero residues.
 

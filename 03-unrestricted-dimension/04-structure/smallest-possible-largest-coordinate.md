@@ -1,8 +1,8 @@
 # How small can the largest coordinate of an exact optimizer be?
 
-For a positive integer target $M$, let $b(M)$ be the minimum of the largest coordinate over all exact optimizers. That is, impose $T(x)=g(M)$ and $\Phi(x)=M$, then minimize $\max_i x_i$. If $N(M)=0$, we leave $b(M)$ undefined. For instance, at $M=58\,324$ every optimizer satisfies $\Phi(x)=58\,325$.
+For a positive integer target $M$, let $b(M)$ be the minimum of the largest coordinate over all exact optimizers. That is, impose $T(x)=g(M)$ and $\Phi(x)=M$, then minimize $\max_i x_i$. If $N(M)=0$, we leave $b(M)$ undefined. For instance, at $`M=58\,324`$ every optimizer satisfies $`\Phi(x)=58\,325`$.
 
-**The maximum of $b(M)$ is $35/\sqrt{105}=\sqrt{35/3}$, attained only at $M=213$.** Excluding that point, the maximum is $\sqrt7$, first attained at target $193\,162$. On the ten targets from $193\,162$ to $193\,171$, $g$ is constant and each target satisfies $b(M)=\sqrt7$. Even if we exclude all plateau right endpoints, the sharp upper bound is still $\sqrt7$.
+**The maximum of $b(M)$ is $35/\sqrt{105}=\sqrt{35/3}$, attained only at $M=213$.** Excluding that point, the maximum is $\sqrt7$, first attained at target $`193\,162`$. On the ten targets from $`193\,162`$ to $`193\,171`$, $g$ is constant and each target satisfies $b(M)=\sqrt7$. Even if we exclude all plateau right endpoints, the sharp upper bound is still $\sqrt7$.
 
 **There are exactly twelve possible values of $b(M)$.** The tables give the first occurrence of each.
 
@@ -22,9 +22,7 @@ First compute $g(M)$ by the [unified formula](../01-minimum-sum/minimum-sum-form
 2. **Positive offset.** Among the 52 families of representatives in the unified formula, choose a vector satisfying $\Phi(x)=M$ and $T(x)=g(M)$. Its largest coordinate equals $b(M)$. Equivalently, consult the positive-offset table below.
 3. **Integer $g(M)=k$.** If $M=\binom k2$, then $b(M)=1$. Otherwise $b(M)=2$.
 4. **Other zero-offset cases $g(M)=p/\sqrt d$.** Write $p=dn+r$ with $0\le r<d$ and set
-   $$
-   H_d(p)=d\binom n2+nr,\qquad h=H_d(p)-M.
-   $$
+   $`\displaystyle H_d(p)=d\binom n2+nr,\qquad h=H_d(p)-M.`$
    For $d=5,6,7$ we have $b(M)=\sqrt d$. For $d=2,3$ use the table below.
 
 | Lattice parameter | Necessary and sufficient condition for $b(M)=\sqrt d$. Otherwise $b(M)=(d+1)/\sqrt d$ |
@@ -51,12 +49,12 @@ We use the [minimum sum formula](../01-minimum-sum/minimum-sum-formula.md), [all
 
 For $M\le380$ the lower bounds follow directly from [all real solutions](../proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md). A target-by-target check is given at the end. For the four special targets we may take the following vectors in order.
 
-$$
+```math
 (4,3,3,2)/\sqrt6,\qquad
 (6,4,4,4,3,3)/\sqrt{12},\qquad
 (8,8,5,5,5,5,4)/\sqrt{20},\qquad
 (15^{[7]},21^{[4]},35)/\sqrt{105}.
-$$
+```
 
 The last vector is the unique exact optimizer at $M=213$. The two vectors for $M=17,31$ lie outside the usual lattices.
 
@@ -75,19 +73,19 @@ Conversely, if the largest coordinate is less than 2, lattice reduction leaves o
 
 ## Constructing optimizers on the $1/\sqrt d$ lattice by deficit $h$
 
-Write each entry as a numerator divided by $\sqrt d$, where $d\in\{2,3,5,6,7\}$. The standard vector of total numerator $p-1$ satisfies $T=(p-1)/\sqrt d<g(M)$, so
+Write each entry as a numerator divided by $\sqrt d$, where $`d\in\{2,3,5,6,7\}`$. The standard vector of total numerator $p-1$ satisfies $T=(p-1)/\sqrt d<g(M)$, so
 
-$$
+```math
 M>H_d(p-1),\qquad h\le \lfloor(p-1)/d\rfloor-1\le n-1.
-$$
+```
 
 The case $h<0$ is possible only for $d=5,6,7$. If $M$ is a plateau right endpoint, take the representative from the unified formula. Every other target satisfying $M>H_d(p)$ has $d=6$ or $7$, with $r=0$ and $h=-1$. Split one numerator $d$ into $3$ and $d-3$. The two new entries contribute 1 together, and their total contribution in pairs with the remaining numerators $d$ is unchanged.
 
 Now suppose $h\ge0$. Choose any $m\equiv p\pmod d$ with $0\le m\le p$. Keep $(p-m)/d$ copies of numerator $d$ and express the remaining $m$ as any sum of positive integers. If the new entries contribute $u$ among themselves, the deficit $H_d(p)-\Phi(x)$ for the entire vector is exactly
 
-$$
+```math
 H_d(m)-u. \tag{1}
-$$
+```
 
 Indeed, each retained numerator $d$ contributes a total of $m$ in pairs with the new numerators.
 
@@ -97,16 +95,16 @@ First ask whether every numerator can be at most $d$. After removing all numerat
 
 When the condition fails, choose $m=da+r$ such that
 
-$$
-H_d(m)\le h<H_d(m+d)=H_d(m)+m,
+```math
+H_d(m)\le h \lt H_d(m+d)=H_d(m)+m,
 \qquad v=h-H_d(m).
-$$
+```
 
 Start with $m$ copies of numerator 1. At each step merge one of them with a retained $d$ to form $d+1$. Their total contribution in pairs with the remaining $1,d,d+1$ is unchanged. Only their mutual pair disappears, decreasing $\Phi$ by exactly 1. After $v$ steps the numerators are as follows.
 
-$$
+```math
 1^{[m-v]},\qquad (d+1)^{[v]},\qquad d^{[n-a-v]} .
-$$
+```
 
 Here $v<m$ and $H_d(m)\ge a-1$, so $a+v\le h+1\le n$ and all multiplicities are nonnegative.
 
@@ -116,9 +114,9 @@ For the lower bound, suppose $d=2,3$ and all numerators are smaller than $d$. No
 
 For $h=0$ use the standard vector. Otherwise take the least nonnegative integer $m$ satisfying $m\equiv p\pmod d$ and $H_d(m)\ge h$. Since $H_d(p)\ge h$, we have $m\le p$. Put
 
-$$
-u=H_d(m)-h,\qquad 0\le u<m-d.
-$$
+```math
+u=H_d(m)-h,\qquad 0\le u \lt m-d.
+```
 
 The last strict inequality follows from $H_d(m-d)<h$. We need only construct positive numerators below $d$ with sum at most $u+d$ and internal contribution exactly $u$. Adding copies of numerator 1 to bring the sum to $m$ leaves the internal contribution unchanged.
 
@@ -135,33 +133,33 @@ Each row is readily checked. Pairs of twos contribute zero. In each row allowing
 
 **Why can the largest coordinate never be less than $\sqrt d$?** For primes $5,7$ apply the integral product condition again. If $d=6$ and all numerators are below 6, a product is integral only when numerator 3 is paired with 2 or 4. Let $P$ be the sum of the numerators equal to 3 and $Q$ the sum of the others. Scale the two groups by $e^t,e^{-t}$, respectively. Integer products stay unchanged. For sufficiently small $|t|$ the floors of all other products also stay unchanged. Thus $Pe^t+Qe^{-t}$ is minimized at $t=0$, giving $P=Q=p/2$. There are therefore $p/6$ copies of numerator 3, and each pair of corresponding entries has a product with fractional part $1/2$. Hence
 
-$$
+```math
 \frac p6\left(\frac p6-1\right)\frac12
 \le T^2-2M
 <\frac{8p}{6}.
-$$
+```
 
 On the right take $T=p/\sqrt6$ and use $M>H_6(p-1)\ge(p-1)(p-7)/12$. The inequality implies $p<102$. Moreover, there are at least $p/8$ even numerators and the product of any two corresponding entries has fractional part at least $1/3$. Including the sum of the squares of the entries gives
 
-$$
+```math
 T^2-2M\ge
 \frac{5p}{12}+\frac12\frac p6\left(\frac p6-1\right)
 +\frac13\frac p8\left(\frac p8-1\right).
-$$
+```
 
 The right side uses the respective lower bounds $3P/6,2Q/6$ for the sums of squares of the entries with odd and even numerators. Combining with the preceding strict upper bound gives $p<55$. But $M\ge381$ implies $p^2\ge12M$, hence $p>67$, a contradiction.
 
-## Why does $b(M)$ first attain $\sqrt7$ at $M=193\,162$?
+## Why does $b(M)$ first attain $\sqrt7$ at $`M=193\,162`$?
 
 At $T=p/\sqrt7$ the largest $\Phi$ among zero-offset representatives is $H_7(p)+1+[7\mid p]$. For each $8\le p<1648$ the program below finds a standard vector with strictly smaller sum and $\Phi$ at least as large. For $p\le7$ this upper bound is at most 2, already covered by the classification of small targets.
 
 At $p=1648$ compare all standard vectors satisfying $T<1648/\sqrt7$. In the order $d=1,2,3,5,6,7$, the maxima of $\Phi$ are
 
-$$
+```math
 193131,\quad193160,\quad193142,\quad193071,\quad193040,\quad192935.
-$$
+```
 
-Except for $d=2$, even increasing $\Phi$ by 3 through a positive offset cannot reach $193\,162$. For $d=2$ the total numerator 880 is even. The remainder $1648\sqrt{2/7}-880$ lies strictly between the positive offsets $17\sqrt{10}/5-10$ and $6\sqrt{10}-18$, so $\Phi$ increases by at most 1. Thus for $T<1648/\sqrt7$ the maximum of $\Phi$ is $193\,161$. At $T=1648/\sqrt7$ we attain $H_7(1648)+1=193171$, which determines the entire plateau.
+Except for $d=2$, even increasing $\Phi$ by 3 through a positive offset cannot reach $`193\,162`$. For $d=2$ the total numerator 880 is even. The remainder $1648\sqrt{2/7}-880$ lies strictly between the positive offsets $17\sqrt{10}/5-10$ and $6\sqrt{10}-18$, so $\Phi$ increases by at most 1. Thus for $T<1648/\sqrt7$ the maximum of $\Phi$ is $`193\,161`$. At $T=1648/\sqrt7$ we attain $H_7(1648)+1=193171$, which determines the entire plateau.
 
 ~~~python
 from math import isqrt

@@ -1,6 +1,6 @@
 # Why can the counts at neighboring targets differ by a factor of several thousand?
 
-On a single plateau with $g(M)=639\,385\sqrt2$, increasing the target by 1 multiplies the number of exact optimizers with at most three distinct positive values by **more than 4,919**, while the minimum number of exceptions **falls from 128 to 2**.
+On a single plateau with $`g(M)=639\,385\sqrt2`$, increasing the target by 1 multiplies the number of exact optimizers with at most three distinct positive values by **more than 4,919**, while the minimum number of exceptions **falls from 128 to 2**.
 
 Let $K_3(M)$ count the exact optimizers with at most three distinct positive values, ignoring zeros and permutations. For each optimizer, remove all occurrences of a most frequent positive value. The remaining positive entries are its exceptions. If $K_3(M)>0$, let $R_3(M)$ be the minimum number of exceptions among these optimizers.
 
@@ -12,7 +12,7 @@ Let $K_3(M)$ count the exact optimizers with at most three distinct positive val
 
 Of the 133 optimizers at the middle target, [only one has exactly 128 exceptions](../../04-computations/from-128-exceptions-to-2.md). A parity condition explains the differences among the three targets.
 
-For a smaller example, [targets 334 through 336](../../reader.html#score/335) have counts **11, 1, 9** and minimum numbers of exceptions **2, 6, 1**. For [targets 2,712 through 2,714](../../reader.html#score/2713) the corresponding sequences are **56, 1, 68** and **2, 14, 1**. In each example only one optimizer meets the restriction at the middle target. [Targets satisfying $K_3(M)=1$ have been classified completely](one-optimizer-with-at-most-three-values.md).
+For a smaller example, [targets 334 through 336](../../reader.html#score/335) have counts **11, 1, 9** and minimum numbers of exceptions **2, 6, 1**. For [targets 2,712 through 2,714](../../reader.html#score/2713) the corresponding sequences are **56, 1, 68** and **2, 14, 1**. In each example only one optimizer meets the restriction at the middle target. [Targets satisfying K₃(M) = 1 have been classified completely](one-optimizer-with-at-most-three-values.md).
 
 ## 1. How does the parity of the deficit affect the count when $g(M)=n\sqrt2$?
 
@@ -20,9 +20,9 @@ Suppose $g(M)=n\sqrt2$. A vector consisting of $n$ copies of $\sqrt2$ has $\Phi=
 
 - **Even $h$.** Merging two copies of numerator 2 into a 4 decreases $\Phi$ by 2. Merging three copies of 2 into a 6 decreases $\Phi$ by 6. Thus each nonnegative integer solution of $x+3y=h/2$ gives a vector with $x$ copies of 4, $y$ copies of 6 and all other numerators equal to 2. This construction alone gives $\lfloor h/6\rfloor+1$ optimizers.
 - **Odd $h$.** Even numerators contribute an even amount to the deficit. The number of odd numerators is even, so if they were all equal the deficit would still be even. We therefore need two distinct odd numerators in addition to 2, each with odd multiplicity. If they are $2a+1,2b+1$ with multiplicities $u,v$, respectively, and $u+v=2q$, then
-$$
+```math
  h=q(q-1)+ua^2+vb^2 .
-$$
+```
 
 The opening targets have deficits 637,940, 637,939 and 637,938. Numerators 2, 4 and 6 alone give 106,324 optimizers at each outer target and none at the middle one. In general, for even $h$ the count has order $h$, while for odd $h$ it typically has order only $\sqrt h$. Two extra optimizers off the lattice sometimes occur in the even case without affecting the growth rate. At the middle target, allowing a fourth distinct positive value reduces the minimum number of exceptions from 128 to 3.
 
@@ -56,10 +56,10 @@ By “typical” we mean that for any arbitrarily small positive $\delta$ and al
 
 ### Determining the class from residues
 
-A zero-offset plateau here means $g(M)=p/\sqrt d$, where $d\in\{1,2,3,5,6,7\}$, $p=dn+j$ and $0\le j<d$. Put
-$$
+A zero-offset plateau here means $g(M)=p/\sqrt d$, where $`d\in\{1,2,3,5,6,7\}`$, $p=dn+j$ and $0\le j<d$. Put
+```math
  h=d\binom n2+nj-M,\qquad s=h\bmod d.
-$$
+```
 On a given plateau, each increase of 1 in $M$ decreases $s$ by 1 modulo $d$. Each row below starts at $s=0$ and lists one period **in increasing order of the target**.
 
 | $d$ | $j$ | One period |
@@ -75,17 +75,17 @@ On a given plateau, each increase of 1 in $M$ decreases $s$ by 1 modulo $d$. Eac
 The rows follow by expanding the [congruence criteria for the three classes](../proofs/06-restricted-counts/counting-with-at-most-three-values.md). All three rates can occur together only for $d=6,j=0$. Reading high–medium–low–medium–medium–low cyclically, exactly three starting points yield triples containing all three rates, giving precisely the orders above. Reading in reverse changes the orders.
 
 **Can we compare the counts pointwise?** For sufficiently large deficit $h$ the [pointwise estimates](../proofs/06-restricted-counts/three-values-estimates-and-limit-laws.md) give counts $\asymp h,\asymp h^{3/4}$ for the high and medium classes, respectively. For the low class and every sufficiently large deficit we have
-$$
+```math
  \sqrt h\ll K_3\ll_\epsilon h^{7/11+\epsilon} .
-$$
+```
 See the [square-root lower bound](../proofs/06-restricted-counts/three-values-square-root-lower-bound.md) and the [pointwise upper bound](../proofs/06-restricted-counts/two-nonmultiple-numerators.md). Since $7/11<3/4$, counts at neighboring positions of different classes must be ordered according to the rates in the table once the deficit is sufficiently large. Within a class the counts can still fluctuate.
 
 ## 3. Why does a step of 210 preserve the growth class?
 
 Compare the growth exponents at two targets as follows. Fix a step $t\ge1$ and choose $M$ uniformly from $1,\ldots,X-t$. To allow for $K_3=0$, add 1 to each count before taking its logarithm. Define
-$$
+```math
  D_t=\frac{\log(1+K_3(M+t))-\log(1+K_3(M))}{\log X}.
-$$
+```
 The limiting distribution of $D_t$ is supported on the five values below. The percentages give the limiting masses, obtained for example by taking sufficiently small disjoint neighborhoods and then letting $X$ grow.
 
 | Step | $-1/4$ | $-1/8$ | $0$ | $1/8$ | $1/4$ |
@@ -97,27 +97,27 @@ The limiting distribution of $D_t$ is supported on the five values below. The pe
 | 30 | 0.000262% | 0 | 99.999476% | 0 | 0.000262% |
 | 210 | 0 | 0 | 100% | 0 | 0 |
 
-**For two targets on the same zero-offset plateau with nonnegative deficits, a step of 210 preserves the class. It is the smallest positive step with this property.** It is the least common multiple of $2,3,5,6,7$. Every smaller positive step fails to be divisible by some prime $d\in\{2,3,5,7\}$. In the row for that $d$ and $j=0$, some positions then switch between high and low. Equal classes need not give equal counts.
+**For two targets on the same zero-offset plateau with nonnegative deficits, a step of 210 preserves the class. It is the smallest positive step with this property.** It is the least common multiple of $2,3,5,6,7$. Every smaller positive step fails to be divisible by some prime $`d\in\{2,3,5,7\}`$. In the row for that $d$ and $j=0$, some positions then switch between high and low. Equal classes need not give equal counts.
 
 ### Limiting probabilities of the changes
 
 Write $P_d$ for the limiting proportion corresponding to each fixed triple $(d,j,s)$. By Section 2 of the [plateau integral formula](../proofs/06-restricted-counts/counting-with-at-most-three-values.md), all triples with fixed $d$ have equal frequency,
-$$
+```math
  P_d=\frac1{d^2}\int_{a_d}^{c_*}
  \sqrt d\prod_{e\ne d}\left[1-\sqrt e\,(z-a_e)\right]_0^1\,dz,\quad
  a_d=\frac{\sqrt d-1}2,\quad c_*=\sqrt2-\frac12.
-$$
+```
 Here $e$ runs over the six lattice parameters, and the brackets truncate to $[0,1]$. The fixed-length portions near plateau endpoints and the cases with nonzero offsets together account for only $O_t(\sqrt X)$ targets, which do not affect the limit. Elsewhere use the period table in the previous section to compute the difference of the growth exponents at the two positions and sum the corresponding weights. Since the number of positions is fixed, the proportion for which at least one count falls outside its typical range can still be made arbitrarily small. This also gives the joint distribution for any fixed length.
 
-For example, high–low–high occurs only for $d=2,j=0$ with $s=1$ at the middle target and has proportion $P_2=8.31693619\ldots\%$. Each possible order containing all three rates once has proportion $P_6=0.00691819\ldots\%$. In one step the proportion rising two levels exceeds the proportion falling two levels by $P_6$, while the proportion rising one level falls short of the proportion falling one level by $2P_6$.
+For example, high–low–high occurs only for $d=2,j=0$ with $s=1$ at the middle target and has proportion $`P_2=8.31693619\ldots\%`$. Each possible order containing all three rates once has proportion $`P_6=0.00691819\ldots\%`$. In one step the proportion rising two levels exceeds the proportion falling two levels by $P_6$, while the proportion rising one level falls short of the proportion falling one level by $2P_6$.
 
 ## 4. The largest ratio of counts on a single plateau
 
 Fix $t$ and consider only pairs with $1\le M<M+t\le X$, $g(M)=g(M+t)$ and positive $K_3$ at both targets. Divide the larger count by the smaller and let $J_t(X)$ denote the maximum of these ratios. Then
-$$
+```math
  J_t(X)\asymp_t X^{1/4}\quad(210\nmid t),\qquad
  J_t(X)\ll_{t,\epsilon} X^{3/44+\epsilon}\quad(210\mid t).
-$$
+```
 
 For two targets on one plateau, bounded deficits give bounded counts. Otherwise the deficits differ by the fixed amount $t$, so the pointwise estimates bound the ratio by $O_t(h^{1/2})$. Since $h=O(\sqrt X)$, the first upper bound follows. Whenever some prime parameter $d$ does not divide $t$, the previous section gives a positive proportion of pairs at distance $t$ in the high and low classes, in both orders. Restricting to the typical ranges gives the lower bound. For $t=1$, the positive proportion of high–low–high triples also proves the simultaneous comparison with both neighbors in Section 1.
 
@@ -126,14 +126,14 @@ If $210\mid t$, the endpoints belong to the same class. Within the high and medi
 ### The count can decrease while the minimum number of exceptions increases
 
 For every $\epsilon>0$ and all sufficiently large $X$, among the first $X$ targets there are at least $X^{1-\epsilon}$ values of $M$ for which $M-1,M,M+1$ lie on the same plateau and
-$$
+```math
  R_3(M-1)=R_3(M+1)=2,\qquad
  R_3(M)\gg_\epsilon\frac{\log X}{(\log\log X)^2},
-$$
-$$
+```
+```math
  \frac{\min(K_3(M-1),K_3(M+1))}{K_3(M)}
  \ge X^{1/4-\epsilon}.
-$$
+```
 
 It suffices to consider $0<\epsilon<1/4$. In [Section 4 of the proof on jumps in exception counts](spikes-in-minimum-exceptions.md), replace $\epsilon$ by $\epsilon/8$. The resulting set of at least $X^{1-\epsilon/8}$ positions has $d=2,j=0$ and odd $h$. Discard the at most $O(X^{1-\epsilon/3})$ positions with $h<X^{1/2-\epsilon/3}$. At every remaining position both neighboring deficits are even and both counts are $\gg X^{1/2-\epsilon/3}$. By the [average upper bound for two numerators not divisible by the lattice parameter](../proofs/06-restricted-counts/counting-with-at-most-three-values.md), on each plateau the counts at all odd deficits sum to $O(X^{3/4})$. Summing over all plateaus, only $O(X^{1-\epsilon/3})$ targets have odd $h$ and count exceeding $X^{1/4+\epsilon/3}$. Discard these targets as well.
 

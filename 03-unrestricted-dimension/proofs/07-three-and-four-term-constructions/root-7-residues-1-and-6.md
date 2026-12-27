@@ -1,10 +1,10 @@
 # Four terms and a three-term criterion for residues 1 and 6 on the square-root-of-7 lattice
 
 **Four-term bound.** For every integer $h\ge-1$ and each of the residues $j=1,6$ there are at most four positive integer numerators $b_i$, taking at most three distinct values, such that
-$$
+```math
 W=\sum b_i=7a+j,\qquad
-7\binom a2+aj-\sum_{i<k}\left\lfloor\frac{b_i b_k}7\right\rfloor=h.
-$$
+7\binom a2+aj-\sum_{i \lt k}\left\lfloor\frac{b_i b_k}7\right\rfloor=h.
+```
 For $h=-1$ the two cases also admit $(3,5)$ and $(2,4)$, respectively. Deleting a numerator 7 leaves both the residue and the deficit unchanged.
 
 **Range of the three-term construction.** Classify nonnegative deficits $h$ modulo 495. Part I proves that three terms suffice in 219 classes, and Part II adds another 192, giving **411 classes** for each residue. Part II begins with a list of the remaining 84 classes. In those classes [three terms are known to suffice](effective-three-term-threshold.md) for $h\le10^6$ and for all sufficiently large $h$. It remains open whether three terms suffice for every intervening deficit still uncovered.
@@ -19,7 +19,7 @@ Assume $h\ge0$. The [six-term proof](../08-earlier-constructions-and-lemmas/root
 
 ### 1. Selecting a row
 
-Write $m=(m_1,m_2,m_3)$, use $s=1$ for $111$ and $s=2$ for $112$, and set $n=(56h+c)/s$. First consider $h\bmod45\notin\{23,38\}$.
+Write $m=(m_1,m_2,m_3)$, use $s=1$ for $111$ and $s=2$ for $112$, and set $n=(56h+c)/s$. First consider $`h\bmod45\notin\{23,38\}`$.
 
 | $h\bmod15$ | $m$ | $c$ | $n$ |
 |---|:---:|---:|---|
@@ -34,21 +34,21 @@ Write $m=(m_1,m_2,m_3)$, use $s=1$ for $111$ and $s=2$ for $112$, and set $n=(56
 
 All these values of $n$ are positive integers. Pattern $111$ gives $n\equiv3\pmod8$ and pattern $112$ gives $n\equiv2\pmod4$. The following conditions can be verified by hand or by enumerating $h\bmod45$.
 
-- Every row satisfies $n\bmod5\in\{1,4\}$.
-- The first row gives $7\mid n$. All other rows give $n\bmod7\in\{3,5,6\}$.
+- Every row satisfies $`n\bmod5\in\{1,4\}`$.
+- The first row gives $7\mid n$. All other rows give $`n\bmod7\in\{3,5,6\}`$.
 - In the range considered here, $h\equiv8\pmod{45}$ gives $9\mid n$, and all other classes give $n\equiv2\pmod3$.
 
 Set $t=3$ if $9\mid n$ and $t=1$ otherwise. By the [primitive three-square theorem](https://www.ias.edu/sites/default/files/video/jean.pdf#page=2) take a primitive vector $x$ with $|x|^2=n/t^2$. Since $t$ is odd, dividing out $t^2$ leaves the parity conditions unchanged. Write $z=tx$. In pattern $111$ the three roots are odd and we take $u=z$. In pattern $112$ put the unique even root first and take
-$$
+```math
 u=(z_2+z_1,z_2-z_1,z_3)
-$$
+```
 or interchange $z_2,z_3$ before doing so. In either case all entries of $u$ are odd and $\sum m_i u_i^2=sn$.
 
 Let $\delta=1$ for $j=1$ and $\delta=-1$ for $j=6$. Expand $4\delta|u_i|\bmod7$ with multiplicities $m_i$ into a list $(r_a)$. We require
-$$
+```math
 \sum r_a\equiv1\pmod7,\qquad
-49\sum_i m_i-24-8\sum_{a<b}(r_ar_b\bmod7)=c. \tag{1}
-$$
+49\sum_i m_i-24-8\sum_{a \lt b}(r_ar_b\bmod7)=c. \tag{1}
+```
 When these hold, take the numerators $(7+|u_i|)/2$ with the prescribed multiplicities. See [Section 1 of the six-term proof](../08-earlier-constructions-and-lemmas/root-7-residues-1-and-6-six-terms.md) for the equivalent formulation. The factor $\delta$ acts only on the formal residues. The actual signs must be determined from the real direction.
 
 ### 2. Modular labels and transformations
@@ -56,9 +56,9 @@ When these hold, take the numerators $(7+|u_i|)/2$ with the prescribed multiplic
 Use the ordinary three-square labels $(r,e,v)$ of [Sections 3–5 of the six-term proof](../08-earlier-constructions-and-lemmas/root-7-residues-1-and-6-six-terms.md). These consist of the primary residue $r=\lambda t x\bmod R$ and two projective vectors representing $x$ modulo $D=3^\alpha,F=5^\beta$. Take $R$ equal to 7 or 49. Put $K=n\bmod7$ and choose $\lambda\equiv\delta\pmod7$ with $\lambda^2 n\equiv K\pmod R$. Lift $R$ only when $7\nmid n$. Projective normalization sets the first unit coordinate to 1. Pattern $111$ allows arbitrary coordinate permutations, while pattern $112$ allows interchange of the last two roots. Both allow arbitrary changes of sign. Transform the three modular labels simultaneously, choose the least representative in the order $(r\bmod7,r,e,v)$ and transform the actual direction accordingly.
 
 For $p=3,5,7$ use the integer matrices $B$ at the start of the source file, with $B^{\mathsf T}B=p^2I$. Move to $Bx/p$ only when $Bx$ vanishes modulo $p$. These moves preserve the required parity pattern. At each split prime, meaning one at which $-n$ is a nonzero square, the program checks that each state has two available directions. For a label $y$ modulo $p^a$ all possible new labels lie in
-$$
-By/p+i p^{a-1}w\pmod{p^a},\qquad 0\le i<p,\tag{2}
-$$
+```math
+By/p+i p^{a-1}w\pmod{p^a},\qquad 0\le i \lt p,\tag{2}
+```
 where $w$ is any nonzero column of $B$ modulo $p$. This follows because $B\bmod p$ has rank one. At other moduli apply $B/p$ directly, omitting the denominator for projective labels if desired.
 
 Two special cases arise.
@@ -75,9 +75,9 @@ Start with the eight octants at each state. Try a segment of moves of denominato
 Under every required move, the image of each remaining directional region must intersect some successor region in a set with nonempty interior. The program checks a necessary condition. Each inward normal on either side must have positive dot product with at least one vertex on the other side. If $T$ is the numerator matrix of the move, both vertices and inward normals can be transformed by $T$ since $T$ is a positive multiple of an isometry. All actual candidate output roots are odd and therefore nonzero. In finitely many sieve rounds we may keep the modular labels fixed and perturb the real direction slightly to avoid finitely many cutting boundaries and their preimages without changing any actual signs. Thus restricting to regions with nonempty interior loses no genuine counterexamples.
 
 Five of the first nine graphs also use the interchange test from [Section 4 of the proof for residues 3 and 4](../08-earlier-constructions-and-lemmas/root-7-residues-3-and-4-seven-terms.md). For coprime denominators $p,q$, given a two-step integer numerator matrix $A_q G A_p$ with $G$ an allowed signed permutation, there are matrices for the opposite order satisfying
-$$
+```math
 A_q G A_p=G' A'_p A'_q.
-$$
+```
 The program checks this identity for every case in the matrix table. If the left side divided by $pq$ takes the actual vector to an integral vector, invertibility of $A'_p$ modulo $q$ ensures divisibility at the first step of the alternative path as well. Both paths can use the same normalized endpoint. Thus for every edge $X\to Y$ and every move at a different prime from $Y$, at least one surviving successor region $Z$ must also be reachable from $X$ by taking the other prime first and the original prime second. The program keeps all normalizing matrices tied for the minimum. It repeatedly deletes edges failing the test and regions left without a successor for any one move.
 
 One level for constant 28 also requires that the two-step image of $X$ could intersect $Z$. If the reordered path to this region has a unique numerator matrix, the matrices for the two paths must agree as well. The program caches the position of a successor that passed the test. It reuses that position only when the corresponding adjacency list has unchanged length, the target survives and the current interchange conditions still hold. Since adjacency lists change only by order-preserving deletion, the earlier two-step intersection test remains valid.
@@ -93,7 +93,7 @@ For $h\equiv23,38\pmod{45}$ choose $m,c$ from the following table and again use 
 | 8 | 112 | 12 | $28h+6$ | 3, 7, 11 | 5 |
 | 6, 10 | 112 | 164 | $28h+82$ | 5, 7, 11 | 3 |
 
-**Counting the 219 three-term classes.** The $111$ rows of Section 1 cover $h\bmod15\in\{2,3,5,6,11,14\}$ and $h\bmod45=8$, a total of $6\cdot3+1=19$ classes modulo 45. The first row above adds five residues modulo 11 for each of 23 and 38. Since 45 and 11 are coprime, this gives $19\cdot11+2\cdot5=219$ classes modulo 495. All deficits requiring separate verification in Section 5 also admit solutions with at most three terms.
+**Counting the 219 three-term classes.** The $111$ rows of Section 1 cover $`h\bmod15\in\{2,3,5,6,11,14\}`$ and $h\bmod45=8$, a total of $6\cdot3+1=19$ classes modulo 45. The first row above adds five residues modulo 11 for each of 23 and 38. Since 45 and 11 are coprime, this gives $19\cdot11+2\cdot5=219$ classes modulo 495. All deficits requiring separate verification in Section 5 also admit solutions with at most three terms.
 
 In the first and fourth rows $3\parallel n$ and $-n$ is a nonzero square modulo 5. We can also merge two states joined by a move of denominator 3. Since $x\bmod3$ is nonzero and isotropic, it is collinear with some $a=(1,\pm1,\pm1)$. Write $P=3I-2aa^{\mathsf T}$. Then $Px/3$ is a primitive representation of the same norm, still collinear with $a$ modulo 3. It cannot vanish modulo 3 since $9\nmid n$. This reflection is an involution. Normalize $x$ and $Px/3$ separately by the signed permutations above and take the lesser in the order $(r,e,v)$. When selecting the partner state, transform the real direction as well. Separate the two states again only for the final cycle check.
 
@@ -106,9 +106,9 @@ Take all signed permutations of $(3,\pm1,\pm1)$ and identify overall negatives t
 Since $-n$ is a nonzero square modulo 11 and the determinant of the plane $x^\perp$ has square class $1/n$, the plane contains exactly two isotropic lines. Conversely, any two distinct isotropic lines are nonorthogonal, so they span a nondegenerate plane whose orthogonal complement is a line. Thus we need distinguish only $\binom{12}2=66$ pairs. For every directional region $X$ use 66 bits to record the set $M_X$ of still possible pairs of lines. Initially keep them all.
 
 **First update.** For each required move of denominator 3 or 5 on the modular labels and every move of denominator 7, enumerate the successors $Y$ compatible with the directional region. The numerator matrix $T$ of the actual transformation is invertible modulo 11 and preserves orthogonality, so it induces a permutation $\pi_T$ of the 12 lines. The set $M_X$ must lie in the union of the preimages of the allowed sets of these successors. Update separately for each required move by
-$$
+```math
 M_X\ \gets\ M_X\cap\bigcup_{Y,T}\pi_T^{-1}(M_Y).
-$$
+```
 When pairing states, $T$ also includes the reflection matrix taking the state to its paired representative and still has the required properties.
 
 **Second update.** For each line $i$ try $P_i/11$. All other modular labels are determined directly. For a given successor let $G$ be the numerator matrix of the signed permutation and any pairing transformation used in normalization. The original direction remains available after reflection, since reflecting twice gives the identity. Thus the successor's allowed set must contain a pair including the line $Ga_i\bmod11$. If this fails for every successor that could meet the image of $X$ in a set with nonempty interior, delete from $M_X$ all pairs containing $i$.
@@ -118,9 +118,9 @@ Repeat both updates until stable. For any genuine counterexample the actual pair
 ### 5. Checking directed cycles
 
 The final graph uses only modular labels. In the cases of Section 1 take $p=5$ when $9\mid n$ and $p=3$ otherwise. For the table in Section 4 take $p=5$ in rows one and four, and $p=3$ in rows two and three. Use the reflections of denominator $p$ with numerator matrices
-$$
+```math
 B=pI-2aa^{\mathsf T}.
-$$
+```
 For 3 take $a$ from $(1,\pm1,\pm1)$, and for 5 take cyclic permutations of $(0,1,\pm2)$. The program checks at each state that exactly two choices of $a$ are perpendicular to the corresponding projective vector. Specify one of them initially. After each move choose the other direction by excluding the image of the previous direction under the normalizing permutation. We can switch to reflections here because every primitive representation of the same norm must occur in the final graph.
 
 In every row below each directed state has exactly one successor under (2). The state counts are taken before specifying the forward direction. The paired states of Section 4 have been separated again at this point. The first nine rows correspond to Section 1 and the last four to Section 4.
@@ -144,9 +144,9 @@ In every row below each directed state has exactly one successor under (2). The 
 Write $U/p^l$ for the matrix of a cycle of length $l$. The program checks $\operatorname{tr} U\not\equiv0\pmod p$ for every cycle. If the matrix had finite order its trace would be a rational sum of roots of unity, hence an integer, a contradiction. Thus the three-dimensional orthogonal matrix has a unique real eigenaxis and its other two eigenvalues are not roots of unity. Only finitely many integer vectors have a given norm. Repeated traversal of the cycle must therefore give a repetition, so its initial vector can only lie on that real axis.
 
 The program solves $(U-\operatorname{sgn}(\det U)p^l I)w=0$ for a primitive integer axis vector, propagates it back through predecessors and checks $G B w=\pm p w'$ on every edge, where $G$ is the normalizing permutation for that step. By primitivity the actual representation must have norm $|w|^2$ for one of these vectors. Substituting
-$$
+```math
 h=\frac{s t^2 |w|^2-c}{56}
-$$
+```
 into the row conditions leaves 85 deficits to check for the first nine graphs and $23,38,83,173,428,743,1868,6683$ for the last four. There are 93 in total, the largest being 21058. For both residues the program finds at most three nonnegative numerators and verifies the original floor formula term by term. Zero numerators may be deleted. For example, for $h=21058$ take $(1,99,538)$ for residue 1 and $(5,221,501)$ for residue 6. This rules out every candidate counterexample.
 
 ### Reproducing the four-term construction
@@ -175,23 +175,23 @@ To check a nonnegative deficit, first consult the table below. If $h$ satisfies 
 
 The rows are disjoint and account for $5\cdot6+8\cdot6+2\cdot3=84$ classes.
 
-**An example in class 10 modulo 495.** The deficit $h=495t+10$ satisfies both conditions in the second row. Part I gives four terms, and the three-term rows of this part do not cover it. Taking $t=2021$ gives $h=1\,000\,405$, the least deficit in this class above one million. Both residues admit three terms, as one can verify directly from the opening formula.
+**An example in class 10 modulo 495.** The deficit $h=495t+10$ satisfies both conditions in the second row. Part I gives four terms, and the three-term rows of this part do not cover it. Taking $t=2021$ gives $`h=1\,000\,405`$, the least deficit in this class above one million. Both residues admit three terms, as one can verify directly from the opening formula.
 
 | Residue $j$ | Three numerators | $a$ | Baseline $7\binom a2+aj$ | Sum of the three floored pairwise products |
 |---|---|---:|---:|---|
 | 1 | 5, 1,399, 3,476 | 697 | 1,698,589 | $999+2482+694703=698184$ |
 | 6 | 8, 648, 3,690 | 620 | 1,346,950 | $740+4217+341588=346545$ |
 
-Subtracting the last column from the preceding one gives $1\,000\,405$ in both rows. This shows that deficits outside the row selection table can still admit three-term solutions. To prove this for the entire residue class one must still handle the remaining cases [between the verified range and the range of sufficiently large deficits](effective-three-term-threshold.md).
+Subtracting the last column from the preceding one gives $`1\,000\,405`$ in both rows. This shows that deficits outside the row selection table can still admit three-term solutions. To prove this for the entire residue class one must still handle the remaining cases [between the verified range and the range of sufficiently large deficits](effective-three-term-threshold.md).
 
 ### 1. Selecting three-square targets
 
 Use pattern $111$ throughout. Specialize (1) from Section 1 of Part I to three terms, retaining the modular labels, directional clipping and two-step interchange test from Sections 2 and 3 of Part I. For a specified $c$ take the total norm $N=56h+c$. Let $\delta=1$ for $j=1$ and $\delta=-1$ for $j=6$. Once we have a vector $u$ with odd coordinates satisfying
-$$
+```math
 |u|^2=N,\qquad s_i=4\delta|u_i|\bmod7,\qquad
 \sum_i s_i\equiv1\pmod7,\quad
-123-8\sum_{i<k}(s_i s_k\bmod7)=c,
-$$
+123-8\sum_{i \lt k}(s_i s_k\bmod7)=c,
+```
 take $b_i=(7+|u_i|)/2$. Test these residue conditions on the absolute values of the actual roots. Below we call a prime $p$ split if $-N$ is a nonzero square modulo $p$. Dividing out a square factor coprime to $p$ first leaves the splitting condition unchanged.
 
 Each count of new classes in the table excludes the 219 classes already covered by three terms in Part I and all classes in earlier rows of this table. Unless otherwise indicated, start with a primitive three-square representation of norm $N$.
@@ -217,9 +217,9 @@ Take $c=35$, so $N=7(8h+5)$ and the moves of denominator 3 and 5 are available. 
 **$b\ne0$.** Start with a primitive vector $x$ and write $r=\delta x\bmod7$. This vector is nonzero and isotropic. The eight matrices $B$ of denominator 7 from Section 2 of Part I all have rank one modulo 7, and their row spaces give precisely the eight isotropic lines modulo 7. Since the only isotropic line in $r^\perp$ is $\langle r\rangle$, exactly one $B$ satisfies $Br\equiv0\bmod7$. This can be checked directly by enumerating the 48 nonzero vectors $r$.
 
 Put $y=Bx/7$. It is still primitive, at 7 because $49\nmid N$. The key observation is that **$r$ and $b$ uniquely determine $\delta y\bmod7$**. Take any lift $w$ satisfying
-$$
+```math
 w\equiv r\pmod7,\qquad |w|^2\equiv 7b\pmod{49}.
-$$
+```
 This requires adding just one digit to a unit coordinate of $r$. If $w'=w+7v$ is another lift then $2r\cdot v\equiv0\bmod7$. Every row of $B$ is a multiple of $r$ modulo 7, so $Bv\equiv0\bmod7$. Thus $Bw/7\bmod7$ is independent of the lift. Taking $w'=\delta x$ proves the claim.
 
 We can therefore add the unique move of denominator 7 at each state without enumerating 49 lifts. The program uses this move to test the construction, check for required successors and interchange steps at distinct primes. Moves of denominator 3 or 5 preserve $N\bmod49$, so the same $b$ applies throughout.

@@ -1,10 +1,10 @@
 # Four terms for residues 1 and 5 on the square-root-of-6 lattice
 
 **Theorem.** For $j=1,5$ and any integer $h\ge0$ there are at most four positive integer numerators taking at most three distinct values and satisfying
-$$
+```math
 W=\sum_i b_i=6n+j,\qquad
-6\binom n2+nj-\sum_{i<l}\lfloor b_i b_l/6\rfloor=h.
-$$
+6\binom n2+nj-\sum_{i \lt l}\lfloor b_i b_l/6\rfloor=h.
+```
 We use primitive three-square representations and the directional sieve from the [four-numerator proof for residues 2 and 4](root-6-residues-2-and-4.md). The key in these columns is to assign the half-sum and half-difference of two odd roots to the two terms of multiplicity one, retaining their relative signs modulo 4 when necessary.
 
 ## 1. Construction table
@@ -23,7 +23,7 @@ For $j=1$ set $R=1$ and for $j=5$ set $R=-1$. The last column gives the target r
 | III | $h\bmod19=1,4,5,10,12,14,15,16,17$ | 205 | 3, 5, 19 | $24h-10$ | 211 | 512, 545 |
 | III | $h\bmod19=0,3,6,7,8,9,11,13,18$ | 14 | 3, 19 | $12h+14$ | 111 | 055, 235 |
 
-Group I first tests modulo 5. For residue 4 proceed to Group II. Only if the residue modulo 7 is also 6, that is, $h\equiv-1\bmod35$, do we reach Group III. We choose 19 because the allowed residues at this prime for the three norms together cover all 19 classes. In each row $N$ is positive, $N\equiv2\bmod3$ and $N\bmod8\in\{2,6\}$. One checks directly that $-N$ is a nonzero square at every prime listed in the row.
+Group I first tests modulo 5. For residue 4 proceed to Group II. Only if the residue modulo 7 is also 6, that is, $h\equiv-1\bmod35$, do we reach Group III. We choose 19 because the allowed residues at this prime for the three norms together cover all 19 classes. In each row $N$ is positive, $N\equiv2\bmod3$ and $`N\bmod8\in\{2,6\}`$. One checks directly that $-N$ is a nonzero square at every prime listed in the row.
 
 **Which deficits already admit three terms?** The three rows of test 14 use multiplicities $111$. Following the selection order above, Group I covers $2\cdot7\cdot19=266$ classes modulo $665=5\cdot7\cdot19$, Group II adds $3\cdot19=57$ classes, and Group III adds 9. This gives 332 classes for both residues. The additional finite check in Section 3 also uses only three numerators. Pattern $211$ in the other rows gives a four-term upper bound without establishing that four terms are necessary.
 
@@ -33,10 +33,10 @@ By Legendre's three-square theorem and the [primitivity lemma](../08-earlier-con
 - For multiplicities 211 take $t=(A/2,(B+D)/2,(B-D)/2)$. Here $N\equiv2\bmod8$ corresponds to $4\mid A$, and $N\equiv6\bmod8$ corresponds to $A\equiv2\bmod4$.
 
 Use $3+t_i$ as numerators with the indicated multiplicities. The weighted sums of squares are $N,N/2$ respectively. If there are $s$ numerators, write $r_i=b_i\bmod6$ for each. Substitution from the last column verifies
-$$
+```math
 \sum r_i\equiv j\bmod6,\qquad
-\sum m_i t_i^2=12h+9s-5-2\sum_{i<l}(r_ir_l\bmod6).
-$$
+\sum m_i t_i^2=12h+9s-5-2\sum_{i \lt l}(r_ir_l\bmod6).
+```
 
 ### Test 14
 
@@ -53,13 +53,13 @@ Require $A\equiv R\bmod3$ and $3\mid B$. Now $B>D$, and the half-sum and half-di
 ### Test 13
 
 First allow the case of test 31. We may also take $A\equiv R\bmod3,\ 3\mid B$, subject to the additional condition
-$$
+```math
 B+Y\equiv0\bmod4,\qquad
 Y=\begin{cases}
-D,& D\equiv R\bmod3,\\
+D,& D\equiv R\bmod3,\\[0pt]
 -D,& D\equiv-R\bmod3.
 \end{cases}
-$$
+```
 Then $A/2$ and $(B+Y)/2$ are even and both congruent to $-R\bmod3$. The entry $(B-Y)/2$ is odd and congruent to $R\bmod3$. This gives 212 times $R$. Without the condition modulo 4 we could also obtain 245 times $R$, changing the constant required in the sum of squares.
 
 ## 2. The directional sieve
@@ -69,9 +69,9 @@ Follow the [sieve for residues 2 and 4](root-6-residues-2-and-4.md) with the sam
 Write the primes in each row as $(3,q)$ or $(3,q,r)$. For a signed primitive representation $\xi$ multiply by a unit at each of the moduli $3^\alpha,q^\beta$ and optionally $r$ to normalize the squared norms to $2,q-1,r-1$ respectively. This is possible because $-N$ is a nonzero square at each prime and unit square roots lift digit by digit. Fix the multiplier modulo 3 at $\eta$, taking $-R$ for test 14 and $R$ otherwise. The overall signs at the other two primes may be chosen independently. Apply each signed permutation simultaneously to the labels and the real vector. Test 14 needs no parity mark. All other rows record the position of the unique even root.
 
 For each graph prime $l$ enumerate vectors $e$ with coordinates in $[-6,6]$. Retain those with $e\cdot e=l$ or $2l$ and deduplicate by isotropic line modulo $l$. The program verifies that there are $l+1$ lines. Use the matrix
-$$
+```math
 D=lI-\frac{2l}{e\cdot e}ee^{\mathsf T}.
-$$
+```
 Each representation admits two directions with $l\mid e\cdot\xi$, making $D\xi/l$ a primitive integer representation of the same norm. Each step loses one digit at its own prime. To return to the same level we must supply that digit along the one-dimensional column space of $D\bmod l$, giving at most $l$ candidates. At other primes update by modular inversion. Transport the even-root mark by the permutation induced by $D\bmod2$.
 
 **The label modulo 4 in test 13.** The even root here is a multiple of 4 and the two odd roots have residues $\pm1$ modulo 4. We need only record whether they agree or are opposite, equivalently $\xi\bmod4$ up to overall negation. Apply the reflection matrix directly to this label. Inverting the odd denominator affects only the overall sign. If all odd-prime labels of an odd root vanish, its sign may still be changed. The program uses this freedom to make the two odd roots agree modulo 4.
@@ -92,9 +92,9 @@ At each state, if there is a third prime $r$, first try zero or one reflection o
 Finally relax all direction restrictions and connect states using only their modular labels. When a move has a unique destination and transition matrix, an actual representation can always follow that edge. Fix a denominator $l$ and seek closed paths consisting entirely of unique edges. Starting at each such edge, if the preceding integer matrix was $A$, the program next takes the unique edge with integer matrix $B$ satisfying $BA\not\equiv0\bmod l$, stopping if none exists. The matrices include the signed permutations restoring canonical form. Record only states that actually lie on a cycle.
 
 Multiply around a cycle of length $d$ to get $F$ and verify $\operatorname{tr}F\not\equiv0\bmod l$. Then $F/l^d$ is orthogonal with rational nonintegral trace and hence has infinite order. The sphere of integer representations is finite, so an actual representation must lie on the real eigenaxis. Take
-$$
+```math
 (F_{32}-F_{23},F_{13}-F_{31},F_{21}-F_{12})
-$$
+```
 and divide by the greatest common divisor of its coordinates. The resulting squared norm is $N$, as in the [cycle argument for denominator 5](../08-earlier-constructions-and-lemmas/root-5-residue-0-six-terms.md).
 
 The lifting order in the table begins with 1, indicating the first power of each prime. Each remaining character multiplies the corresponding modulus by that prime once more, with $x$ standing for 19. The third prime stays at the first power.

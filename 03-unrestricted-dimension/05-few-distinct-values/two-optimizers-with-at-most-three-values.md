@@ -1,6 +1,6 @@
 # How large can the total be if exactly two exact optimizers use at most three distinct positive values?
 
-For target $M$, write $N$ for the number of exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, and $K_3$ for the number using at most three distinct positive values. Ignore permutations and insertion or deletion of zeros. [When $K_3=1$](one-optimizer-with-at-most-three-values.md), the maximum of $N$ is 1,125. **When $K_3=2$, the maximum of $N$ is 10,077,097,301.** This maximum first occurs at [target 1,703,087](../../reader.html#score/1703087) and recurs infinitely often.
+For target $M$, write $N$ for the number of exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, and $K_3$ for the number using at most three distinct positive values. Ignore permutations and insertion or deletion of zeros. [When K₃ = 1](one-optimizer-with-at-most-three-values.md), the maximum of $N$ is 1,125. **When $K_3=2$, the maximum of $N$ is 10,077,097,301.** This maximum first occurs at [target 1,703,087](../../reader.html#score/1703087) and recurs infinitely often.
 
 ## Which two of the more than ten billion exact optimizers use at most three distinct positive values?
 
@@ -13,14 +13,14 @@ Here $g(M)=754\sqrt6$. The table lists the numerators of the two vectors. Divide
 
 Delete all occurrences of a most frequent positive value. Each remaining positive entry counts as an exception. From the first optimizer to the second, the number of exceptions increases from 2 to 48 while the largest coordinate decreases from $52/\sqrt6$ to $7/\sqrt6$.
 
-**Only pairs within the replaced block need to be counted.** Start with 754 copies of numerator 6, giving $\Phi=6\binom{754}2=1\,703\,286$. Replace some of the numerators without changing their sum. Each retained 6 contributes exactly $b$ when paired with numerator $b$, so the total contribution of pairs crossing the block boundary is unchanged.
+**Only pairs within the replaced block need to be counted.** Start with 754 copies of numerator 6, giving $`\Phi=6\binom{754}2=1\,703\,286`$. Replace some of the numerators without changing their sum. Each retained 6 contributes exactly $b$ when paired with numerator $b$, so the total contribution of pairs crossing the block boundary is unchanged.
 
 - Replace 9 copies of 6 by 2 and 52. The internal contribution falls from $6\binom92=216$ to $\lfloor 2\times52/6\rfloor=17$, **a decrease of 199**.
 - Replace 39 copies of 6 by 17 copies of 1 and 31 of 7. The internal contribution falls from $6\binom{39}2=4446$ to $17\times31+8\binom{31}2=4247$, **again a decrease of 199**.
 
-Both replacements give $\Phi=1\,703\,286-199=1\,703\,087$. The deficit of 199 is measured from the value of $\Phi$ when every numerator is 6. The right endpoint of this plateau is 1,703,288, which is 2 above that baseline.
+Both replacements give $`\Phi=1\,703\,286-199=1\,703\,087`$. The deficit of 199 is measured from the value of $\Phi$ when every numerator is 6. The right endpoint of this plateau is 1,703,288, which is 2 above that baseline.
 
-**Another example on the same plateau.** Increasing the target by 42 to [1,703,129](../../reader.html#score/1703129) still gives $K_3=2$. The first optimizer replaces 11 copies of 6 by 26 and 40. The second replaces 38 copies of 6 by 11 copies of 1 and 31 of 7. Both replacements decrease $\Phi$ by 157. Here $N=1\,065\,413\,161$.
+**Another example on the same plateau.** Increasing the target by 42 to [1,703,129](../../reader.html#score/1703129) still gives $K_3=2$. The first optimizer replaces 11 copies of 6 by 26 and 40. The second replaces 38 copies of 6 by 11 copies of 1 and 31 of 7. Both replacements decrease $\Phi$ by 157. Here $`N=1\,065\,413\,161`$.
 
 ## The 19 possible totals
 
@@ -50,7 +50,7 @@ First compute $g(M)$ using the [uniform formula](../01-minimum-sum/minimum-sum-f
 | 1,065,413,161 | [1,703,129](../../reader.html#score/1703129) | 12,122 | $(6,0,157)$ | 2 |
 | 10,077,097,301 | [1,703,087](../../reader.html#score/1703087) | 12,088 | $(6,0,199)$ | 2 |
 
-**If $K_3=2$ and $N>10^9$, then necessarily $g(M)=n\sqrt6$ and $h\in\{157,199\}$.** Among $M\le10^{12}$, there are **16,060,556 occurrences** of $K_3=2$. Of these, 7,937,495 have $N=2$ and 12,088 attain the maximum of $N$.
+**If $K_3=2$ and $N>10^9$, then necessarily $g(M)=n\sqrt6$ and $`h\in\{157,199\}`$.** Among $M\le10^{12}$, there are **16,060,556 occurrences** of $K_3=2$. Of these, 7,937,495 have $N=2$ and 12,088 attain the maximum of $N$.
 
 ## Why is there no twentieth value?
 

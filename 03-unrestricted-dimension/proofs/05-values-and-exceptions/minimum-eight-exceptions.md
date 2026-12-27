@@ -2,12 +2,12 @@
 
 Suppose a target $M$ admits an exact optimizer, so that $T(x)=g(M)$ and $\Phi(x)=M$. From each such vector remove the zeros and then all occurrences of a mode. Call the remaining positive entries **exceptions**. Let $E(M)$ be the minimum number of exceptions over all exact optimizers.
 
-**The smallest target with $E(M)=8$ is $1\,984\,658\,083$.** The test consists of a perfect-square condition followed by five integer comparisons. Every target requiring eight exceptions has exactly two exact optimizers, one with eight exceptions and the other with nine.
+**The smallest target with $E(M)=8$ is $`1\,984\,658\,083`$.** The test consists of a perfect-square condition followed by five integer comparisons. Every target requiring eight exceptions has exactly two exact optimizers, one with eight exceptions and the other with nine.
 
-Write $N_e(X)=\#\{1\le M\le X:E(M)=e\}$. For each $e$ in the table below and every fixed $\epsilon>0$,
-$$
+Write $`N_e(X)=\#\{1\le M\le X:E(M)=e\}`$. For each $e$ in the table below and every fixed $\epsilon>0$,
+```math
 N_e(X)=C_e\sqrt X+O_\epsilon(X^\epsilon).
-$$
+```
 
 | Minimum number of exceptions $e$ | First target | Approximate value of $C_e$ |
 |---:|---:|---:|
@@ -26,18 +26,18 @@ With fewer exceptions the order of growth changes. There are $\asymp X/\sqrt{\lo
 ## 1. Complete criteria for eight and seven exceptions
 
 For eight exceptions, first check whether $M$ has the form
-$$
+```math
 \boxed{ M=3n^2+34n+98,\quad n\in\mathbb Z,\quad n\ge25\,715. }
-$$
-An integer square root suffices. The number $3M-5$ must be a perfect square whose nonnegative square root $r$ satisfies $r\equiv2\pmod3$ and $r\ge3\cdot25\,715+17$. Then $n=(r-17)/3$. Failure rules out a minimum of eight. If the test succeeds, set $R=30n+187$. For seven exceptions use instead
-$$
+```
+An integer square root suffices. The number $3M-5$ must be a perfect square whose nonnegative square root $r$ satisfies $r\equiv2\pmod3$ and $`r\ge3\cdot25\,715+17`$. Then $n=(r-17)/3$. Failure rules out a minimum of eight. If the test succeeds, set $R=30n+187$. For seven exceptions use instead
+```math
 M=3n^2+29n+72,\qquad n\in\mathbb Z,\quad n\ge8391,\qquad R=30n+162 .
-$$
+```
 The corresponding test for seven exceptions is $12M-23=(6n+29)^2$, again with the residue and lower bound checked. After these preliminary tests, the same five comparisons suffice in both cases. Write
-$$
+```math
 p_d=\left\lfloor\sqrt{dR^2/150}\right\rfloor,\qquad
-H_d(du+j)=d\binom u2+uj,\quad 0\le j<d .
-$$
+H_d(du+j)=d\binom u2+uj,\quad 0\le j \lt d .
+```
 
 | $d$ | 1 | 2 | 3 | 5 | 7 |
 |---:|---:|---:|---:|---:|---:|
@@ -46,23 +46,23 @@ $$
 **The candidate has the stated minimum number of exceptions if and only if all five inequalities $H_d(p_d)+b_d<M$ hold.** Brackets denote 1 when the enclosed condition holds and 0 otherwise. Compute $p_d$ by integer square root. When all five tests succeed, the minimum sum is $R/\sqrt{150}$.
 
 In particular, when eight exceptions are required, the complete list of exact optimizers is
-$$
+```math
 \frac{(30^{[n]},25^{[7]},12)}{\sqrt{150}},
 \qquad
 \frac{(30^{[n]},25^{[7]},6,6)}{\sqrt{150}} .
-$$
+```
 For seven exceptions replace both superscripts 7 by 6. Superscripts denote multiplicities. Both cases occur at the right endpoints of the corresponding plateaus.
 
 ## 2. Why do five comparisons suffice?
 
 For main value $\sqrt6$ and positive offset $2/5$, [All optimizers at the right endpoint](../01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md) gives exactly two exact optimizers. With common denominator $\sqrt{150}$, the first has $n$ copies of 30, $m$ copies of 25 and one 12 in the numerator, and the second splits 12 into two copies of 6. Here $3\le m\le7$. The sum and the sum of the floored pairwise products are
-$$
+```math
 \begin{aligned}
 T&=\frac{R}{\sqrt{150}}=\frac{p+2/5}{\sqrt6},\qquad
-R=30n+25m+12,\quad p=6n+5m+2,\\
+R=30n+25m+12,\quad p=6n+5m+2,\\[0pt]
 S_m(n)&=3n^2+(5m-1)n+2m^2=H_6(p)+2.
 \end{aligned}
-$$
+```
 For example, two numerators of 25 contribute 4, and a 25 paired with a 12 contributes 2. Thus the pairs among the remaining entries contribute $4\binom m2+2m=2m^2$ in total. The residues $p\bmod6$ in this family are $5,4,3,2,1$, respectively. For the same denominator, any strictly smaller sum gives an objective of at most $H_6(p)+1$. If this family attains the minimum sum, the plateau consists of the single target $S_m(n)$.
 
 ### Comparison with the other five lattices
@@ -70,20 +70,20 @@ For example, two numerators of 25 contribute 4, and a 25 paired with a 12 contri
 First suppose $n\ge8391$. For $d=1,2,3,5,7$ put $u_d=T\sqrt d-p_d$. The square classes are distinct, so $0<u_d<1$. With sum strictly below $T$, the simple vector for this denominator attains $H_d(p_d)$. By [A uniform formula for the minimum sum](../../01-minimum-sum/minimum-sum-formula.md) the increment for this denominator is at most 3. At a smaller numerator even the baseline plus 3 falls short of $H_d(p_d)$. Thus we need only determine which offsets at numerator $p_d$ are strictly below $u_d$. The special case of target 213 does not affect this argument.
 
 If $S_m(n)-H_d(p_d)\le0$, a vector of strictly smaller sum already attains the target. If the difference is at least 4, no vector of smaller sum for this denominator can attain the target. Only differences of 1, 2 or 3 require an offset test. Put
-$$
+```math
 \tau_d=\frac{17}{5}\sqrt{d/6}-\frac d2,\quad
 j=p\bmod6,\quad i=p_d\bmod d.
-$$
+```
 From $H_d(p_d)=(p_d^2-dp_d+i(d-i))/(2d)$ we obtain the identity
-$$
+```math
 S_m(n)-H_d(p_d)=\frac T{\sqrt d}(u_d-\tau_d)
  +2+\frac{16}{75}+\frac{j(6-j)}{12}
  -\left(\frac{u_d^2}{2d}+\frac{u_d}2+\frac{i(d-i)}{2d}\right).
-$$
+```
 Here $2+16/75+j(6-j)/12$ lies between $2.63$ and $2.97$, and the expression in parentheses lies between 0 and $1.5$. Hence for a difference of 1, 2 or 3,
-$$
+```math
 |u_d-\tau_d|\le 2\sqrt d/T<0.001 .
-$$
+```
 The five values of $\tau_d$ are approximately $0.888044,\ 0.962991,\ 0.904163,\ 0.603761,\ 0.172420$, respectively. Each is more than $0.004$ away from every offset for its denominator. Substituting these values in the increment table gives the $b_d$ of Section 1. For example, for denominator 2 and an even numerator the last offset is $6(\sqrt{10}-3)>0.973$, so an increment of 3 is impossible and the maximum is 1. For an odd numerator the last offset is below $0.915$, allowing an increment of 2. The other four rows follow in exactly the same way. This proves the necessity and sufficiency of the five comparisons.
 
 ### A short check of the first occurrences
@@ -125,10 +125,10 @@ Whenever a candidate sum above is minimal, $n>m$. The first optimizer therefore 
 ## 3. Minimum numbers of exceptions on positive-offset plateaus
 
 Write
-$$
+```math
 a=\sqrt{10}-3,\qquad b=7\sqrt2-9,\qquad
-T=(p+x)/\sqrt d,\quad 0<x<1 .
-$$
+T=(p+x)/\sqrt d,\quad 0 \lt x<1 .
+```
 Choose $d,p,x$ according to the convention in [A uniform formula for the minimum sum](../../01-minimum-sum/minimum-sum-formula.md), assigning main value 2 to $d=1$. Use the table only when the candidate sum is minimal and an exact optimizer exists. For $M\ge381$, the numbers of exceptions in each row correspond in order to the listed residues.
 
 | $d$ | Offset $x$ | Residues of $p$ | $E(M)$ |
@@ -160,12 +160,12 @@ For the first four cases, subtract the sum of the fixed remaining entries from t
 **Zero-offset plateaus are fully accounted for.** [Classification of optimizers](../../04-structure/positive-coordinate-values.md) and [A nearly equal construction with four exceptions](../08-earlier-constructions-and-lemmas/deviations-from-equal-splitting.md) show that the minimum number of exceptions is at most 3 when the minimum sum is an integer or $p/\sqrt2$. When the minimum sum is $p/\sqrt d$ with $d=3,5,6,7$, the minimum number of exceptions is at most 4. Thus the table covers every case of $E\ge5$ for $M\ge381$.
 
 **Small targets.** For $M\le380$ the [pointwise table and complete lists of optimizers for the first 381 targets](../../../04-computations/exact-results-through-381.md) give the following exhaustive list of targets requiring at least four exceptions.
-$$
+```math
 \begin{array}{c|l}
-E=4 &38,\ 67,\ 93,\ 211,\ 212\\
+E=4 &38,\ 67,\ 93,\ 211,\ 212\\[0pt]
 E=5 &157,\ 213,\ 277 .
 \end{array}
-$$
+```
 For example, target 67 admits a vector with three copies of 2, four of $3/2$ and one of $2/3$. Removing the four copies of $3/2$ leaves only four entries. The unique optimizer for target 157 is $(20^{[5]},16^{[4]},5)/\sqrt{80}$, with exactly five exceptions. The unique optimizer for target 213 is $(15^{[7]},21^{[4]},35)/\sqrt{105}$, also with exactly five exceptions.
 
 ### The first target requiring six exceptions is 3,488
@@ -195,75 +195,75 @@ The only outputs are $(1,62,1893,1)$ and $(1,84,3488,7)$. The former is ruled ou
 
 ## 4. Leading coefficients for the individual rows
 
-Use the weights from [Frequencies of minimum sums and the case of mixed radicals](../../../04-computations/plateau-and-mixed-radical-frequencies.md). Let $D=\{1,2,3,5,6,7\}$ and put
-$$
+Use the weights from [Frequencies of minimum sums and the case of mixed radicals](../../../04-computations/plateau-and-mixed-radical-frequencies.md). Let $`D=\{1,2,3,5,6,7\}`$ and put
+```math
 w_d(x)=\sqrt{\frac2d}
 \prod_{s\in D\setminus\{d\}}
 \left[1+\frac s2-\sqrt s\left(\frac{\sqrt d}2+\frac{x}{\sqrt d}\right)\right]_0^1,
 \qquad [z]_0^1=\min(1,\max(0,z)).
-$$
+```
 For a fixed residue and offset, the number of plateaus on which the candidate sum is minimal is $w_d(x)\sqrt X+O_\epsilon(X^\epsilon)$. For the error term see [Error estimates for the frequencies of minimum sums](../../../01-bounds/frequencies-and-counting-errors.md). We count only the right endpoint, which admits an exact optimizer, so even the type with two targets contributes once per plateau. For denominator 1 with main value 2, split $p$ by parity and assign each parity weight $w_1(x)/2$. This amounts to replacing the numerator sequence in the original proof by $2n+j$. Doubling the step preserves the equidistribution and error arguments and halves the candidate count.
 
 Put $w=w_6(2/5)$. Grouping the rows as in Section 3 gives
-$$
+```math
 \boxed{\begin{aligned}
-C_5={}&\tfrac12w_1(2/3)+w_2(5a)+w_2((22a+1)/5)\\
- &+w_5(1/4)+w_5(1/2)+w_5(4a)+w,\\
-C_6={}&\tfrac12w_1(5/6)+w_2(6a)+w_5(1/4)+w_5(1/2)+w,\\
+C_5={}&\tfrac12w_1(2/3)+w_2(5a)+w_2((22a+1)/5)\\[0pt]
+ &+w_5(1/4)+w_5(1/2)+w_5(4a)+w,\\[0pt]
+C_6={}&\tfrac12w_1(5/6)+w_2(6a)+w_5(1/4)+w_5(1/2)+w,\\[0pt]
 C_7={}&C_8=w .
 \end{aligned}} \tag{1}
-$$
+```
 The same count gives the following coefficient for positive-offset plateaus requiring exactly four exceptions.
-$$
+```math
 \begin{aligned}
-C_4^+={}&\tfrac12w_1(5/6)+w_2((17a+1)/5)+w_3(1/2)+w_3(b)\\
- &+w_5(1/4)+w_5(3a)+w_5(4a)+w\\
+C_4^+={}&\tfrac12w_1(5/6)+w_2((17a+1)/5)+w_3(1/2)+w_3(b)\\[0pt]
+ &+w_5(1/4)+w_5(3a)+w_5(4a)+w\\[0pt]
 ={}&0.18469906013929\ldots .
 \end{aligned}
-$$
+```
 Finitely many adjustments at small targets have no effect on these formulas.
 
 ## 5. What remains open for four exceptions?
 
 We can prove unconditionally that $N_4(X)$ has a leading term with error $O_\epsilon(X^\epsilon)$ and isolate the unknown contribution in four nonnegative integers.
 
-Fix $d\in\{3,5,6,7\}$. Let $m_d$ count the integer pairs $(j,h)$ with $0\le j<d,\ h>10^6$ for which **there are no** three nonnegative integers $b_1,b_2,b_3$ satisfying
-$$
+Fix $`d\in\{3,5,6,7\}`$. Let $m_d$ count the integer pairs $(j,h)$ with $0\le j<d,\ h>10^6$ for which **there are no** three nonnegative integers $b_1,b_2,b_3$ satisfying
+```math
 B=b_1+b_2+b_3\equiv j\bmod d,\qquad
-H_d(B)-\sum_{i<k}\left\lfloor b_i b_k/d\right\rfloor=h . \tag{2}
-$$
+H_d(B)-\sum_{i \lt k}\left\lfloor b_i b_k/d\right\rfloor=h . \tag{2}
+```
 Equation (2) permits zero numerators, so parameters for which one or two exceptions suffice are excluded from the gaps. Sections 3 and 4 of [Attaining the minimum number of exceptions with at most four distinct positive values](four-values-suffice-for-minimum-exceptions.md) establish three-entry coverage for $0\le h\le10^6$ and existence for all sufficiently large deficits, respectively. Thus all $m_d$ are finite. [A subsequent proof of effectivity](../07-three-and-four-term-constructions/effective-three-term-threshold.md) restricts the search to a finite interval computable in principle, although a uniform upper bound has yet to be evaluated. For [residue 0 with square root 6](../07-three-and-four-term-constructions/root-6-residue-0-explicit-threshold.md) the search need only go up to but excluding $10^{250}$, and for odd deficits only up to but excluding $10^{169}$. For square root 5 there are no gaps in [residues 1 and 4](../07-three-and-four-term-constructions/root-5-residues-1-and-4.md) or [residues 2 and 3](../07-three-and-four-term-constructions/root-5-residues-2-and-3.md), so only residue 0 matters for $m_5$.
 
 **Formula for the coefficient.** We have
-$$
+```math
 \boxed{\displaystyle
 C_4=C_4^++w_6(0)+w_7(0)+
 \sum_{d\in\{3,5,6,7\}}m_d w_d(0).
 } \tag{3}
-$$
+```
 The known contribution is $0.1980272320808524\ldots$. If (2) is always solvable, this is the entire coefficient. A single gap would add at least $\min_d w_d(0)=w_7(0)=0.001050817393728\ldots$. The established four-entry construction requires only a repetition among the four numerators. This guarantees at most three distinct exceptional values but may still require four exceptional entries. Thus we cannot yet set $m_d=0$.
 
 ### Two parameter choices that require four entries
 
 For a zero-offset plateau $p/\sqrt d$ the deficit is $h=H_d(p)-M$. Within the verified admissible range $-2\le h\le10^6$, the only cases with no three-numerator representation are $(j,h)=(0,-2)$ for each of $d=6,7$. Omitting the main value, all their right-endpoint optimizers have the following numerators, respectively.
-$$
+```math
 \begin{array}{c|l}
-6 &(4,3,3,2)\\
+6 &(4,3,3,2)\\[0pt]
 7 &(4,4,4,2),\quad(5,3,3,3).
 \end{array}
-$$
+```
 Divide the listed numerators by $\sqrt d$ and append $p/d-2$ copies of the main value $\sqrt d$. For denominator 6 there are exactly four exceptions when $p/d-2\ge2$, and for denominator 7 when $p/d-2\ge3$. In particular, the vector for target 8 consists only of the four remaining entries. Removing the two copies of 3 among the numerators leaves two entries. Four exceptions first become necessary at target 38. For every other covered parameter, the slack theorem for plateaus allows us to restore the main entries, giving at most three exceptions.
 
 ### Why does a gap in three-numerator coverage require exactly four exceptions?
 
 When (2) fails, we must still rule out a different positive value becoming a mode whose removal leaves just three entries. Consider an actual zero-offset plateau with $d=3,5,6,7$. If $h>10^6$, then $M>H_d(p-1)$ gives
-$$
+```math
 2dh-j(d-j)=p(p-d)-2dM<2p,
-$$
+```
 so $p>10^4$. All optimizers now lie on the corresponding numerator lattice. For any such vector with numerators $a_i$ we have
-$$
-\sum_i a_i^2+2\sum_{i<k}(a_i a_k\bmod d)=p^2-2dM<(d+2)p .
-$$
+```math
+\sum_i a_i^2+2\sum_{i \lt k}(a_i a_k\bmod d)=p^2-2dM<(d+2)p .
+```
 Suppose removal of $s$ copies of a modal numerator $a$ leaves at most three entries. Their numerators sum to at most $\sqrt{3(d+2)p}<0.06p$. Thus $sa>0.94p$, while $sa^2<(d+2)p$. Hence $a<(d+2)/0.94<d+3$, giving $a\le d+2$ and $s>p/10$. If $d\nmid a^2$, the product remainders among the modal entries contribute at least $s(s-1)>(d+2)p$, a contradiction. All four values of $d$ are squarefree, so $d\mid a$. Together with $a\le d+2$ this gives $a=d$. The at most three remaining entries must therefore satisfy (2).
 
 Conversely, when (2) holds, discard $0,d$ from the three numerators and complete the numerator sum with copies of the main value. This gives an optimizer with at most three exceptions. When (2) fails, the four-entry construction applies throughout the range, so $E(M)=4$. This proves the equivalence for large deficits.

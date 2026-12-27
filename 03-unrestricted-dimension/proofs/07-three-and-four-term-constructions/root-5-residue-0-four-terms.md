@@ -1,10 +1,10 @@
 # Four terms for residue 0 on the square-root-of-5 lattice
 
 **Theorem.** For every integer $h\ge0$ there is a list of at most four positive integer numerators $b_i$ taking at most three distinct values and satisfying
-$$
+```math
 W=\sum b_i=5n,\qquad
-5\binom n2-\sum_{i<l}\left\lfloor b_i b_l/5\right\rfloor=h.
-$$
+5\binom n2-\sum_{i \lt l}\left\lfloor b_i b_l/5\right\rfloor=h.
+```
 The construction uses only multiplicity patterns $111$ and $112$. The former uses each of the three positions once, the latter uses the third twice. This proves a four-term bound for every nonnegative deficit in residue class 0. For three terms it remains to study the part of $h\equiv2\bmod3$ not covered by the [explicit criteria](root-5-residue-0-three-term-test.md).
 
 ## 1. Three norms cover the last class
@@ -18,14 +18,14 @@ For $h\equiv0,1\bmod3$ the first two rows of Section 1 of the [original proof fo
 | 44 | $20h+22$ | 2, 3, 5 | $(3,\pm2,2)$ or $(2,\pm2,3)$ | 012 or 043 |
 
 In all three rows $N\equiv2\bmod4$ and $N\equiv2\bmod3$. By [Gauss's primitive three-square theorem](https://www.ias.edu/sites/default/files/video/jean.pdf#page=2), a primitive representation exists, with exactly one even coordinate. Given a representation as in the table, put
-$$
+```math
 (t_1,t_2,t_3)=(A+B,A-B,C),\qquad b_i=(5+t_i)/2.
-$$
+```
 The first two positions may be interchanged. Since $A,B$ have opposite parity, all three $t_i$ are positive odd integers. Counting with multiplicities $1,1,2$ gives $\sum t_i^2=2N=40h+k$. Let $r_i\equiv3t_i\bmod5$ be the least nonnegative residues. With multiplicities included, direct verification gives
-$$
+```math
 \sum r_i\equiv0\bmod5,\qquad
-100-8\sum_{i<l}(r_i r_l\bmod5)=k .
-$$
+100-8\sum_{i \lt l}(r_i r_l\bmod5)=k .
+```
 Expanding the original formula now gives the required deficit.
 
 ## 2. A common finite graph for constants 68 and 92
@@ -33,9 +33,9 @@ Expanding the original formula now gives the required deficit.
 In both rows $-N$ is a nonzero square modulo both 3 and 5. Put $m=3^\alpha,n=5^\beta$. As in the [original proof for the entire column](../08-earlier-constructions-and-lemmas/root-5-residue-0-six-terms.md), take $u=\lambda x\bmod m,\ v=\mu x\bmod n$ of squared norms 2 and 1 respectively. In the first two rows $\mu$ is respectively $\pm2$ and $\pm1$ modulo 5, so the common target is $(\mu A,\mu B,\mu C)\equiv(0,\pm1,0)\bmod5$. Also record the position of the unique even coordinate.
 
 The listed residues modulo 7 are precisely those for which $-N$ is a square modulo 7, possibly zero. We may therefore choose an isotropic line $w$ modulo 7 perpendicular to $x$. If $7\mid N$ take the line spanned by $x$. Otherwise $x^\perp$ has two isotropic lines, either of which will do. Representatives of the form $(1,\pm2,\pm3)$ or $(1,\pm3,\pm2)$ suffice. All eight vectors have squared norm 14. For a representative $a$ form
-$$
+```math
 H=7I-aa^{\mathsf T}.
-$$
+```
 Since $7\mid a^{\mathsf T}x$, the vector $Hx/7$ is an integer representation of the same norm. Modulo 2, $H$ swaps the positions of the two odd components of $a$, so update the even-coordinate label accordingly. Even if the extra representation loses primitivity, it is still available for finding numerators.
 
 Starting separately from $x$ and $Hx/7$, check paths with at most $\alpha$ steps of denominator 3 followed by at most $\beta-1$ steps of denominator 5. Either direction may be taken first, with no immediate backtracking thereafter. If a coordinate vanishes modulo 5, exactly one more does, and the remaining position must be $B$. Try assigning the other two positions to $A,C$, skipping choices with even $C$. We must exclude directions with $|A|>|B|$. In terms of the two rows $R_A,R_B$ used for the sign test, this means that $R_A+R_B$ and $R_A-R_B$ have dot products with the direction that are both positive or both negative.

@@ -703,6 +703,29 @@ def pack(files, digest):
     print(f"Created {BUNDLE.name} with {len(files)} files, {BUNDLE.stat().st_size:,} bytes.")
 
 
+def pandoc_markdown(text):
+    """Translate GitHub's protected math delimiters for Pandoc's Markdown reader."""
+    def convert(match):
+        # GitHub only recognizes inline math inside a list item.
+        if match["display"] is not None:
+            return match["pad"] + "$$" + match["display"] + "$$"
+        if match["inline"] is not None:
+            return "$" + match["inline"] + "$"
+        if match["language"].strip() != "math":
+            return match[0]
+        indent = match["indent"]
+        return indent + "$$\n" + match["body"] + indent + "$$"
+
+    # Match other fences in full so their code examples remain untouched.
+    return re.sub(
+        r"(?ms)^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,})(?P<language>[^\n]*)\n"
+        r"(?P<body>.*?)^(?P=indent)(?P=fence)[ \t]*$"
+        r"|^(?P<pad> {2,3})\$`\\displaystyle (?P<display>[^`\n]+)`\$$"
+        r"|\$`(?P<inline>[^`\n]+)`\$",
+        convert, text,
+    )
+
+
 def render(path, by_path, pandoc):
     """Pandoc emits native MathML. All links within the book stay in the same page."""
     from urllib.parse import quote, unquote
@@ -710,7 +733,7 @@ def render(path, by_path, pandoc):
     result = subprocess.run(
         [pandoc, "--from=markdown+tex_math_dollars+pipe_tables-smart-raw_html",
          "--to=html5", "--mathml", "--wrap=none", "--syntax-highlighting=none"],
-        input=path.read_bytes(), capture_output=True, check=True,
+        input=pandoc_markdown(path.read_text("utf8")).encode("utf8"), capture_output=True, check=True,
     )
     warnings = result.stderr.decode("utf8", errors="replace").strip()
     if warnings:

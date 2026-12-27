@@ -11,9 +11,9 @@ Fix [target 499,999,450,000](../../reader.html#score/499999450000). Its minimum 
 The first two rows each optimize one statistic. The third samples uniformly over all solutions. Extra permutations do not make solutions with more positive entries more likely.
 
 Why do the solutions in the first two rows both satisfy $\Phi=M$? Combining $a$ ones into a single $a$ preserves the sum and reduces $\Phi$ by exactly $\binom a2$. The three exceptions in the second row give a total reduction of
-$$
+```math
 12\,880+17\,020+20\,100=50\,000 .
-$$
+```
 In the first row each 2 reduces $\Phi$ by 1, again totaling 50,000. The integer 50,000 is neither a triangular number nor a sum of two triangular numbers. It has only 38 partitions into three triangular numbers. The second row gives the one with smallest possible largest coordinate. The last section gives an exact computation.
 
 ### How many solutions meet a limit on distinct values or exceptions?
@@ -26,7 +26,7 @@ Keep the same target. Let $K_2$ and $K_3$ count solutions with at most two and a
 | At most three distinct positive values $K_3$ | 65,825 | 5 | 999,336 ones, 3 copies of 92 and 2 of 194 |
 | Minimum number of exceptions $K_E$ | 38 | 3 | 999,453 ones plus 161, 185 and 201 |
 
-For example, $3\binom{92}2+2\binom{194}2=50\,000$. The other solution with at most two distinct positive values is the initial vector with 50,000 twos. Both solutions counted by $K_2$ contribute to $K_3$. None of the 38 counted by $K_E$ contributes to $K_3$, since every solution with at most three distinct positive values has at least five exceptions.
+For example, $`3\binom{92}2+2\binom{194}2=50\,000`$. The other solution with at most two distinct positive values is the initial vector with 50,000 twos. Both solutions counted by $K_2$ contribute to $K_3$. None of the 38 counted by $K_E$ contributes to $K_3$, since every solution with at most three distinct positive values has at least five exceptions.
 
 **For a random target, how many solutions meet each condition on average?** Choose uniformly among the first $X$ targets. If $N(M)=0$, set all three counts to zero. The table gives the leading terms of their means as $X$ grows.
 
@@ -53,7 +53,7 @@ We now count only targets with $N(M)>0$. Write $f_1(X)\asymp f_2(X)$ if the rati
 | $E(M)=2$ | $X/\sqrt{\log X}$ |
 | $E(M)\ge4$ | $\sqrt X$ |
 
-There are approximately $2.224867 X^{3/4}$ [targets with $E(M)=1$](../proofs/05-values-and-exceptions/minimum-one-exception.md) and $2.887435 X/\sqrt{\log X}$ [targets with $E(M)=2$](../proofs/05-values-and-exceptions/minimum-two-exceptions.md). The latter count has a further correction modulo 7. For $M=967$ two exceptions suffice but require half-integers. For $M=1343$ the deficit meets the sum-of-two-squares criterion, yet the sign restrictions raise the minimum number of exceptions to 3.
+There are approximately $2.224867 X^{3/4}$ [targets with E(M) = 1](../proofs/05-values-and-exceptions/minimum-one-exception.md) and $2.887435 X/\sqrt{\log X}$ [targets with E(M) = 2](../proofs/05-values-and-exceptions/minimum-two-exceptions.md). The latter count has a further correction modulo 7. For $M=967$ two exceptions suffice but require half-integers. For $M=1343$ the deficit meets the sum-of-two-squares criterion, yet the sign restrictions raise the minimum number of exceptions to 3.
 
 Removing also the $O(\sqrt X)$ targets with [no exact optimizer](../01-minimum-sum/when-exact-optimizers-do-not-exist.md) leaves $X-\Theta(X/\sqrt{\log X})$ targets with $E(M)=3$. If two of three exceptions coincide, the solution has at most three distinct positive values. We prove below that the proportion of such targets tends to zero.
 
@@ -64,30 +64,30 @@ Among the first trillion targets about 55.69% have $E(M)=3$. The [cumulative cou
 Zero exceptions means that all positive entries are equal. See the [count for a single positive value](../04-structure/minimum-number-of-distinct-values.md). The upper bound on the number of targets with $E(M)\ge4$ comes from the [three-numerator construction](../proofs/05-values-and-exceptions/four-values-suffice-for-minimum-exceptions.md), which uses results from analytic number theory. A [uniform threshold is computable in principle](../proofs/07-three-and-four-term-constructions/effective-three-term-threshold.md), but no practical value is known. The lower bound comes from a [family requiring eight exceptions](../04-structure/positive-coordinate-values.md) with positive [plateau frequency coefficient](../../04-computations/plateau-and-mixed-radical-frequencies.md).
 
 **With only one or two exceptional values, a quadratic equation constrains the target.** Fix $K\ge2$ and consider targets with an exact optimizer having at most three distinct positive values and at most $K$ exceptions simultaneously. We show that their number has order
-$$
+```math
 \asymp_K X/\sqrt{\log X}. \tag{1}
-$$
+```
 If all exceptions have the same value, the upper bound improves to $O_K(X^{3/4})$. When $K=2$, two exceptions and a most frequent positive value give at most three distinct positive values, so (1) also gives the order of the number of targets with $E(M)\le2$.
 
-First remove special cases involving at most two targets per plateau, $O(\sqrt X)$ targets in all. By the [classification of real solutions](../proofs/01-minimum-sum-and-all-optimizers/reduction-to-integer-partitions.md) each remaining solution belongs to a fixed lattice $x_i=b_i/\sqrt d$ with $d\in\{1,2,3,4,5,6,7,8\}$. Its numerator sum is $p$ and the minimum sum is $p/\sqrt d$. For each $d$,
-$$
+First remove special cases involving at most two targets per plateau, $O(\sqrt X)$ targets in all. By the [classification of real solutions](../proofs/01-minimum-sum-and-all-optimizers/reduction-to-integer-partitions.md) each remaining solution belongs to a fixed lattice $x_i=b_i/\sqrt d$ with $`d\in\{1,2,3,4,5,6,7,8\}`$. Its numerator sum is $p$ and the minimum sum is $p/\sqrt d$. For each $d$,
+```math
 0\le p^2-2dM=O(p).
-$$
+```
 This follows from $g(M)=\sqrt{2M}+O(1)$. The left side is the sum of the squared numerators plus twice the sum of the residues of pairwise products modulo $d$. Hence each numerator is $O(\sqrt p)$ and the numerators of at most $K$ exceptions sum to $O_K(\sqrt p)$. If the principal numerator $a$ occurs $s$ times, then $sa=p-O_K(\sqrt p)$ and $sa^2=O(p)$. Thus $a$ is bounded and $s$ has the same order as $p$. Since there are $\binom s2$ pairs of principal entries, for sufficiently large $p$ we must have $d\mid a^2$.
 
 Let the two remaining numerators be $u,v$ with respective multiplicities $b,c$, where $b+c\le K$. Fix $a,b,c,d$ and the residues of $u,v$ modulo $d$. Put
-$$
+```math
 R=b(au\bmod d)+c(av\bmod d),\qquad L=a^2+2R .
-$$
+```
 Twice the sum of the residues modulo $d$ of products of pairs of exceptional numerators is a fixed integer $C$. Substituting $sa=p-bu-cv$ gives
-$$
+```math
 p^2-2dM=\frac La(p-bu-cv)+bu^2+cv^2+C .
-$$
+```
 Rearranging and completing the squares gives
-$$
+```math
 b(2au-L)^2+c(2av-L)^2
 =4a^2(p^2-2dM-C)-4aLp+(b+c)L^2. \tag{2}
-$$
+```
 For fixed $p$ the right side is $O_K(p)$ and each value determines at most one $M$. For $b,c>0$, [Bernays's counting theorem for binary quadratic forms](https://arxiv.org/pdf/1003.1094#page=3) bounds the number of distinct values of the left side by $O_K(p/\sqrt{\log p})$. With one exceptional value there are at most $O_K(\sqrt p)$ possibilities. Summing over $p=O(\sqrt X)$ proves the upper bound, since there are only constantly many parameter choices.
 
 **For the lower bound it suffices to take integral $g(M)$.** Choose a large integer $k\le\sqrt{2X}$ and $1\le h\le k/10$. The [theorem near triangular numbers](../01-minimum-sum/near-triangular-numbers.md) or the [direct proof for the initial segment](../02-counts-and-inverse-questions/counting-exact-optimizers.md) ensures that $M=\binom k2-h$ has $g(M)=k$ and that all solutions arise by merging groups of ones.
@@ -109,7 +109,7 @@ Fix a target $M$ and sample uniformly among its exact optimizers. Write $\ell$ f
 
 Any fixed quantile strictly between 0 and 1 gives the indicated typical order. Consider also the multiplicities. Among the distinct positive values of a random solution the fraction occurring at least $r$ times tends to $1/\sqrt r$. For instance, the fraction occurring at least four times tends to one half, and the fraction occurring exactly once to about 29.3%.
 
-The modes can vary across solutions. For [target 205,313](../proofs/05-values-and-exceptions/modes-and-maximum-multiplicity.md) any nonempty subset of $\{1,2,3\}$ can be the set of modes, including a three-way tie. Ordering the entries increasingly also lets us track [which entries contribute most to the sum and the deficit](../proofs/04-asymptotics-and-sampling/ordered-exceptions-and-their-weights.md).
+The modes can vary across solutions. For [target 205,313](../proofs/05-values-and-exceptions/modes-and-maximum-multiplicity.md) any nonempty subset of $`\{1,2,3\}`$ can be the set of modes, including a three-way tie. Ordering the entries increasingly also lets us track [which entries contribute most to the sum and the deficit](../proofs/04-asymptotics-and-sampling/ordered-exceptions-and-their-weights.md).
 
 The [proof for the largest coordinate](largest-coordinate-of-a-random-optimizer.md) also gives its maximum over all exact optimizers, asymptotic to $\sqrt{2\ell}$. The [proof for the number of distinct values](../proofs/04-asymptotics-and-sampling/distinct-values-in-random-optimizers.md) gives the mean, variance and normal approximation. The [proof for the exception count](../proofs/04-asymptotics-and-sampling/multiplicity-of-the-mode.md) shows that random fluctuations persist even after division by $\ell^{2/3}$.
 
@@ -123,7 +123,7 @@ We may also pool all exact optimizers of the first $X$ targets and sample unifor
 
 ## 3. Recomputing four examples with minimum sum one million
 
-Let $k=1\,000\,000$. The four targets in the table all satisfy $g(M)=k$. Write $h=\binom k2-M$ and let $P(h)$ count partitions of $h$ into positive triangular numbers. Whenever $2h<k-1$, each partition can be completed with ones to the required sum and there are no nonintegral half-integral solutions. All four examples satisfy $3h<k$, so 1 must be the most frequent positive value.
+Let $`k=1\,000\,000`$. The four targets in the table all satisfy $g(M)=k$. Write $h=\binom k2-M$ and let $P(h)$ count partitions of $h$ into positive triangular numbers. Whenever $2h<k-1$, each partition can be completed with ones to the required sum and there are no nonintegral half-integral solutions. All four examples satisfy $3h<k$, so 1 must be the most frequent positive value.
 
 | Deficit $h$ | Exact optimizer count | Mean distinct positive values | Mean exceptions | Median largest coordinate |
 |---:|---:|---:|---:|---:|
@@ -133,10 +133,10 @@ Let $k=1\,000\,000$. The four targets in the table all satisfy $g(M)=k$. Write $
 | 50,000 | 59 digits | 39.57 | 1,929.13 | 76 |
 
 For $a\ge2$ write $T_a=\binom a2$ and set $P(t)=0$ for $t<0$. Removing $j$ copies of $T_a$ from a partition shows that $P(h-jT_a)$ solutions contain at least $j$ copies of $a$. Thus
-$$
+```math
 \text{Mean number of distinct positive values}=1+\frac{\sum_{a\ge2}P(h-T_a)}{P(h)},\qquad
 \text{Mean number of exceptions}=\frac{\sum_{a\ge2}\sum_{j\ge1}P(h-jT_a)}{P(h)}.
-$$
+```
 The first formula adds 1 since every solution contains a 1. Allow successively larger $a$. The first $a$ at which the cumulative count reaches half the total is the median largest coordinate.
 
 ~~~python

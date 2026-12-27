@@ -1,9 +1,9 @@
 # Why can the number of exact optimizers be 53 but never 54?
 
 Given a positive integer target $M$, minimize the sum over all finite-dimensional nonnegative real vectors satisfying $\Phi(x)\ge M$, and denote the minimum by $g(M)$. A solution with $T(x)=g(M)$ and $\Phi(x)=M$ is an exact optimizer. Let $N(M)$ count these up to permutation and insertion or deletion of zeros. Now fix a count $r$ and ask how many targets give this count.
-$$
+```math
 \mu(r)=\#\{M\in\mathbb Z_{\ge1}:N(M)=r\}.
-$$
+```
 
 **$N(M)$ takes every value from 1 through 53, and the smallest missing positive integer is 54.** For 55, exactly three targets satisfy $N(M)=55$. The proof has two steps. We first identify the counts that recur infinitely often, then bound the finite search required for all other sources. To test 54 we need only check integral minimum sums through 131.
 
@@ -21,13 +21,13 @@ The second column gives exact frequencies for $1\le M\le10^{12}$, and the third 
 | [55](../../reader.html#inverse/55) | 3 | 445, 966, 1,199 | 445 |
 | [1,024](../../reader.html#inverse/1024) | 1,004 | Infinitely many | 22,954,231 |
 
-Here 54 is the **count**. For the [target $M=54$](../../reader.html#score/54) one can compute $g(M)$ and $N(M)$ as usual. The other extreme, $N(M)=0$, also occurs infinitely often. The first example is [$M=58\,324$](../01-minimum-sum/when-exact-optimizers-do-not-exist.md), where the unique vector of minimum sum satisfying $\Phi\ge M$ has $\Phi=58\,325$.
+Here 54 is the **count**. For the [target M = 54](../../reader.html#score/54) one can compute $g(M)$ and $N(M)$ as usual. The other extreme, $N(M)=0$, also occurs infinitely often. The first example is [M = 58,324](../01-minimum-sum/when-exact-optimizers-do-not-exist.md), where the unique vector of minimum sum satisfying $\Phi\ge M$ has $`\Phi=58\,325`$.
 
-**Restricting which optimizers we count changes the range.** Keep $g(M)$ fixed but count only exact optimizers with at most two distinct positive values. [The count first equals 54 at $M=1\,360\,159\,208\,100$](54-with-at-most-two-values.md). This restricted count takes every nonnegative integer value. Allowing up to three distinct positive values gives 54 for the first time at [$M=2038$](../../reader.html#score/2038). We return to counting all exact optimizers below.
+**Restricting which optimizers we count changes the range.** Keep $g(M)$ fixed but count only exact optimizers with at most two distinct positive values. [The count first equals 54 at M = 1,360,159,208,100](54-with-at-most-two-values.md). This restricted count takes every nonnegative integer value. Allowing up to three distinct positive values gives 54 for the first time at [M = 2038](../../reader.html#score/2038). We return to counting all exact optimizers below.
 
 ## Why is $M=241$ the unique solution of $N(M)=13$?
 
-The [calculation for $M=241$](../../reader.html#score/241) gives $g(241)=23$. With 23 ones we have $\Phi=\binom{23}2=253$, so we need to decrease $\Phi$ by 12.
+The [calculation for M = 241](../../reader.html#score/241) gives $g(241)=23$. With 23 ones we have $\Phi=\binom{23}2=253$, so we need to decrease $\Phi$ by 12.
 
 Merging $a$ ones into a single entry $a$ preserves the total contribution from pairs with the other integer entries and decreases $\Phi$ by $\binom a2$. For example, forming a 4 decreases it by 6. We therefore start by partitioning 12 into positive triangular numbers $1,3,6,10,\ldots$.
 
@@ -38,14 +38,14 @@ This gives ten partitions. Only the partition using exclusively parts of size 1 
 
 There are also **four half-integral solutions with nonintegral entries**. Write $a^{[b]}$ for $b$ copies of $a$.
 
-$$
+```math
 \begin{array}{ll}
-(5/2,2^{[10]},1/2), & (2^{[9]},(3/2)^{[2]},1^{[2]}),\\
+(5/2,2^{[10]},1/2), & (2^{[9]},(3/2)^{[2]},1^{[2]}),\\[0pt]
 (2^{[10]},3/2,1,1/2), & (2^{[10]},1^{[2]},(1/2)^{[2]}).
 \end{array}
-$$
+```
 
-The [exact counting formula](from-the-minimum-sum-to-the-count.md) excludes other real vectors, giving $9+4=13$ in total. For [$M=1879$](../../reader.html#score/1879) the minimum sum is 62 and the deficit from the reference value is again 12. All ten integer partitions are now admissible, yet there are no solutions with nonintegral entries. Thus even at the same deficit the minimum sum matters. Uniqueness requires the global criterion below.
+The [exact counting formula](from-the-minimum-sum-to-the-count.md) excludes other real vectors, giving $9+4=13$ in total. For [M = 1879](../../reader.html#score/1879) the minimum sum is 62 and the deficit from the reference value is again 12. All ten integer partitions are now admissible, yet there are no solutions with nonintegral entries. Thus even at the same deficit the minimum sum matters. Uniqueness requires the global criterion below.
 
 ## Which counts recur infinitely often?
 
@@ -57,11 +57,11 @@ Write the minimum sum as $p/\sqrt d$ with numerator $p=dn+j$, where $0\le j<d$. 
 |---|---:|---|---|
 | 1 | 1 | $h=0$ | Number $P(h)$ of unordered partitions of $h$ into positive triangular numbers, with $P(0)=1$ |
 | 2 | 2 | $h=0$ | [Solutions on the square-root-of-two lattice](from-the-minimum-sum-to-the-count.md), separated by $j$ |
-| 3 | 3 | $h=0$ | [Lattice solutions at a fixed numerator residue and index $h$](recurring-counts.md) |
+| 3 | 3 | $h=0$ | [Lattice solutions at a fixed numerator residue and index h](recurring-counts.md) |
 | 5 | 5 | $j=0$ starts at $-1$, all others at 0 | As above |
 | 6, 7 | 6, 7 | $j=0$ starts at $-2$, all others at $-1$ | As above |
 
-For example, at [$M=310$](../../reader.html#score/310) we have $g(M)=15\sqrt3=45/\sqrt3$ and reference value 315, so $(d,j,h)=(3,0,5)$ and there are 12 exact optimizers. For minimum sum $19\sqrt3$ the reference value is 513, and [$M=508$](../../reader.html#score/508) corresponds to the same index, again with 12 solutions. Adding four copies of $\sqrt3$ gives the bijection between the two sets.
+For example, at [M = 310](../../reader.html#score/310) we have $g(M)=15\sqrt3=45/\sqrt3$ and reference value 315, so $(d,j,h)=(3,0,5)$ and there are 12 exact optimizers. For minimum sum $19\sqrt3$ the reference value is 513, and [M = 508](../../reader.html#score/508) corresponds to the same index, again with 12 solutions. Adding four copies of $\sqrt3$ gives the bijection between the two sets.
 
 **Sufficiency for infinite recurrence.** Fix a column and an index $h$ and increase the numerator by $d$ at each step. Whenever the candidate sum is indeed minimal, in the nonintegral cases adding or deleting copies of the main coordinate value gives a bijection between lattice solutions. In the integral case, once $p\ge\max(12,2h+2)$, all integer partitions can be completed to the required sum and no half-integral vector with a nonintegral entry can attain the target. The [distribution theorem for minimum sums](../../04-computations/plateau-and-mixed-radical-frequencies.md) shows that for every fixed residue a positive proportion of candidate sums are minimal. Shifting the threshold for comparison with the maximum at smaller sums by a fixed $h$ moves the endpoints of the critical intervals by only $O(1/p)$ and does not change the limiting proportion. Thus every entry recurs infinitely often.
 
@@ -142,11 +142,11 @@ The [inverse query page](../../reader.html#inverse/13) gives first occurrences a
 | 1 to 5,000 | 557 | 458 | 3,985 |
 
 Of the 458 attainable counts occurring finitely often, 419 occur once, 34 twice and 5 three times. Raising the upper limit on the **count** to [27,791,955,539,139,291](../proofs/03-inverse-counts/upper-bounds-on-finite-multiplicities.md) still gives at most three occurrences for every finitely occurring count. Only 29, 55, 94, 337 and 874 occur exactly three times. For arbitrary $r$ the proved [general bound](../proofs/03-inverse-counts/a-double-logarithmic-bound.md) is
-$$
+```math
 \mu(r)<\infty\quad\Longrightarrow\quad
 \mu(r)=O\bigl(B^2\log(2B)\bigr),\qquad B=1+\log\log(3r).
-$$
-It remains conjectural that for every positive integer $r$, finiteness of $\mu(r)$ implies $\mu(r)\le3$. Within [one plateau of $g$](largest-one-step-drop.md) the bound of three has been proved.
+```
+It remains conjectural that for every positive integer $r$, finiteness of $\mu(r)$ implies $\mu(r)\le3$. Within [one plateau of g](largest-one-step-drop.md) the bound of three has been proved.
 
 For $r\le5000$ the three values $q(168),q(169),q(170)$ all exceed 5,000. Integral minimum sums need checking only through 335. For $d=2$ it suffices to check through indices $60,61$, and for the other four denominators through $60,32,25,21$, respectively. First determine which counts recur infinitely often, then search in increasing order of minimum sum for first occurrences. The program raises an error if it reaches its search limit without finding a known attainable count.
 
@@ -160,14 +160,14 @@ python -B -X utf8 -m math_ai.theory.inverse 12 13 14 1024 --through 100000000000
 ## Frequency of a fixed count
 
 For fixed $r$, the number of targets in $1\le M\le X$ satisfying $N(M)=r$ is
-$$
+```math
 \#\{1\le M\le X:N(M)=r\}=c_r\sqrt X+O_{r,\epsilon}(X^\epsilon),\qquad \epsilon>0.
-$$
+```
 Here $c_r>0$ holds precisely for infinite recurrence. For $r\ge7$ count each position equal to $r$ in the 24 columns once, with weight
-$$
+```math
 w_d(0)=\sqrt{2/d}\prod_{\substack{e=1,2,3,5,6,7\\e\ne d}}
 [1+e/2-\sqrt{de}/2]_0^1 .
-$$
+```
 Brackets denote clipping to the interval from 0 to 1. The sum of these weights is $c_r$. Each position has fixed $h$, so the critical intervals involve only $O_r(\log X)$ candidates. Elsewhere apply the [frequency error bound for minimum sums](../../01-bounds/frequencies-and-counting-errors.md) directly. The other corrections affect only finitely many targets for fixed $r$. For $r\le6$ also add the corresponding positive-offset frequencies according to the [count table for right endpoints](../proofs/01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md). For $r=0$ use the frequency of targets without exact optimizers directly.
 
 For instance, the count 1,024 recurs infinitely often only at the fixed position $j=3,h=12$ on the lattice for radicand 7. The coefficient is approximately $0.0010508174$. For targets up to one trillion the leading term predicts about 1,051 occurrences, compared with the actual 1,004. The estimate supplies no usable error constant.

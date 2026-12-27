@@ -3,15 +3,15 @@
 The [total lattice count](root-2-last-drop.md) can decrease only in the even column at $h\le122$. Here we separate levels by the number of odd numerators. A single level can decrease at larger indices, even infinitely often.
 
 Suppose $g(M)=p/\sqrt2$ and count only exact optimizers on the $1/\sqrt2$ lattice. The number $r$ of odd numerators necessarily satisfies $r\equiv p\pmod2$. Put $h=\lfloor(p-1)^2/4\rfloor-M$. Subtract the baseline deficit of this level from $h$ and write
-$$
+```math
 n=h-\lfloor (r-1)^2/4\rfloor .
-$$
+```
 
 By the [numerator decomposition and remaining-sum lemma](injections-and-step-sizes.md), the count at this level is
-$$
+```math
 F_r(n)=[q^n]S_r(q)\prod_{t\ge1}(1-q^{t(t+1)})^{-1},
 \qquad S_r(q)=\sum_{0\le b_1\le\cdots\le b_r}q^{\sum b_i^2}.
-$$
+```
 Set negative-index coefficients to zero, with $F_r(0)=1$. The following results hold for all indices of the generating function. For actual targets compare only terms on the same plateau. The [two solutions outside the lattice](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) are possible only when $4\mid p$ and are excluded from the table.
 
 ## All decreases and equalities
@@ -33,17 +33,17 @@ The table uses $n$ for the endpoint of a step from $n-1$ to $n$, with $n\ge1$. *
 | 9 or at least 11 | None | 1, 3, 5, 7 |
 
 For $r=5$ the decreases occur precisely at
-$$
+```math
 \{21,23,27,29,33,35,39,41,45,47,51,53,57,59,63,65\}
 \ \cup\ \{71,77,83,\ldots,137\},
-$$
+```
 The second set has step 6.
 
 **Example.** For $r=6$ the baseline deficit is 6. The last decrease ending at $n=807$ in the table corresponds to $h=812\to813$ after combining levels. This level drops from 88,118,400,675 to 88,118,240,170. Summing all even levels already gives a strict increase at this step. Each level's index must be shifted before summation,
-$$
+```math
  B_\varepsilon(h)=\sum_{\substack{r\ge0\\ r\equiv\varepsilon\pmod2}}
  F_r\!\left(h-\lfloor(r-1)^2/4\rfloor\right).
-$$
+```
 These results apply to the lattice counting sequence. For a comparison of adjacent targets on an actual plateau, both targets corresponding to $h=812,813$ must also belong to that plateau.
 
 **Only levels 3 and 5 need to be combined for the odd column.** Retaining only solutions with $r=3,5$, the step from $h$ to $h+1$ gives equality only at $h=1$ and strict increase elsewhere. Restoring $r=1$ gives equality only at $h=1,4$. Both statements allow any subset or all of the levels $r=7,9,11,\ldots$ to be added. Thus even imposing any odd upper bound $R\ge5$ on the number of odd numerators leaves the rule for adjacent terms in the combined count unchanged.
@@ -53,63 +53,63 @@ These results apply to the lattice counting sequence. For a comparison of adjace
 For $r\ge9$ the result follows from the Newton recurrence in the [one-step difference theorem for the total lattice count](root-2-last-drop.md). For $r=0$ all weights are even, giving the result directly. We treat $1\le r\le8$ using the notation of that proof, $d_t=t(t+1)$, $W=\prod_{t=1}^7d_t$, $E=\prod_{t=1}^7(1-q^{d_t})^{-1}$ and $D_r=(1-q)ES_r$.
 
 We first prove that for $n\ge25600$,
-$$
+```math
 \begin{cases}
-(-1)^n[q^n]D_r>0,&1\le r\le4,\\
+(-1)^n[q^n]D_r>0,&1\le r\le4,\\[0pt]
 [q^n]D_r>2\cdot10^9,&5\le r\le8.
 \end{cases} \tag{1}
-$$
+```
 
 To make the constants directly reproducible we give the bounds used. Put $f_j(x)=(x_+)^j/j!$ and $P=f_6+84f_5+3262f_4$ with coefficients denoted by $c_j$. By the periodic polynomial estimate for $E$ in the proof of the total count theorem,
-$$
+```math
 W[q^u]\,(1-q)E
 =P(u)-P(u-1)+(-1)^u(P(u)+P(u-1))+R(u),
 \qquad |R(u)|\le320000f_3(u+40).
-$$
+```
 Take $R(u)=0$ for $u<0$.
 
 For a cycle type $\lambda=(l_1,\ldots,l_s)\vdash r$ put $z_\lambda=\prod_j j^{m_j}m_j!$, where $m_j$ is the multiplicity of $j$. By the cycle type formula in the proof of the total count theorem, to compute $W[q^n]D_r$ take $u=n-\sum l_i b_i^2$ in the preceding expression, sum over all $b_i\ge0$ and then sum with weights $1/z_\lambda$. Write $\langle\cdot\rangle_r$ for this weighted sum over cycle types.
 
 Put
-$$
+```math
 I_j(L;x)=\frac{x^{j+|L|/2}}{\Gamma(1+j+|L|/2)}
 \prod_{l\in L}\frac{\sqrt\pi}{2\sqrt l},
 \qquad U_j(L;x)=\sum_{J\subseteq L}I_j(J;x).
-$$
+```
 Distinguish indices by position. Integration over the positive orthant places $\sum_{\mathbf b\ge0} f_j(x-\sum l_i b_i^2)$ between $I_j(L;x)$ and $U_j(L;x)$. For the lower bound integrate in every coordinate. For the upper bound choose the zero term or the integral in each coordinate.
 
 The smooth contribution from $P(u)-P(u-1)$ sums to a value between $L_r$ and $B_r$. The total absolute remainder is at most $C_r$, where
-$$
+```math
 \begin{aligned}
-L_r&=I_5(1^r;n-1)/r!,\\
-B_r&=\left\langle\sum_{j=4}^6 c_j U_{j-1}(\lambda;n)\right\rangle_r,\\
+L_r&=I_5(1^r;n-1)/r!,\\[0pt]
+B_r&=\left\langle\sum_{j=4}^6 c_j U_{j-1}(\lambda;n)\right\rangle_r,\\[0pt]
 C_r&=320000\langle U_3(\lambda;n+40)\rangle_r .
 \end{aligned}
-$$
+```
 The lower bound retains only the identity permutation and the leading term, using $f_6(u)-f_6(u-1)\ge f_5(u-1)$.
 
 After factoring $(-1)^n$ out of the alternating term, each odd cycle contributes a sign $(-1)^{b_i}$. On $f_j$ we can successively eliminate at most $j$ odd cycles. The absolute result is bounded by the sum with all these variables set to zero. If every odd cycle can be eliminated, the result is also nonnegative. Indeed, for a nonnegative increasing function the alternating sum lies between zero and the first term. To eliminate another variable, differentiate in the argument and apply the same reasoning to the power one degree lower. This shows that the summed function remains increasing. In the last step use $f_0(x)=[x>0]$. The derivative identity need hold only almost everywhere.
 
 Remove as many of the shortest odd cycles of $\lambda$ as possible up to $j$, denoting the resulting sequence by $\lambda_j$. The absolute value of the alternating term is at most
-$$
+```math
 A_r=2\left\langle\sum_{j=4}^6 c_j U_j(\lambda_j;n)\right\rangle_r .
-$$
+```
 
 ## 2. Why signs alternate in the first four levels
 
 When $r\le4$ each component of the alternating term is nonnegative after extracting $(-1)^n$. Keeping only $\lambda=(2^a,1^e)$, where $a=\lfloor r/2\rfloor$ and $e=r\bmod2$, and using only $f_6$ gives a sufficient lower bound.
 
 To handle $e=1$ we first prove that for $x\ge0$,
-$$
+```math
 \sum_{b\ge0}(-1)^b f_6(x-b^2)
 \ge \tfrac12 f_6(x)-2x^{11/2}/720. \tag{2}
-$$
+```
 Set $g(y)=12y(x-y^2)_+^5/720$. The left side sums the integrals of $g$ over $[0,1],[2,3],\ldots$, while the integral over all intervals is $f_6(x)$. Twice the left side minus the full integral equals the integral of $g$ times a unit step function alternating between $+1,-1$. Its primitive starting at 0 stays between 0 and 1. Since $g$ first increases and then decreases, integration by parts bounds the difference below by $-\max g$. The maximum occurs at $y=\sqrt{x/11}$, so $\max g\le4x^{11/2}/720$.
 
 Apply (2) separately to $u,u-1$. For the remaining $a$ variables use the integral lower bound. For the error it suffices to multiply by the number of possible values. Thus after extracting $(-1)^n$ the alternating term is at least
-$$
+```math
 T_r=\frac{(2-e)I_6(2^a;n-1)-4e\, n^{11/2}(1+\sqrt{n/2})^a/720}{2^a a!}.
-$$
+```
 Here $1^r,2^a$ denote respectively $r$ copies of 1 and $a$ copies of 2.
 
 **Checking the constants.** All entries below are rounded upward. Let $T_r^+$ retain only the positive terms in the formula for $T_r$, and put $T_r^-=T_r^+-T_r$.
@@ -136,22 +136,22 @@ Use the integer recurrence at the end to check $0\le n<25600$.
 - For $0\le n<1600$ start with $D_r$ and restore the geometric factors for $t=8,9,\ldots,39$ in turn. The respective minimum coefficients over all stages, including the initial ones, are $-38,-7427409,0,-1$. The opening table gives the final signs.
 
 Specifically, let $X_t(n)$ denote the coefficient after restoring through $t$. Then
-$$
+```math
 X_t(n)=X_{t-1}(n)+X_t(n-d_t).
-$$
+```
 Induct on $n$ to prove strict positivity at all stages for $n\ge1600$. If $n-d_t\ge1600$, the increment is positive. A negative increment is possible only for $0\le n-d_t<1600$ and costs at most $8\cdot10^6$. Any 1600 consecutive integers contain at most 40 values $d_t$ since $d_{t+40}-d_t>1600$. The total loss is at most $3.2\cdot10^8$, far below the initial lower bound. Positivity therefore persists after restoring all factors.
 
 ## 4. Why combining levels 3 and 5 suffices
 
 Let $m$ denote the final deficit after combining levels, so $m=h+1$. Continue to use $n$ for each level's own remaining deficit. For now use only the first seven even-numerator parts. Set $D_r(i)=[q^i]D_r(q)$. The increments for the two combinations are exactly
-$$
+```math
 D_5(m-4)+D_3(m-1)+\delta D_1(m),\qquad \delta=0,1.
-$$
+```
 For $m\ge25600$ apply the bounds of Section 1, using $m$ to bound all errors and absolute alternating terms uniformly from above. For the smooth term retain only the identity permutation at level five. The increment multiplied by $W$ is at least
-$$
+```math
 \frac{I_5(1^5;m-5)}{5!}-\sum_{r\in\{1,3,5\}}(A_r(m)+C_r(m)).
-$$
-At $m=25600$ the total subtracted is less than $53\%$ of the positive term, as checked by the program below. No subtracted exponent exceeds $15/2$. The division used in Section 2 therefore preserves this ratio bound.
+```
+At $m=25600$ the total subtracted is less than $`53\%`$ of the positive term, as checked by the program below. No subtracted exponent exceeds $15/2$. The division used in Section 2 therefore preserves this ratio bound.
 
 For $1\le m<25600$ the integer recurrence verifies that both expressions are nonnegative. The zeros are 2 for $\delta=0$ and 2, 5 for $\delta=1$. Both expressions are nonnegative at $m=0$ as well. Restoring the geometric factors for $t\ge8$ does not change the conclusion. For each odd $r\ge7$ the corresponding increment is nonnegative by the table, and this level first occurs for $m\ge9$. Adding any selection of these levels thus preserves the original zeros.
 

@@ -45,9 +45,9 @@ By the [partition formula for the square root of 2](../02-counts-and-inverse-que
 **Even $h$.** Take one numerator $2m$ and all remaining numerators equal to 2. This gives deficit $m(m-1)$. Conversely, since the numerator sum is even, a single exceptional numerator must be even. Thus $R_3(M)=1$ if and only if $h$ is the product of consecutive integers. Two even exceptional numerators can represent a sum of two such products.
 
 **Odd $h$.** The [parity criterion](one-optimizer-with-at-most-three-values.md) shows that the exceptional numerators must be two distinct odd numbers $2a+1,2b+1$, each with odd multiplicity. If their respective multiplicities are $v,u$, write $v+u=2q$. Then
-$$
+```math
  h-q(q-1)=v a^2+u b^2.\tag{1}
-$$
+```
 
 For $M=335$ we have $n=19,h=7$. Although the sufficient condition $h<n/10$ fails, the [list of unique optimizers](one-optimizer-with-at-most-three-values.md) still shows that 2 is the modal numerator. Two exceptions would require 7 to be a sum of two squares. Four would require $5=a^2+3b^2$. Neither equation has integer solutions. Taking five 1s, one 3 and fifteen 2s and dividing each by $\sqrt2$ gives an optimizer with six exceptions.
 
@@ -60,26 +60,26 @@ We can therefore rule out (1) by making such a prime $p$ **divide the left-hand 
 ### Keeping all targets on a single plateau
 
 Take any sufficiently large $n$ for which the fractional part of $n\sqrt2$ is at least $1/2$, and require all deficits to lie in $(0,n/10)$. If $T<n\sqrt2$, the standard vector on the $1/\sqrt2$ lattice satisfies $\Phi\le(n-1)^2$, and the standard integer vector satisfies $\Phi\le n^2-\sqrt2 n+1$. On the other lattices the standard vectors satisfy
-$$
+```math
  \Phi\le n^2-\sqrt{d/2}\,n+d/8,\qquad d=3,5,6,7.
-$$
+```
 Even after adding 3, each upper bound is below the target. The [minimum sum formula](../01-minimum-sum/minimum-sum-formula.md) therefore gives $g(M)=n\sqrt2$ for all these targets. By equidistribution of irrational rotations, the integers $n$ satisfying the fractional-part condition have density $1/2$.
 
 ## 2. The two neighbors require 2 and 1 exceptions, respectively
 
 Let $m\ge3$ and choose the deficit of the middle target $M$ to be
-$$
+```math
  h=m(m-1)+1 .
-$$
+```
 The deficit at $M+1$ is $m(m-1)$, requiring exactly one exception. At $M-1$ the deficit is $m(m-1)+2$, so we can use $2m$ and 4 as exceptional numerators. This deficit lies strictly between $m(m-1)$ and $m(m+1)$, so exactly two exceptions are needed.
 
 It remains to choose $m$ so that (1) fails at the middle target for all $q\le C$.
 
 - For $q=1$ impose $m\equiv3\bmod49$. Then $h\equiv7\bmod49$, and $-1$ is a nonsquare modulo 7.
 - For $q\ge2$ put $D_q=4q(q-1)-3>0$. For each $q$ choose a distinct prime satisfying
-$$
+```math
  p_q\equiv -1\pmod{8D_q\operatorname{lcm}(1,\ldots,2q)} .
-$$
+```
 The prime number theorem for arithmetic progressions ensures their existence. By quadratic reciprocity, $D_q$ and all of $1,\ldots,2q$ are nonzero squares modulo $p_q$, whereas $-1$ is a nonsquare. Thus one prime $p_q$ rules out all multiplicity pairs with $u+v=2q$ simultaneously.
 - The discriminant of $m(m-1)+1-q(q-1)$ is $D_q$, so the polynomial has a simple root modulo $p_q$. Lift $m$ modulo $p_q^2$, avoiding the unique lift at which the polynomial still vanishes. This ensures that $p_q$ divides the polynomial value exactly once.
 
@@ -88,15 +88,15 @@ By the Chinese remainder theorem these conditions specify a single residue class
 ## 3. Arbitrarily long alternations of high and low values
 
 Consider $2L+1$ positions. Fix a common $m$ and take the successive deficits
-$$
+```math
  h_i=A m(m-1)+i,\qquad A=8L+1,\qquad 0\le i\le2L .
-$$
+```
 For even $i$ use $A$ copies of numerator $2m$ and $i/2$ copies of 4, with all other numerators equal to 2. There are at most $A+L=9L+1$ exceptions.
 
 For odd $i$ rule out each pair $(i,q)$ as in the previous section. This time the discriminant with respect to $m$ is
-$$
+```math
  D_{i,q}=A(A+4q(q-1)-4i)>0 .
-$$
+```
 Choose a different prime for each $(i,q)$, replacing $D_q$ by $A D_{i,q}$ in the modulus. Repeating the preceding argument gives a single pair $m,n$ for which $R_3$ exceeds $2C$ at every odd position. Reversing the order of the deficits puts the targets in increasing order and preserves the parity of the positions.
 
 ### A quantitative lower bound for the high values
@@ -110,9 +110,9 @@ Take $C=\lfloor c\sqrt{\log X}\rfloor$ with $c$ small enough that the modulus is
 ## 4. Both neighbors require exactly 2 exceptions
 
 In this case we have a stronger counting result. **For each fixed $\epsilon>0$ and all sufficiently large $X$, the first $X$ targets contain at least $X^{1-\epsilon}$ values of $M$** for which $M-1,M,M+1$ lie on the same plateau, $R_3(M-1)=R_3(M+1)=2$ and
-$$
+```math
  R_3(M)\gg_\epsilon \frac{\log X}{(\log\log X)^2} .
-$$
+```
 This lower bound does not establish a positive proportion. We impose two conditions involving sums of squares to control the neighbors and rule out all representations of the middle target with few exceptions.
 
 ### Step 1. Choosing primes for each possible number of exceptions
@@ -120,23 +120,23 @@ This lower bound does not establish a positive proportion. We impose two conditi
 Take $C=\lfloor c_\epsilon\log X/(\log\log X)^2\rfloor$. For $1\le q\le C$ use the construction for $s=2q$ in [Section 2 of the proof for the worst case](../proofs/05-values-and-exceptions/maximum-exception-count.md). We can choose disjoint sets of primes $\mathcal P_q$, each containing only $O(\log C)$ primes between $(2C)^3$ and $(2C)^{O(1)}$. For every pair with $u+v=2q$, at least one prime $p$ in the corresponding set makes $-uv$ a nonsquare modulo $p$. The proof uses the [fundamental lemma of sieve theory](https://dms.umontreal.ca/~andrew/PDF/Book.To1.4.pdf#page=42) and is independent of the choice of $h$.
 
 For each $p\in\mathcal P_q$ require
-$$
+```math
  h\equiv q(q-1)+p\pmod {p^2}.
-$$
+```
 Also require $4h\equiv1\bmod7$. Put $Q=14\prod_p p^2$, so $\log Q\ll C(\log C)^2$. By taking $c_\epsilon$ sufficiently small we can arrange $Q\le X^\eta$ for any desired small $\eta>0$.
 
 ### Step 2. Satisfying two conditions on sums of squares simultaneously
 
 Let $r,s\in\mathbb Z^2$ have all coordinates odd. Provided that
-$$
+```math
  |r|^2=4h-2,\qquad |s|^2=4h+6 ,
-$$
+```
 both neighboring deficits $h-1,h+1$ are sums of two products of consecutive integers. Indeed, write the absolute value of each coordinate as $2a-1$ and use $(2a-1)^2=4a(a-1)+1$. Also, $4h-3,4h+5$ are congruent to 5 and 6 modulo 7, respectively, both nonsquares. Neither neighbor can therefore have just one exception. Both require exactly 2.
 
 Put $U=(s-r)/2,\ V=(s+r)/2$. Then
-$$
+```math
  U\cdot V=2,\qquad 4h=|U|^2+|V|^2-2 .\tag{2}
-$$
+```
 First choose $U,V$ modulo $Q$. Modulo 2 take $U\equiv(1,0),V\equiv(0,1)$. At each odd prime power, use the residue of $h$ from Step 1 to construct $r,s$ separately and recover $U,V$. Both required sums of squares are nonzero modulo each $p\in\mathcal P_q$, since $4q(q-1)-2$ and $4q(q-1)+6$ are nonzero and have absolute value less than $p$. Modulo 7, $4h+6\equiv0\bmod7$, so we may take $s=(0,0)$ directly. Only the condition modulo 7 is needed there.
 
 Over a field of odd prime order every nonzero element is a sum of two squares, since the set of squares and its translated reflection each contain $(p+1)/2$ elements. At least one coordinate is nonzero, and adjusting it lifts the solution modulo $p^2$. Thus there are solutions at every prime power. Since $U\cdot V\equiv2$, the two components of $U$ cannot both be divisible by any prime factor of the modulus. The separate choice modulo 2 also has this property.
@@ -144,21 +144,21 @@ Over a field of odd prime order every nonzero element is a sum of two squares, s
 ### Step 3. Obtaining many integer solutions from the congruences
 
 Take $R=\lfloor X^{1/4}/100\rfloor$ and $S=\lfloor R/(4Q)\rfloor$. Inside $1\le a,b\le S$ choose $U=(a,b)$ in the prescribed residue class with $\gcd(a,b)=1$. The number of such $U$ is $\gg S^2/Q^2$. By Möbius inversion the main term is
-$$
+```math
  \frac{S^2}{Q^2}\prod_{\ell\nmid Q,\ \ell\ \mathrm{prime}}(1-\ell^{-2}),
-$$
+```
 The error is $O((S/Q)\log S+S)$. Since $Q^3=o(R)$, the error is smaller than the main term.
 
 For each $U$ first solve $ac+bd=2$. All solutions differ by integer multiples of $(b,-a)$. Modulo $Q$, the solutions with dot product 2 also differ precisely by multiples of this vector because $\gcd(a,b)=1$. Hence we can choose $V$ in the prescribed residue class. Among solutions spaced $Q$ steps apart choose the one closest to the origin. Then
-$$
- |V|\le 2/|U|+Q|U|/2<R .
-$$
+```math
+ |V|\le 2/|U|+Q|U|/2 \lt R .
+```
 Recover $r=V-U,s=V+U$. Both vectors have odd coordinates, hence $|r|^2\equiv2\bmod8$. Thus $h$ given by (2) is a positive odd integer, automatically satisfies the congruences in Step 1 and also satisfies $h<R^2$.
 
 For fixed $h$, distinct $U$ give distinct pairs $(r,s)$. The number of representations as a sum of two squares is at most four times the divisor count of the integer in question, so each $h$ occurs at most $X^{o(1)}$ times. The number of distinct admissible $h$ is at least
-$$
+```math
  S^2 Q^{-2} X^{-o(1)}\gg X^{1/2-4\eta-o(1)} .
-$$
+```
 Independently choose any of the $\gg\sqrt X$ integers in $\sqrt X/2\le n\le\sqrt X$ satisfying the fractional-part condition. Each $h$ is below $n/10-1$, so the three targets lie on one plateau. Distinct $n$ yield different minimum sums, and for fixed $n$ distinct $h$ yield different targets. Taking $\eta<\min(1/13,\epsilon/8)$ gives the claimed lower bound on the count.
 
 ## 5. The minimum can also be large at many consecutive targets
@@ -166,9 +166,9 @@ Independently choose any of the $\gg\sqrt X$ integers in $\sqrt X/2\le n\le\sqrt
 The construction above makes $R_3$ alternate between high and low values. A different phenomenon is also possible. **A single plateau can contain arbitrarily long runs of consecutive targets, each admitting an exact optimizer with at most two distinct positive values but requiring many exceptions under this restriction.**
 
 Given $0<\epsilon<1$, put $\delta=\min(\epsilon,1/8)$. Among the first $X$ targets we can select at least $X^{1-\epsilon}$ pairwise disjoint intervals of consecutive targets, each containing
-$$
+```math
  C=\left\lfloor c_\delta\frac{\log X}{(\log\log X)^2}\right\rfloor
-$$
+```
 targets, with $g$ constant throughout each interval. For every target in a selected interval, the bounds under the different restrictions are as follows. Here $c_\delta>0$ is sufficiently small and $X$ sufficiently large.
 
 | Restriction on distinct positive values | Minimum number of exceptions at every target in the interval |
@@ -178,10 +178,10 @@ targets, with $g$ constant throughout each interval. For every target in a selec
 | At most four | Exactly 3, even without the restriction |
 
 Only one change to [Section 2 of the proof for the maximum](../proofs/05-values-and-exceptions/maximum-exception-count.md) is needed. Take an integer $k\in[\sqrt X/2,\sqrt X]$ and let $0<h<k/7$. Consider targets $M_i=\binom k2-(h+i)$ with $0\le i<C$. All deficits are below $k/6$, so $g(M_i)=k$. Ones and twos alone give an exact optimizer, and every optimizer has mode 1. If any target admits an optimizer with at most three distinct positive values and at most $C$ exceptions, then necessarily
-$$
+```math
  8h+r=u(2a-1)^2+v(2b-1)^2,\quad
  r=8i+u+v,\quad u,v\ge1,\quad 2\le u+v\le C .
-$$
+```
 Here $a=b$ is allowed, as is padding with a 1. The key observation is that although we must rule out $O(C^3)$ triples $(i,u,v)$, **there are fewer than $9C$ distinct left-hand sides**.
 
 Group the triples by $r$ and, as in the original proof, draw $\lceil10\log C\rceil$ integers without small prime factors for each group. The probability that a given triple survives is at most $(2/3)^{10\log C}$. Multiplication by $O(C^3)$ still gives $o(1)$. The total number of draws remains $O(C\log C)$, so all sampled integers can also be made pairwise coprime. For each prime $p$ assigned to $r$ impose $8h+r\equiv p\bmod p^2$. This rules out all short representations at once, and the final modulus $Q$ still satisfies $\log Q\ll C(\log C)^2$.

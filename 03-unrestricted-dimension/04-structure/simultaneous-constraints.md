@@ -4,22 +4,22 @@
 
 We consider only exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, omitting [targets with no such optimizer](../01-minimum-sum/when-exact-optimizers-do-not-exist.md). After removing zeros, we examine the largest coordinate, the number of distinct positive values and the number of exceptions. The last quantity counts the entries left after deleting all occurrences of a most frequent positive value. Tied modes give the same count.
 
-When [optimized separately](positive-coordinate-values.md), the three measures can be bounded at every target by $\sqrt{35/3}$ for the largest coordinate, four for the number of distinct positive values and eight for the number of exceptions. If one optimizer must satisfy all three bounds, **the first counterexample occurs at $M=1\,003$**.
+When [optimized separately](positive-coordinate-values.md), the three measures can be bounded at every target by $\sqrt{35/3}$ for the largest coordinate, four for the number of distinct positive values and eight for the number of exceptions. If one optimizer must satisfy all three bounds, **the first counterexample occurs at $`M=1\,003`$**.
 
 | Constraints on the same optimizer | Conclusion |
 |---|---|
 | Largest coordinate at most $\sqrt{35/3}$, at most four distinct positive values | Holds for every target admitting an exact optimizer. Excluding $M=213$ lowers the sharp uniform bound on the largest coordinate to $6/\sqrt5$ |
-| Largest coordinate at most $\sqrt{35/3}$, at most eight exceptions | Fails at $M=1\,003$. Even relaxing both bounds to arbitrary fixed constants leaves infinitely many counterexamples |
+| Largest coordinate at most $\sqrt{35/3}$, at most eight exceptions | Fails at $`M=1\,003`$. Even relaxing both bounds to arbitrary fixed constants leaves infinitely many counterexamples |
 | At most four distinct positive values, minimum number of exceptions | [Holds for every target admitting an exact optimizer](../proofs/05-values-and-exceptions/four-values-suffice-for-minimum-exceptions.md). Neither uniform bound, 4 on distinct values or 8 on exceptions, can be reduced |
 | At most four distinct positive values, at most three exceptions | At most $O(\sqrt X)$ counterexamples for $M\le X$. This order is sharp, since at least a positive constant times $\sqrt X$ targets require at least eight exceptions |
 
-**If both the number of distinct positive values and the number of exceptions must attain their individual minima, they already conflict at [target 39](fewest-values-at-minimum-exceptions.md).** Of its three exact optimizers, the one with the fewest distinct values has three exceptions, and the one with two exceptions has exactly three distinct positive values. The issue at $M=1\,003$ is whether three fixed bounds can hold simultaneously.
+**If both the number of distinct positive values and the number of exceptions must attain their individual minima, they already conflict at [target 39](fewest-values-at-minimum-exceptions.md).** Of its three exact optimizers, the one with the fewest distinct values has three exceptions, and the one with two exceptions has exactly three distinct positive values. The issue at $`M=1\,003`$ is whether three fixed bounds can hold simultaneously.
 
 The lower bound in the last row comes from a family of [special minimum sums](../proofs/05-values-and-exceptions/minimum-eight-exceptions.md) with main entry $\sqrt6$. Its [frequency coefficient](../../04-computations/plateau-and-mixed-radical-frequencies.md) is positive, and the minimum number of exceptions is eight regardless of how many distinct values are allowed. Tightening the limit from four to three distinct values covers only [a vanishing proportion of targets](../06-random-sampling/extremal-and-random-optimizers.md) even with an arbitrarily large fixed bound on the number of exceptions.
 
 ## 1. The 105 optimizers and four minimal points at target 1,003
 
-We have $g(1\,003)=65/\sqrt2$, and the plateau ends at 1,024. All optimizers lie on the $1/\sqrt2$ lattice. The first column shows only numerators other than 2, with multiplicities in square brackets. Add the twos in the second column to bring the total numerator to 65.
+We have $`g(1\,003)=65/\sqrt2`$, and the plateau ends at 1,024. All optimizers lie on the $1/\sqrt2$ lattice. The first column shows only numerators other than 2, with multiplicities in square brackets. Add the twos in the second column to bring the total numerator to 65.
 
 | Remaining numerators | Number of twos | Largest coordinate | Distinct values | Exceptions |
 |---|---:|---:|---:|---:|
@@ -31,25 +31,25 @@ We have $g(1\,003)=65/\sqrt2$, and the plateau ends at 1,024. All optimizers lie
 For each of the other 101 optimizers, the table contains one with all three measures no larger and at least one strictly smaller. None of the four rows dominates another. As we raise the bound on the largest numerator to 3, 5, 7 and 8, the minimum number of exceptions falls to 9, 5, 3 and 2, respectively.
 
 **Why are eight exceptions insufficient?** The [counting formula for the square root of 2](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) rules out off-lattice optimizers here. With upper bound $\sqrt{35/3}$ the only possible numerators are $1,2,3,4$. Let $o$ count the odd numerators and let $v,w$ count the threes and fours, respectively. Then
-$$
+```math
 21=1024-1003=H_2(o)+v+2w,\qquad H_2(o)=\lfloor(o-1)^2/4\rfloor .
-$$
+```
 Here $o$ is odd and at most 9, and $w\le10$. Consider the modal numerator.
 
 - If it is 2, at most eight exceptions require $o\le7,\ w\le8-o$, so the right side above is at most $H_2(o)+16-o\le18$.
 - If it is 1 or 3, there are at most nine such odd numerators and at most eight others no greater than 4. Their sum is at most $9\times3+8\times4=59$.
 - If it is 4, there are at most ten fours and at most eight others no greater than 3. Their sum is at most 64.
 
-Hence at least nine exceptions are necessary even without a limit on distinct values. The first row attains this bound. For every $1\le M\le1\,002$ there is a construction satisfying all three requirements. A program checking each target appears at the end.
+Hence at least nine exceptions are necessary even without a limit on distinct values. The first row attains this bound. For every $`1\le M\le1\,002`$ there is a construction satisfying all three requirements. A program checking each target appears at the end.
 
 ## 2. Minimizing the largest coordinate at target 1,379 requires at least five distinct positive values
 
-[Target 1,379](../../reader.html#score/1379) has minimum sum $24\sqrt5$, and its plateau ends at 1,381. The standard vector consists of twenty-four copies of $\sqrt5$ and gives $\Phi=1\,380$. Keep twenty-two entries fixed. Replace the other two numerators 5 by numerators summing to 10 whose internal contribution drops from 5 to 4. There are exactly seven choices.
+[Target 1,379](../../reader.html#score/1379) has minimum sum $24\sqrt5$, and its plateau ends at 1,381. The standard vector consists of twenty-four copies of $\sqrt5$ and gives $`\Phi=1\,380`$. Keep twenty-two entries fixed. Replace the other two numerators 5 by numerators summing to 10 whose internal contribution drops from 5 to 4. There are exactly seven choices.
 
-$$
-(1,1,1,1,6),\ (1,1,2,6),\ (1,2,3,4),\
-(1,3,6),\ (2,2,6),\ (3,7),\ (4,6).
-$$
+```math
+(1,1,1,1,6),\ (1,1,2,6),\ (1,2,3,4),
+\ (1,3,6),\ (2,2,6),\ (3,7),\ (4,6).
+```
 Each replacement preserves the cross contribution with every external entry. By the [counts on a single plateau](../02-counts-and-inverse-questions/recurring-counts.md), $A_{5,0}(1)=7$, so these seven vectors exhaust all exact optimizers. If the largest coordinate cannot exceed $\sqrt5$, only the third choice works. Including 5 gives five distinct values. To allow at most four distinct values, we must raise the bound on the largest coordinate to at least $6/\sqrt5$.
 
 ### Why no other target requires a further increase
@@ -57,9 +57,9 @@ Each replacement preserves the cross contribution with every external entry. By 
 Exclude $M=213$. For positive offsets and for zero offsets with negative deficit use the representative from the [unified formula](../01-minimum-sum/minimum-sum-formula.md). If $d=6,7$, the residue is zero and $\Phi$ need only increase by 1, split a single $d$ into $3,d-3$. The resulting vector has at most four distinct positive values and largest coordinate at most $\sqrt7<6/\sqrt5$.
 
 In the remaining cases the minimum sum is $p/\sqrt d$, with $p=dn+j$ and $0\le j<d$. Let
-$$
+```math
  H_d(p)=d\binom n2+nj,\qquad h=H_d(p)-M\ge0.
-$$
+```
 For an integer minimum sum use the [construction with largest coordinate at most 2](smallest-possible-largest-coordinate.md). If $d>1$, the standard vector of total numerator $p-1$ has smaller sum, so $M>H_d(p-1)$, giving $h\le n-1$. Repartition a block of total numerator $m\equiv p\pmod d$, leaving only copies of $d$ outside the block. This preserves the cross contribution. If the internal contribution of the block is $u$, the deficit is $H_d(m)-u$.
 
 - **$d=2,3,5$.** Choose the largest $a\ge0$ satisfying $H_d(da+j)\le h$ and set $m=da+j,\ v=h-H_d(m)$. First split the total numerator $m$ into ones. Merge $v$ of these ones, each with an external $d$, to form $d+1$. There are enough numerators since $0\le v<m$ and $a+v\le h+1\le n$. Each merger decreases $\Phi$ by 1. The only resulting numerators are $1,d,d+1$ and the largest coordinate is at most $(d+1)/\sqrt d\le6/\sqrt5$.
@@ -78,14 +78,14 @@ Each 2 contributes 1 when paired with either of the two large initial numerators
 ## 3. The extremal number of exceptions under a fixed bound on the largest coordinate
 
 Fix $B\ge6/\sqrt5$. Among exact optimizers with largest coordinate at most $B$ and at most four distinct positive values, denote the minimum number of exceptions by $E_B(M)$. If $B<\sqrt{35/3}$, omit $M=213$. In this section $T$ denotes the following triangular number.
-$$
+```math
 z=\lfloor B\rfloor,\qquad T=\binom z2 .
-$$
+```
 Maximizing over targets in the prescribed range admitting exact optimizers gives
-$$
+```math
 \boxed{\displaystyle
 \max_{M\le X} E_B(M)=\frac{\sqrt{2X}}{1+2T}+O_B(1).} \tag{1}
-$$
+```
 Removing the restriction on the number of distinct values leaves the same leading term. Thus **a fixed bound on the largest coordinate precludes any constant bound on the number of exceptions, even with unrestricted distinct values.**
 
 | Upper bound on largest coordinate | From $6/\sqrt5$ to below 3 | From 3 to below 4 | From 4 to below 5 | From 5 to below 6 |
@@ -99,18 +99,18 @@ Let the minimum sum be an integer $k\ge29$ and put $h=\binom k2-M$. First consid
 Why are equal entries impossible when $2h=k-1$? If all entries equal $a$ and $a^2$ is nonintegral, one entry can be decreased slightly while preserving $\Phi$, contradicting minimality of the sum. By [lattice reduction](../proofs/01-minimum-sum-and-all-optimizers/reduction-to-integer-partitions.md), $2a$ is an integer. Since $a^2$ is integral, $a$ itself is integral. Then $k/a$ copies of $a$ give $2h=k(a-1)$, which cannot equal $k-1$.
 
 For an integral optimizer, let $n_a$ be the multiplicity of the positive value $a$. Then
-$$
+```math
 h=\sum_{a=2}^z \binom a2 n_a,\qquad
 n_1=k-2h+\sum_{a=3}^z a(a-2)n_a .
-$$
+```
 If 1 is a mode, there must be at least $h/T$ exceptions. With any other mode all ones are exceptions, numbering at least $k-2h$. Conversely, $h$ twos and $k-2h$ ones give at most $k-2h$ exceptions. To approach the first lower bound, write $h$ as $qT+r$, take $q$ copies of $z$ and $r$ twos, then fill with ones. The entries other than 1 sum to at most $2h$, and the entire optimizer has at most three distinct positive values. Thus uniformly
-$$
+```math
 E_B(M)=\min\{h/T,\ k-2h\}+O_B(1). \tag{2}
-$$
+```
 In particular, for $z=2$ the exact value is $\min(h,k-2h)$. For $z=3$ it is
-$$
+```math
 \min\{\lfloor h/3\rfloor+(h\bmod3),\ k-2h\},
-$$
+```
 because each entry other than 1 contributes only 3 or 1 to the deficit. For example, when $3\le B<4$, [target 1,462](../../reader.html#score/1462) has minimum sum 55 and $h=23$, with at least nine exceptions. [Target 1,686](../../reader.html#score/1686) has minimum sum 59 and $h=25$ and also needs exactly nine.
 
 The two lines intersect at $h=kT/(1+2T)$. The height of the intersection is $k/(1+2T)$.
@@ -121,22 +121,22 @@ When the minimum sum is an integer and $L=2h-k>0$, take the largest positive int
 
 For a nonintegral minimum sum on a standard lattice, use the construction from the previous section. Since $h\le n-1$ and the remainder has total numerator $m=O(\sqrt{h+1})$, we need at most $O(\sqrt{g(M)})$ exceptions. Positive offsets or negative deficits require only a constant number. Combining this with $g(M)=\sqrt{2M}+O(1)$ gives the upper bound in (1).
 
-Finally we must show that the intersection of the two lines in (2) actually lies in some plateaus. By the [distribution of integer plateau lengths](../../01-bounds/error-distribution.md), when the five fractional parts $\{k\sqrt d\}$ are each sufficiently close to 1, the interval with $g(M)=k$ extends more than $k/2$ below $\binom k2$. Fix an open box satisfying this condition. The irrational translation on the five-dimensional unit torus has a dense orbit from every starting point, so the backward translates of this box cover the torus. By compactness finitely many suffice. Thus the gaps between qualifying integers $k$ are uniformly bounded. One can find such a $k$ within a constant distance below $\sqrt{2X}$. Rounding the intersection to the nearest integer gives a target at most $X$ and yields the lower bound in (1).
+Finally we must show that the intersection of the two lines in (2) actually lies in some plateaus. By the [distribution of integer plateau lengths](../../01-bounds/error-distribution.md), when the five fractional parts $`\{k\sqrt d\}`$ are each sufficiently close to 1, the interval with $g(M)=k$ extends more than $k/2$ below $\binom k2$. Fix an open box satisfying this condition. The irrational translation on the five-dimensional unit torus has a dense orbit from every starting point, so the backward translates of this box cover the torus. By compactness finitely many suffice. Thus the gaps between qualifying integers $k$ are uniformly bounded. One can find such a $k$ within a constant distance below $\sqrt{2X}$. Rounding the intersection to the nearest integer gives a target at most $X$ and yields the lower bound in (1).
 
 ## 4. Distribution of the number of exceptions under uniform sampling over targets
 
 Use $R(x)$ from the [error distribution](../../01-bounds/error-distribution.md). Sample a target uniformly from $1,\ldots,X$, omitting targets without exact optimizers and the special case excluded above, then let $X\to\infty$. For fixed $y>0$,
-$$
+```math
 \lim_{X\to\infty}\Pr\left(\frac{E_B(M)}{\sqrt{2M}}>y\right)
 =\int_{Ty}^{(1-y)/2}R(x)\,dx ,
-$$
+```
 Take the value to be zero when the lower limit exceeds the upper limit. Only integer minimum sums with $2h\le k$ contribute on this scale. By (2), $h/k$ must lie in the interval of integration. Since $h/k=g(M)-(1+\sqrt{1+8M})/2+O(1/k)$, the integral is exactly the probability that the error in the minimum sum lies in this interval.
 
 Let $y\downarrow0$. About **42.9252%** of targets retain a positive value on this scale. For the other **57.0748%** or so, the normalized values concentrate at zero. Their numbers of exceptions need not be bounded by a constant.
 
 ## 5. Reproducing two finite results
 
-The first block finds all optimizers for $M=1\,003$ and prints the undominated triples in the order largest numerator, number of distinct values, number of exceptions. Run the second block from the project root. It constructs a witness for each $1\le M\le1\,002$ and verifies the sum, the sum of the floored pairwise products, the number of distinct values, the largest coordinate and the number of exceptions. The last line reads `OK 1002` on success.
+The first block finds all optimizers for $`M=1\,003`$ and prints the undominated triples in the order largest numerator, number of distinct values, number of exceptions. Run the second block from the project root. It constructs a witness for each $`1\le M\le1\,002`$ and verifies the sum, the sum of the floored pairwise products, the number of distinct values, the largest coordinate and the number of exceptions. The last line reads `OK 1002` on success.
 
 ~~~python
 from collections import Counter

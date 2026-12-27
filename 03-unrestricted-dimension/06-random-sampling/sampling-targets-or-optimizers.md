@@ -36,17 +36,17 @@ As $A$ increases, the fraction of targets with $K_2>0$ first falls and then rise
 
 ## How the two schemes weight targets
 
-Consider [target 2,038](../../reader.html#score/2038). It has $g(2038)=65$ and 361 exact optimizers. This is the [first target with $K_3=54$](../02-counts-and-inverse-questions/54-with-at-most-two-values.md), and $K_2=3$. Under uniform target sampling every target has equal weight and the desired conditional probability at this target is $3/54$. Under pooled sampling this target has weight 54, of which 3 qualify.
+Consider [target 2,038](../../reader.html#score/2038). It has $g(2038)=65$ and 361 exact optimizers. This is the [first target with K₃ = 54](../02-counts-and-inverse-questions/54-with-at-most-two-values.md), and $K_2=3$. Under uniform target sampling every target has equal weight and the desired conditional probability at this target is $3/54$. Under pooled sampling this target has weight 54, of which 3 qualify.
 
-Let $\mathcal S=\{1\le M\le X:1\le K_3(M)\le A\}$ be the set of included targets. For each write $k=K_3(M)$ and $p=K_2(M)/k$. If $\mathcal S$ is nonempty, the probabilities under uniform target sampling and pooled sampling are respectively
-$$
+Let $`\mathcal S=\{1\le M\le X:1\le K_3(M)\le A\}`$ be the set of included targets. For each write $k=K_3(M)$ and $p=K_2(M)/k$. If $\mathcal S$ is nonempty, the probabilities under uniform target sampling and pooled sampling are respectively
+```math
  P_0=\frac{\sum_{\mathcal S}p}{|\mathcal S|},\qquad
  P_1=\frac{\sum_{\mathcal S}kp}{\sum_{\mathcal S}k}.
-$$
+```
 Taking means and covariances under the uniform law on $\mathcal S$ gives
-$$
+```math
  P_1-P_0=\frac{\operatorname{Cov}(k,p)}{\mathbb E k}.
-$$
+```
 Positive correlation between the count $k$ and conditional probability $p$ favors pooled sampling. Negative correlation favors sampling the target first. The repeated reversals below come from changes in the sign of this covariance.
 
 ## Which scheme gives the higher probability as the range grows?
@@ -68,9 +68,9 @@ Consider the first $X$ targets. Two quantities have the same order if their rati
 **For fixed sufficiently large $X$, increasing $A$ reverses the order of the two probabilities at least four times.** At the five limits in the table, as $X$ grows, $P_1/P_0$ tends successively to zero, infinity, zero, infinity and zero. Taking integer parts does not affect the conclusion. These five choices establish the reversals without locating them exactly. The first million targets do not yet exhibit all four.
 
 The explanation lies in the [three growth rates](../05-few-distinct-values/ratios-at-adjacent-targets.md). Set $a=\min(A,X^{1/2})$, $b=\min(A,X^{3/8})$ and $c=\min(A,X^{1/4})$. The [counting theorem](../proofs/06-restricted-counts/comparing-two-sampling-laws.md) gives
-$$
+```math
  P_1\asymp\frac{a}{a^2+b^{7/3}+c^3}.
-$$
+```
 The three denominator terms correspond respectively to targets with fast, intermediate and slow count growth. As $A$ increases, the slowest class saturates first, followed by the intermediate class. The dominant term changes from $c^3$ to $b^{7/3}$ and then to $a^2$, at scales $X^{9/28}$ and $X^{7/16}$ respectively. At these scales [the median exception count and median largest coordinate also change abruptly](effect-of-a-count-cutoff.md).
 
 ## Sampling weights for three targets
@@ -87,14 +87,14 @@ Restrict to the three targets below. Choose a target with the given weights and 
 
 In the order $8,2,17$ of the targets in the table, uniform target sampling gives weights $(1,1,1)$ and probability $1/3$. Uniform sampling over solutions gives target weights $(1,2,4)$ and probability $2/7$. Using the same ratio $r$ twice gives probability $1/(1/r+1+r)$, again at most $1/3$.
 
-**The optimal weights are $(1,2,2)$, giving probability $2/5=40\%$.** Only the middle target has qualifying solutions. Normalize its weight to 2. Then the first target has weight at least 1 and the last at least 2, giving the upper bound $2/(1+2+2)$.
+**The optimal weights are $(1,2,2)$, giving probability $`2/5=40\%`$.** Only the middle target has qualifying solutions. Normalize its weight to 2. Then the first target has weight at least 1 and the last at least 2, giving the upper bound $2/(1+2+2)$.
 
 ## Optimal weights on a consecutive range of targets
 
 In general let the target weight $w(k)>0$ depend only on the count $k$. As $k$ increases require $w(k)$ to be nondecreasing and the weight $w(k)/k$ of each solution to be nonincreasing. The desired probability is then $\sum w(k)p/\sum w(k)$.
 
 - **The four ranges in the plot.** For the first thousand, ten thousand, hundred thousand or million targets, uniform target weights maximize the probability for every count limit. Any unequal weights among the included targets strictly decrease it. This is an exact check on the four data sets.
-- **Sufficiently large ranges.** Among the first $X$ targets retain only those with $1\le k\le X^{1/3}$. Take $w(k)=\min\{X^{1/18},\max(1,k/X^{1/4})\}$. Start with equal weights. Once $k$ exceeds $X^{1/4}$ the weight grows proportionally to $k$ until reaching $X^{1/18}$, then stays constant. The resulting probability exceeds both $P_0,P_1$, and its ratio to $\max(P_0,P_1)$ has order $\log X$.
+- **Sufficiently large ranges.** Among the first $X$ targets retain only those with $1\le k\le X^{1/3}$. Take $`w(k)=\min\{X^{1/18},\max(1,k/X^{1/4})\}`$. Start with equal weights. Once $k$ exceeds $X^{1/4}$ the weight grows proportionally to $k$ until reaching $X^{1/18}$, then stays constant. The resulting probability exceeds both $P_0,P_1$, and its ratio to $\max(P_0,P_1)$ has order $\log X$.
 
 A stronger result holds. Even with the range and limit known in advance, optimizing the exponent in the power weights $k^t$ over $0\le t\le1$ still leaves a gap of this order. The key is to let the weights grow on only one interval. Sections 6–8 of the [general rule and proof](../proofs/06-restricted-counts/comparing-two-sampling-laws.md) explain how to locate its endpoints in each range.
 

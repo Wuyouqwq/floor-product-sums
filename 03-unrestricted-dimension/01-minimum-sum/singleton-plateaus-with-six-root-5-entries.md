@@ -1,40 +1,40 @@
 # When does a mixed radical with six copies of $\sqrt5$ correspond to just one target?
 
-Take $s$ copies of $\sqrt2$ and six of $\sqrt5$. Their sum is $U_s=s\sqrt2+6\sqrt5$ and their objective is $S_s=s^2+17s+75$. Let $g(M)$ be the minimum sum of a nonnegative real vector of arbitrary finite length satisfying $\Phi(x)\ge M$. In the range $S_s\le10^{12}$, whenever $g(S_s)=U_s$ we have [$N(S_s-1)=0$](when-exact-optimizers-do-not-exist.md). That is, there is no exact optimizer with sum $g(S_s-1)$ and objective $S_s-1$. The same observation holds even up to $10^{24}$.
+Take $s$ copies of $\sqrt2$ and six of $\sqrt5$. Their sum is $U_s=s\sqrt2+6\sqrt5$ and their objective is $S_s=s^2+17s+75$. Let $g(M)$ be the minimum sum of a nonnegative real vector of arbitrary finite length satisfying $\Phi(x)\ge M$. In the range $S_s\le10^{12}$, whenever $g(S_s)=U_s$ we have [N(Sₛ−1) = 0](when-exact-optimizers-do-not-exist.md). That is, there is no exact optimizer with sum $g(S_s-1)$ and objective $S_s-1$. The same observation holds even up to $10^{24}$.
 
 **This implication fails for general $s$.** Sometimes $g(S_s)=U_s$ while a different vector of sum strictly less than $U_s$ satisfies $\Phi=S_s-1$ exactly. In that case the plateau of $g$ containing $S_s$ consists of a single integer.
 
 The first parameter for which this occurs is
 
-$$
+```math
 \boxed{s=21\,904\,264\,237\,682\,954.}
-$$
+```
 
 The corresponding target is
 
-$$
+```math
 \boxed{S_s=479\,796\,791\,794\,236\,774\,297\,390\,662\,776\,409.}
-$$
+```
 
 We then have
 
-$$
+```math
 g(S_s)=s\sqrt2+6\sqrt5,\qquad
-g(S_s-1)<g(S_s).
-$$
+g(S_s-1) \lt g(S_s).
+```
 
 The vector attaining $\Phi=S_s-1$ comes from the half-offset construction with main term $\sqrt3$. Put
 
-$$
+```math
 q=53\,654\,270\,573\,416\,808,\qquad
 n=17\,884\,756\,857\,805\,601.
-$$
+```
 
 Then the vector
 
-$$
+```math
 \left((\sqrt3)^{[n]},(3/2,2,2)/\sqrt3\right)
-$$
+```
 
 has sum $(q+1/2)/\sqrt3<U_s$ and objective exactly $S_s-1$.
 
@@ -55,35 +55,35 @@ A short program checks the cases $s<233$ individually. Thereafter, if $g(S_s)=U_
 
 If another offset construction with parameter $d$ satisfies $\Phi=S_s-1$, let its numerator be $q$, its residue $r=q\bmod d$, and its increment over the reference value $K$. Put
 
-$$
+```math
 v=2s+17,\qquad w=2q-d.
-$$
+```
 
 Direct expansion gives
 
-$$
+```math
 \boxed{w^2-2dv^2=2d(7-4K)+(d-2r)^2.}
-$$
+```
 
 It therefore suffices to solve finitely many generalized Pell equations. For $d=1,3,5,6,7$ the respective fundamental units $(a,b)$ are
 
-$$
+```math
 (3,2),(5,2),(19,6),(7,2),(15,4).
-$$
+```
 
 The forward iteration is
 
-$$
+```math
 (w,v)\longmapsto (aw+2dbv,\ av+bw).
-$$
+```
 
 To enumerate initial solutions we need only consider $1\le v\le200$. Indeed, write $R$ for the right-hand side. At the first step where the inverse transformation would make some component nonpositive, we must have
 
-$$
+```math
 2dv^2\le-a^2R
 \quad\text{or}\quad
 v^2\le b^2R.
-$$
+```
 
 As long as both components remain positive after the inverse transformation, $v$ strictly decreases, since forward iteration from the preceding positive solution strictly increases $v$. Substitution of the full offset table shows that 200 suffices.
 
@@ -91,10 +91,10 @@ Taking $r,K$ from each row of the [offset table in the uniform formula](minimum-
 
 The corresponding Pell equation has a particularly simple form.
 
-$$
+```math
 w^2-6v^2=19,\qquad
 w+v\sqrt6=(13+5\sqrt6)(5+2\sqrt6)^{16}.
-$$
+```
 
 Thus even checking the first million parameter values would miss this type of singleton plateau.
 
@@ -146,4 +146,4 @@ def solo(limit=21904264237682954):
 solo()
 ~~~
 
-[Criterion for $N(M)=0$](when-exact-optimizers-do-not-exist.md) · [Other Pell equations near triangular numbers](near-triangular-numbers.md)
+[Criterion for N(M) = 0](when-exact-optimizers-do-not-exist.md) · [Other Pell equations near triangular numbers](near-triangular-numbers.md)

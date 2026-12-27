@@ -1,8 +1,8 @@
 # Minimum sums and exact optimizers for $1\le M\le30$
 
-Let $x$ have any finite number of nonnegative real entries and put $T(x)=\sum_i x_i$, $\Phi(x)=\sum_{i<j}\lfloor x_ix_j\rfloor$, and $g(M)=\min_{\Phi(x)\ge M}T(x)$. For $1\le M\le30$ there is always an exact optimizer, satisfying $T(x)=g(M)$ and $\Phi(x)=M$. Here we prove minimality using [results for at most six entries](../../02-fixed-dimension/dimensions-5-to-7.md), some of which rely on earlier computer-assisted proofs. An independent [real interval proof covering $M\le381$](../proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md) enumerates all optimizers without the earlier data.
+Let $x$ have any finite number of nonnegative real entries and put $T(x)=\sum_i x_i$, $\Phi(x)=\sum_{i<j}\lfloor x_ix_j\rfloor$, and $g(M)=\min_{\Phi(x)\ge M}T(x)$. For $1\le M\le30$ there is always an exact optimizer, satisfying $T(x)=g(M)$ and $\Phi(x)=M$. Here we prove minimality using [results for at most six entries](../../02-fixed-dimension/dimensions-5-to-7.md), some of which rely on earlier computer-assisted proofs. An independent [real interval proof covering M ≤ 381](../proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md) enumerates all optimizers without the earlier data.
 
-[Query by target](../../reader.html#score/17) · [Table for $M\le381$](../../04-computations/exact-results-through-381.md) · [Analysis of $M=31$](targets-31-to-36.md)
+[Query by target](../../reader.html#score/17) · [Table for M ≤ 381](../../04-computations/exact-results-through-381.md) · [Analysis of M = 31](targets-31-to-36.md)
 
 ## Three consecutive targets with minimum sum 7
 
@@ -32,9 +32,9 @@ The [six-dimensional table of minimum sums](../../02-fixed-dimension/dimensions-
 
 **$26\le M\le28$.** If $T<8$, the seven entries admit neither a product of at least 3 nor two disjoint edges, since these would force sums of at least $5+2\sqrt3$ and $3+4\sqrt2$ respectively. To have $\Phi\ge26$ we need at least five edges. Distinct pairwise intersecting edges without a common vertex can only form a triangle. Thus all edges share a vertex. Denote its entry by $a$. The other six sum to at least 6, so $a<2$. Choose any five entries whose products with $a$ are at least 2. Denote the least by $b\ge2/a>1$. The remaining entry has product at least 1 with this least entry, so it is at least $1/b$. Hence
 
-$$
+```math
 T\ge a+5b+1/b\ge 3a/2+10/a\ge8.
-$$
+```
 
 Here $5b+1/b$ increases for $b>1$, while $3a/2+10/a$ decreases for $0<a\le2$.
 
@@ -76,4 +76,4 @@ Thus for at most six entries, $M=24,30$ each have one exact optimizer. Without t
 | 2 | 2, 7, 12, 22, 23, 24, 30 |
 | 1 | The remaining 21 targets |
 
-[Eight vectors for $M=17,18$ and the unboundedness of counts](../02-counts-and-inverse-questions/counting-exact-optimizers.md) · [Direct proof of uniqueness at $M=8$](../04-structure/positive-coordinate-values.md) · [Project home](../../README.md)
+[Eight vectors for M = 17,18 and the unboundedness of counts](../02-counts-and-inverse-questions/counting-exact-optimizers.md) · [Direct proof of uniqueness at M = 8](../04-structure/positive-coordinate-values.md) · [Project home](../../README.md)

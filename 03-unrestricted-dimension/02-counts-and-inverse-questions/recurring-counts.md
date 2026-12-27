@@ -1,9 +1,9 @@
 # Why counts of exact optimizers recur on different plateaus
 
 As the target decreases from [315](../../reader.html#score/315) to 309, the minimum sum remains $15\sqrt3$. From [513](../../reader.html#score/513) down to 507, it remains $19\sqrt3$. On both intervals the successive counts of exact optimizers are
-$$
+```math
 4,\ 2,\ 4,\ 11,\ 8,\ 12,\ 20 .
-$$
+```
 Adding four copies of $\sqrt3$ to an exact optimizer from the first interval raises the sum from $15\sqrt3$ to $19\sqrt3$ and increases the objective by $4\cdot45+3\binom42=198$. Conversely, **does every exact optimizer in the second interval contain at least four copies of $\sqrt3$?**
 
 Yes. A vector lies on the lattice of step $1/\sqrt d$ if each coordinate is an integral multiple of that step. First find the [minimum sum](../01-minimum-sum/minimum-sum-formula.md) $g(M)$ subject to $\Phi(x)\ge M$, then count exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, ignoring permutations and zeros. Here we consider $d=3,5,6,7$. Separate [counting formulas](from-the-minimum-sum-to-the-count.md) cover $d=1,2$. For comparing two targets on the same plateau, see the [criteria for different step lengths](largest-one-step-drop.md).
@@ -11,21 +11,21 @@ Yes. A vector lies on the lattice of step $1/\sqrt d$ if each coordinate is an i
 ## Matching indices on two plateaus
 
 Suppose $g(M)=p/\sqrt d$ with a positive integer $p$. Write
-$$
-p=dn+j,\quad 0\le j<d,\qquad
+```math
+p=dn+j,\quad 0\le j \lt d,\qquad
 H_d(p)=d\binom n2+nj,\qquad h=H_d(p)-M.
-$$
+```
 Here $H_d(p)$ is the sum of floored pairwise products for a vector consisting of $n$ copies of $\sqrt d$ and one entry $j/\sqrt d$, omitted when $j=0$. The deficit $h$ of the target from this reference value can be negative. For instance, when $d=6,\ j=0$, a vector of sum $p/\sqrt6$ can have $\Phi$ exceed $H_6(p)$ by 2. Writing $S$ for the right endpoint of the plateau, the index used in the [pointwise estimates](../03-growth-and-records/pointwise-bounds.md) is $\ell=S-M=h+S-H_d(p)$.
 
 **Theorem.** On the $1/\sqrt d$ lattice the count of exact optimizers depends only on $(d,j,h)$. Denote it by $A_{d,j}(h)$. After deleting all numerators equal to $d$, the remaining numerator sum $W$ **automatically satisfies $W\le p$**, even for small $p$. Whenever the three parameters coincide, adding or deleting copies of $\sqrt d$ gives a bijection between the lattice solutions at the corresponding positions on two plateaus.
 
 By the [lattice classification of real optimizers](../proofs/01-minimum-sum-and-all-optimizers/reduction-to-integer-partitions.md), including exact optimizers off the lattice gives
-$$
+```math
 N(M)=A_{d,j}(h)+2[M=17]+[M=31].
-$$
+```
 A bracketed condition has value 1 if true and 0 otherwise. At $M=17$ there are two exact optimizers on the lattice and two off it. At $M=31$ there is one of each. Section 1 proves $W\le p$ and Section 2 computes $A$. Neither step depends on the classification of all real optimizers.
 
-In the opening example the two plateaus have $p=45,57$, respectively, both with $d=3,j=0$, and we compare $h=0,\ldots,6$. Removing all 3s from the numerators of any corresponding lattice solution on the second plateau leaves a sum $W$ of at most 45. Hence the solution contained at least $(57-45)/3=4$ numerators equal to 3. Before applying the theorem, check that both sums equal the corresponding $g(M)$. For instance, $16\sqrt3$ gives reference value 360, but for [$M=360$](../../reader.html#score/360) the minimum sum is $39/\sqrt2$.
+In the opening example the two plateaus have $p=45,57$, respectively, both with $d=3,j=0$, and we compare $h=0,\ldots,6$. Removing all 3s from the numerators of any corresponding lattice solution on the second plateau leaves a sum $W$ of at most 45. Hence the solution contained at least $(57-45)/3=4$ numerators equal to 3. Before applying the theorem, check that both sums equal the corresponding $g(M)$. For instance, $16\sqrt3$ gives reference value 360, but for [M = 360](../../reader.html#score/360) the minimum sum is $39/\sqrt2$.
 
 ## Which sequences decrease and which never do?
 
@@ -42,7 +42,7 @@ For example, the plateau with $g(M)=24\sqrt5$ is $1{,}379\le M\le1{,}381$. Since
 
 For $d=3$ the [comparison of adjacent terms](../proofs/02-counts-on-a-plateau/root-3-two-drops.md) gives a complete criterion. The sequences for residues 1 and 2 increase strictly. For residue 0 a drop to the next term occurs only at $h=0,3$ and a tie only at $h=6,12$. In the step from $M=18$ to $M=17$, the two additional solutions off the lattice at the latter target turn the expected drop into a tie.
 
-Across the five columns for [$d=5$](../proofs/02-counts-on-a-plateau/root-5-only-drop.md) there is just one drop, from 11 to 7. For [$d=6$](../proofs/02-counts-on-a-plateau/root-6-only-tie.md) all columns are nondecreasing, with the only tie between consecutive terms of 27 in column 0. For [$d=7$](../proofs/02-counts-on-a-plateau/root-7-strict-increase.md) all seven columns increase strictly. Together with the cases $d=1,2$ and the remaining forms of the minimum sum, these results [determine changes in the count on any plateau](largest-one-step-drop.md).
+Across the five columns for [d = 5](../proofs/02-counts-on-a-plateau/root-5-only-drop.md) there is just one drop, from 11 to 7. For [d = 6](../proofs/02-counts-on-a-plateau/root-6-only-tie.md) all columns are nondecreasing, with the only tie between consecutive terms of 27 in column 0. For [d = 7](../proofs/02-counts-on-a-plateau/root-7-strict-increase.md) all seven columns increase strictly. Together with the cases $d=1,2$ and the remaining forms of the minimum sum, these results [determine changes in the count on any plateau](largest-one-step-drop.md).
 
 **What happens if we replace residue $j$ by $d-j$?** Take $0<j<d/2$ and compare the two columns at the same $h$. Their leading asymptotic terms agree. For $d=3,6$ the sign of the difference is eventually determined by $h\bmod3$. For $d=5,7$, along any fixed arithmetic progression each column is strictly larger with limiting frequency $1/2$, and ties have limiting frequency zero. See the [comparison of complementary residue classes](../proofs/03-inverse-counts/comparing-mirror-sequences.md). To find targets with a prescribed count, see the [inverse counting theorem](why-54-never-occurs.md).
 
@@ -62,28 +62,28 @@ For example, when $d=3,j=0$ the change from $h=1$ to $4$ is $2\to8$, an increase
 ## 1. Why the remaining sum imposes no further constraint
 
 List only the positive integer numerators $b_i$ left after deleting the copies of $d$. The list may be empty. For the complete list $(a_i)$, use $a_i a_k=d\lfloor a_i a_k/d\rfloor+(a_i a_k\bmod d)$ to expand $p^2$. In $p(p-d)-2dM$ each numerator $d$ has zero individual term and zero pairwise remainders. Hence
-$$
+```math
 W=\sum b_i\equiv j\pmod d,\qquad
-I=\sum_i b_i(b_i-d)+2\sum_{i<k}(b_ib_k\bmod d)=2dh-j(d-j).
+I=\sum_i b_i(b_i-d)+2\sum_{i \lt k}(b_ib_k\bmod d)=2dh-j(d-j).
 \tag{1}
-$$
+```
 Ordinarily we would also have to check $W\le p$ to append $(p-W)/d$ copies of $d$. We now show that every multiset satisfying (1) can be completed. Here $W$ denotes the remaining numerator sum. It is $I$ in (1) that the [pointwise estimates](../03-growth-and-records/pointwise-bounds.md) denote by $W$.
 
 **An upper bound in terms of $h,j$ alone.** Put $V=2W-I$. Then
-$$
-V=\sum_i b_i(d+2-b_i)-2\sum_{i<k}(b_ib_k\bmod d),\qquad
+```math
+V=\sum_i b_i(d+2-b_i)-2\sum_{i \lt k}(b_ib_k\bmod d),\qquad
 W-dh=\frac{V-j(d-j)}2.
-$$
+```
 Replace each numerator by its least nonnegative residue modulo $d$ and delete zeros. The pair terms are unchanged and the individual terms do not decrease, since for $b=a+dk$ we have
-$$
+```math
 a(d+2-a)-b(d+2-b)=dk\,\bigl(2a-2+d(k-1)\bigr).
-$$
+```
 If $a=0$ and $k>0$, then $k\ge2$ because the numerator $d$ has already been removed. Thus we need only maximize $V$ over multiplicity sequences for the residues $1,\ldots,d-1$. The same replacement cannot increase $h$.
 
 Let $n_a$ denote the multiplicity of residue $a$ and put $q_a=a^2\bmod d>0$ and $c_a=a(d+2-a)+q_a$. After replacement,
-$$
-V(n)=\sum_a n_a(c_a-q_an_a)-2\sum_{a<b}n_an_b(ab\bmod d). \tag{2}
-$$
+```math
+V(n)=\sum_a n_a(c_a-q_an_a)-2\sum_{a \lt b}n_an_b(ab\bmod d). \tag{2}
+```
 Each individual term is at most $\lfloor c_a^2/(4q_a)\rfloor$. Thus finding the multiplicity sequences with $V(n)\ge0$ requires only finitely many comparisons. Negative values cannot improve the maximum of $W-dh$ or the minimum of $h$, since the single numerator $j$ (the empty list for $j=0$) already gives $W-dh=j,\ h=0$.
 
 | $d$ | Number of multiplicity sequences with $V(n)\ge0$ | $R_j=\max(W-dh)$ |
@@ -96,44 +96,44 @@ Each individual term is at most $\lfloor c_a^2/(4q_a)\rfloor$. Thus finding the 
 The code at the end verifies both this table and $L_j$. A common formula is $R_j=d(d-2)+(j\text{ if }j>0,\text{ otherwise }d)$. The nonzero residue columns attain their bounds with $2d-j$ copies of $d-1$, and the zero residue column uses $d$ copies.
 
 **Using vectors of smaller sum.** Suppose $W>p$. Congruence gives $W\ge p+d$, hence $dh\ge p+d-R_j$. On the other hand, take $T=p/\sqrt d$ and put $u=\lfloor\sqrt2 T\rfloor$. Since $d=3,5,6,7$ we have $u/\sqrt2<T$, whence
-$$
+```math
 M\ge H_2(u)+1\ge u(u-2)/4+1>T^2/2-\sqrt2 T+7/4.
-$$
+```
 Here $M\ne1$ since $g(1)=2$. If $\Phi(x)\ge2$, either one pair has product at least 2 or two pairs each have product at least 1. In the first case use the arithmetic–geometric mean inequality directly. In the second, divide the entries into two groups with the endpoints of each pair in different groups. The product of the two group sums is then at least 2. Both cases give $T\ge2\sqrt2$, so $p>d$. Substituting into $2dH_d(p)=p(p-d)+j(d-j)$ yields
-$$
-(1+d/2-\sqrt{2d})p<R_j-11d/4+j(d-j)/2.
-$$
+```math
+(1+d/2-\sqrt{2d})p \lt R_j-11d/4+j(d-j)/2.
+```
 Using just $R_j\le d(d-1)$ and $j(d-j)\le d^2/4$ gives $p<40$ in all four cases.
 
-Finally, for $d<p<40$ and each $e\in\{1,2,3,5,6,7\}$ take the largest nonnegative integer $u_e=\lfloor\sqrt{(ep^2-1)/d}\rfloor$ satisfying $u_e/\sqrt e<p/\sqrt d$ and check
-$$
+Finally, for $d<p<40$ and each $`e\in\{1,2,3,5,6,7\}`$ take the largest nonnegative integer $u_e=\lfloor\sqrt{(ep^2-1)/d}\rfloor$ satisfying $u_e/\sqrt e<p/\sqrt d$ and check
+```math
 1+\max_e H_e(u_e)\le M\le H_d(p)-\max\{L_j,(p+d-R_j)/d\}.
-$$
+```
 Only $d=6,p=12,M=8$ remains. Here $h=-2$, and $W>12$ would require $W-dh=30$. The only residue list attaining this bound in (2) is six copies of $5$. Raising any to a larger numerator or adding any multiple of $6$ greater than itself strictly decreases $V$. Thus there can only be six copies of $5$, but this list has $W=30,h=0$, a contradiction. This eliminates the constraint $W\le p$ entirely.
 
 ## 2. Counting without tracking the sum
 
 Given a multiplicity sequence $n$ for the nonzero residues, put $W_0=\sum a n_a$, $j=W_0\bmod d$ and
-$$
+```math
 h_0=\frac{2W_0-V(n)+j(d-j)}{2d}.
-$$
+```
 Raising a numerator $a$ to $a+dk$ increases $h$ by $ak+d\binom k2$ independently of the other numerators. Adding a numerator $dk$ with $k\ge2$ increases $h$ by $d\binom k2$. This gives the generating function
-$$
+```math
 \sum_h A_{d,j}(h)x^h
 =\prod_{k\ge2}\frac1{1-x^{d\binom k2}}
 \sum_{\sum a n_a\equiv j\pmod d} x^{h_0}
 \prod_{a=1}^{d-1}
 \left([u^{n_a}]\prod_{k\ge0}\frac1{1-u x^{ak+d\binom k2}}\right).
 \tag{3}
-$$
+```
 Extracting coefficients separately in each residue class counts repeated uses of a numerator only once per multiset. To compute through $h\le H$, note that $h_0\le H$ implies $V(n)\ge-2dH$. The finite comparison used for (2) therefore suffices.
 
 **Why is the increase over $d$ steps strict?** Suppress the fixed parameters $d,j$. Adding a numerator $2d$ maps level $h$ bijectively onto the multisets at level $h+d$ containing $2d$. Thus the difference $D(h)=A(h+d)-A(h)$ counts precisely the multisets at level $h+d$ without $2d$. Adding a numerator $3d$ to one of these still leaves it without $2d$, so $D(h+3d)\ge D(h)$. Checking $L_j\le h<L_j+3d$ finds the global minimum. It suffices to compute through $4d$.
 
-**Every fixed finite initial segment occurs on infinitely many plateaus.** Along $p=dn+j$ the fractional parts $\{p\sqrt{e/d}\}$ for the other five denominators are [jointly equidistributed](../../04-computations/plateau-and-mixed-radical-frequencies.md) and hence can all exceed $0.95$ simultaneously. Consider vectors of sum strictly less than $T=p/\sqrt d$. On the $1/\sqrt e$ lattice the largest possible numerator sum is $T\sqrt e-\rho$, where $\rho=1$ for $e=d$ and $\rho>0.95$ in the other five cases. The corresponding reference value is
-$$
+**Every fixed finite initial segment occurs on infinitely many plateaus.** Along $p=dn+j$ the fractional parts $`\{p\sqrt{e/d}\}`$ for the other five denominators are [jointly equidistributed](../../04-computations/plateau-and-mixed-radical-frequencies.md) and hence can all exceed $0.95$ simultaneously. Consider vectors of sum strictly less than $T=p/\sqrt d$. On the $1/\sqrt e$ lattice the largest possible numerator sum is $T\sqrt e-\rho$, where $\rho=1$ for $e=d$ and $\rho>0.95$ in the other five cases. The corresponding reference value is
+```math
 T^2/2-(\sqrt e/2+\rho/\sqrt e)T+O(1).
-$$
+```
 All six linear coefficients strictly exceed $\sqrt d/2$ with a uniform positive gap. By the [global error bound of 3](../01-minimum-sum/minimum-sum-formula.md), for any fixed $H$ and all sufficiently large $T$ chosen as above, every vector of sum strictly less than $T$ satisfies $\Phi(x)<H_d(p)-H$. At sum $T$ one can attain $H_d(p)-L_j$, since the fixed residue list realizing $L_j$ can be completed with numerators equal to $d$. Thus every target with index from $L_j$ to $H$ satisfies $g(M)=T$. The minimum increases in the table are therefore attained on infinitely many plateaus.
 
 ## Verification code

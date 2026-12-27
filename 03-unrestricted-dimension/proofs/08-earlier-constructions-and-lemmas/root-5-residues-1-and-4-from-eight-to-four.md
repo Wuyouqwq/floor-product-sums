@@ -7,18 +7,18 @@ The [three-entry theorem](../07-three-and-four-term-constructions/root-5-residue
 ## Part I. The eight-entry bound and two targets for positive roots
 
 **Theorem.** For $j=1,4$ and $h\ge0$ there are at most eight positive integer numerators $b_i$ taking at most three distinct values and satisfying
-$$
-W=\sum b_i=5n+j,\qquad 5\binom n2+nj-\sum_{i<k}\left\lfloor b_i b_k/5\right\rfloor=h .
-$$
+```math
+W=\sum b_i=5n+j,\qquad 5\binom n2+nj-\sum_{i \lt k}\left\lfloor b_i b_k/5\right\rfloor=h .
+```
 For $h\not\equiv5\bmod6$ the total number can be reduced to six. Below we also call the deficit $h$ the height.
 
 ### 1. Two different targets for positive roots
 
 First suppose $h>5$ and $j=1$. Write $t_i=2b_i-5$ and let $r_i$ be the least nonnegative residue of $b_i$ modulo 5. Expanding the deficit formula gives
-$$
+```math
 \sum_i t_i^2=40h+c,\qquad
-c=25\,\#\{i\}-4j(5-j)-8\sum_{i<k}(r_i r_k\bmod5).
-$$
+c=25\,\#\{i\}-4j(5-j)-8\sum_{i \lt k}(r_i r_k\bmod5).
+```
 Both $W\equiv j\bmod5$ and the constant $c$ can be checked using $r_i\equiv3t_i\bmod5$. The last column gives the actual residues $t_i\bmod5$ before expanding by multiplicity.
 
 | $h$ | Three-square norm $N$ | Multiplier $f$ | Multiplicities | $c$ | Target |
@@ -31,9 +31,9 @@ Every row satisfies $N\equiv2\bmod3,\ f^2N\equiv1\bmod5$. The first two have $N\
 
 - In the first two rows all coordinates are odd. Put $t_i=|x_i|$. We need only obtain 124 after sorting $f|x_i|\bmod5$. The program calls this type 124.
 - The last row has a unique even coordinate. Let $A,B,C$ be a permutation of the absolute values of the coordinates. Require $C$ to be odd, $A>|B|$ and
-$$
+```math
 (fA,fB,fC)\equiv(4,\pm1,3)\ \text{or}\ (3,\pm1,4)\pmod5 .
-$$
+```
 Put $t_1=A+B,\ t_2=A-B,\ t_3=C$. Since $A,B$ have opposite parity these are three positive odd integers and $t_1^2+t_2^2+2t_3^2=2N$. The first residue pattern gives 044 and the second gives 122, up to interchange of the first two positions. The program calls this type 12.
 
 Finally take $b_i=(5+t_i)/2$ and repeat according to the table. For $j=4$ change the multipliers in all three rows to $-f$, retaining the same normalized targets. This negates all actual residues in the table, changing the residue of $W$ to 4 and preserving $c$. Convert all positive roots by the same formulas as above.
@@ -154,15 +154,15 @@ In the table $t_i=2b_i-5$ and positions with equal multiplicity can be interchan
 
 1. In the first two rows require $C$ odd and $A>B$. Take $(t_1,t_2,t_3)=(A+B,A-B,C)$. Since $A,B$ have opposite parity, the three roots are positive odd integers. Their sum of squares with multiplicities is $2N$.
 2. Row 69 has one odd root $C$ and two even roots $A>B$. The latter are 0 and 2 modulo 4 in either order. Take
-$$
+```math
 (t_1,t_2,t_3)=\left(C,\frac{A+B}{2},\frac{A-B}{2}\right).
-$$
+```
 The sum of squares of these three positive odd integers with multiplicities is $N$.
 
 Form numerators $b_i=(5+t_i)/2$ with the residues in the table and put $r_i=b_i\bmod5$. Substituting $r_i\equiv3t_i\bmod5$ gives $\sum r_i\equiv j\bmod5$. In the three rows the values of
-$$
-\sum_i t_i^2-40h=25\,\#\{i\}-16-8\sum_{i<l}(r_i r_l\bmod5)
-$$
+```math
+\sum_i t_i^2-40h=25\,\#\{i\}-16-8\sum_{i \lt l}(r_i r_l\bmod5)
+```
 are $-52,-28,69$, respectively, proving the original relation.
 
 To find representations satisfying these conditions, take a third prime $p$ for which $-N$ is a nonzero square modulo $p$. The table gives four choices and the extra condition in the last row.
@@ -183,9 +183,9 @@ Use the joint sieve from the [full-column proof](root-5-residue-0-six-terms.md) 
 Use the preceding reflections for denominators $3,5,11$. For denominator 7 use $(7I-aa^{\mathsf T})/7$ with $a=(1,\pm2,\pm3)$ or $(1,\pm3,\pm2)$. These eight vectors represent all isotropic lines. Modulo 2 the reflection interchanges the positions of the two odd components of $a$. Update the recorded position accordingly.
 
 The positive-root conditions for types 52 and 28 are unchanged. For type 69, if no coordinate vanishes modulo 5, the absolute residues must be $1,1,2$. Write the corresponding linear forms for sign testing as $T_0,T_1,T_2$, oriented so positive signs correspond to the normalized residues $1,1,2$, respectively, after taking absolute values. The odd coordinate must correspond to $T_2$. Remove the region where
-$$
+```math
 T_2>0,\qquad T_0+T_1>0
-$$
+```
 hold simultaneously. The two even roots differ modulo 4 and hence in absolute value. Thus the sign of $T_0+T_1$ is determined by the sign of the larger even root in absolute value. The smaller one need only have absolute residue 1.
 
 **For type 69 choose an additional line modulo 11.** Primitivity implies that $x\bmod11$ is nonzero.
@@ -194,9 +194,9 @@ hold simultaneously. The two even roots differ modulo 4 and hence in absolute va
 - If $11\mid N$, take the line spanned by $x$ itself.
 
 This line has a representative $\ell$ of squared norm 11. All permutations and relative signs of $(1,1,3)$ give exactly 12 possibilities up to overall sign. Since $\ell\cdot x\equiv0\bmod11$,
-$$
+```math
 H=11I-2\ell\ell^{\mathsf T},\qquad Hx/11\in\mathbb Z^3,\qquad |Hx/11|^2=N.
-$$
+```
 Thus each direction test can start separately from $x$ and $Hx/11$. From each starting point try zero or one reflection with denominator 7, then check paths in both directions of up to $\alpha$ steps with denominator 3 and up to $\beta-1$ steps with denominator 5. The second starting point is used only to find a successful representation, so $Hx/11$ need not remain primitive.
 
 Neighbor transitions still use only the six moves at $3,5,7$. For a move with matrix $D/q$ update the extra line to the span of $D\ell\bmod11$. Since $D^{\mathsf T}D=q^2I$ and $q$ is prime to 11, the line remains nonzero, isotropic and perpendicular to the updated vector. Then apply the state's signed permutation to it. The program precomputes the ten nonzero multiples of each of the twelve lines to recover the short vector representative. Storing a single line works both in the split case and for $11\mid N$.
@@ -242,9 +242,9 @@ The row lengths of the sign-test matrices are at most $11\cdot7\cdot27\cdot5=103
 For $h\equiv0,1\bmod3$ retain the first and third rows of Part I, Section 1, with respective multiplicities $111,112$. For deficits in $0\le h\le5$ triples have already been checked in the original equation.
 
 Assume $h\equiv2\bmod3$ below. Write
-$$
+```math
 A=20h-26,\qquad B=20h-14,\qquad N=40h+27.
-$$
+```
 Here $A,B$ are the norms for types 52 and 28 in Part II, Section 1, respectively. Both require only multiplicities $112$. The residue conditions mean that $-A$ or $-B$ is a nonzero square at the corresponding prime.
 
 | Norm | Admissible $h$ modulo 7 | Admissible $h$ modulo 11 |
@@ -258,30 +258,30 @@ Whenever $h$ appears in a cell, use the corresponding norm and prime. Part II, S
 - All 78 candidate axis norms in this graph are at most $44921$. Thus it suffices to check also $h\equiv2\bmod3$ with $h\le\lfloor(44921+14)/20\rfloor=2246$. For all 749 such deficits the accompanying program has found triples in both columns directly from the original equation.
 
 The table leaves only
-$$
+```math
 h\bmod7\in\{0,5\},\qquad h\bmod11\in\{2,7,9\}.
-$$
+```
 For these cases switch to multiplicities $111$ and norm $N$. Here $N\equiv3\bmod8,\ N\equiv2\bmod3,\ N\equiv2\bmod5$. The splitting residues for $-N$ are $h\equiv0,4,5$ modulo 7 and $h\equiv2,5,7,8,9$ modulo 11. Hence the remaining cases **split simultaneously at 3, 7 and 11**.
 
 ### 2. Positive roots with residues 011
 
 By [Gauss's primitive three-square theorem](https://www.ias.edu/sites/default/files/video/jean.pdf#page=2) there is a primitive integral representation $|x|^2=N$ with all three coordinates odd. Use $f=1$ for $j=1$ and $f=-1$ for $j=4$. If sorting $f|x_i|\bmod5$ gives 011, set
-$$
+```math
 b_i=\frac{5+|x_i|}{2}.
-$$
+```
 The numerator residues are 033 or 022, respectively. Their sum modulo 5 equals $j$ and the least nonnegative residues of the three products sum to 4 in both cases. Hence
-$$
+```math
 25\cdot3-4j(5-j)-8\cdot4=27.
-$$
+```
 Expanding the original equation now gives deficit $(N-27)/40=h$.
 
 Here $-N$ is a nonsquare modulo 5. We can still record the target conditions exactly modulo 5, but use the other three primes to move between representations. In the [original sieve](root-5-residue-0-six-terms.md) use instead
-$$
+```math
 u=\lambda x\bmod3^\alpha,\quad
 v=fx\bmod5,\quad
 w=\mu x\bmod7,\quad
 l=\nu x\bmod11.
-$$
+```
 Normalize the squared norms of $u,w,l$ to $2,6,10$, respectively, allowing independent overall signs at all three primes. The squared norm of $v$ is 2 and its signs follow those of the actual vector. Take centered representatives for $(v_i,u_i,w_i,l_i)$ in each coordinate and then use simultaneous signed permutations to choose a common representative. Retain all eight octants of actual directions.
 
 For the reflection matrices with denominators $3,7,11$ use, respectively, $a=(1,\pm1,\pm1)$, either $(1,\pm2,\pm3)$ or $(1,\pm3,\pm2)$, and the permutations and relative signs of $(1,1,3)$. See the [four-prime supplementary proof](root-5-residues-2-and-3-from-six-to-four.md) in Part II. Each denominator gives exactly two required moves. With integer matrix $D$ and denominator $p$, the label $v$ becomes $p^{-1}Dv\bmod5$ without losing a digit. Handle the other three labels as in the original sieve.
@@ -298,9 +298,9 @@ From each state try zero or one reflection with denominator 11, then zero or one
 | 81 | 158 | 158 |
 
 In each of the 158 final states each of the six moves has a unique candidate. By the [rotation-axis argument](root-5-residue-0-six-terms.md) follow only denominator-3 paths without immediate backtracking. Check cycle by cycle that the trace of the integer matrix product is indivisible by 3. This gives 19 candidate primitive axis norms with maximum $13067$. Substitution into $N=40h+27$ and $h\equiv2\bmod3$ leaves only
-$$
+```math
 h=5,\ 95,\ 161,\ 326.
-$$
+```
 Both columns have solutions with three numerators in the original equation. Thus at most four entries suffice for every deficit.
 
 [d514four.py](../../../lab/native/joint/d514four.py) calls verification functions from [d5verify.py](../../../lab/native/joint/d5verify.py) and compiles [d514four.cpp](../../../lab/native/joint/d514four.cpp) using [cones.hpp](../../../lab/native/joint/cones.hpp). In `lab/native/joint` run

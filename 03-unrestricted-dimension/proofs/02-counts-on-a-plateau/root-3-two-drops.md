@@ -1,9 +1,9 @@
 # Only two decreases in the count on the $1/\sqrt3$ lattice
 
-**Both decreases occur in the same residue column.** For example, when $309\le M\le315$ we have $g(M)=15\sqrt3$. Starting at [$M=315$](../../../reader.html#score/315) and decreasing the target by 1 at each step, the successive exact optimizer counts $N(M)$ are
-$$
+**Both decreases occur in the same residue column.** For example, when $309\le M\le315$ we have $g(M)=15\sqrt3$. Starting at [M = 315](../../../reader.html#score/315) and decreasing the target by 1 at each step, the successive exact optimizer counts $N(M)$ are
+```math
 4,\ 2,\ 4,\ 11,\ 8,\ 12,\ 20.
-$$
+```
 The decreases are from $N(315)=4$ to $N(314)=2$ and from $N(312)=11$ to $N(311)=8$.
 
 In general, let $g(M)=p/\sqrt3$, $j=p\bmod3$ and $h=H_3(p)-M$. As in the [plateau counting formula](../../02-counts-and-inverse-questions/recurring-counts.md), write $A_{3,j}(h)$ for the lattice count. Here the reference value $H_3(p)$ equals the right endpoint of the plateau. The table labels a comparison by its starting index $h$, while the difference coefficients below use the endpoint $n=h+1$. These correspond to targets $M$ and $M-1$ respectively.
@@ -25,40 +25,40 @@ Section 1 gives the generating functions for the levels and the required lower b
 ## 1. Retaining only seven geometric series
 
 Write $j=(u+2v)\bmod3$. The fixed weight, the additional weights for the two numerator classes and the unrestricted positive weights are respectively
-$$
+```math
 s(u,v)=\frac{u^2+v^2+4uv-3u-3v+j(3-j)}6,\qquad
 g_a(b)=3\binom b2+ab,\qquad d_t=3t(t+1)/2.
-$$
+```
 where $a=1,2$, $b\ge0$ and $t\ge1$. Put
-$$
+```math
 S_{a,k}(q)=[z^k]\prod_{b\ge0}(1-zq^{g_a(b)})^{-1},\quad
 E(q)=\prod_{t=1}^7(1-q^{d_t})^{-1},\quad
 D_{u,v}(q)=(1-q)E(q)S_{1,u}(q)S_{2,v}(q).
-$$
+```
 Write $D_{u,v}(n)$ for coefficient $n$, taking zero at negative indices. By the plateau counting formula, sum $q^{s(u,v)}D_{u,v}(q)$ over all $(u,v)$ with the same $j$ and multiply back the geometric series for $t\ge8$. Coefficient $n$ is then $A_{3,j}(n)-A_{3,j}(n-1)$ with $A_{3,j}(-1)=0$.
 
 We need only the following nine ordered lists and, at the end, the three residue classes.
-$$
+```math
 \begin{aligned}
-& (0,0),(1,0),\ldots,(8,0),\\
+& (0,0),(1,0),\ldots,(8,0),\\[0pt]
 & (u,0),(u,1),\ldots,(u,8-u)\qquad(0\le u\le7).
 \end{aligned}
-$$
+```
 Extend each row in its original direction. Denote entry $k$ by $P_k$, numbering the first entry 0 and the last entry of the original list $K$. Abbreviate $D_k=D_{P_k}$ and set $L=600$.
 
 **Coefficient bounds.** For each of the nine lists put
-$$
-C(n)=D_K(n)-\sum_{k<K}\max\left(0,\max_{0\le i\le n}(-D_k(i))\right).
-$$
+```math
+C(n)=D_K(n)-\sum_{k \lt K}\max\left(0,\max_{0\le i\le n}(-D_k(i))\right).
+```
 Then
-$$
+```math
 C(n)\ge-8400\quad(n\ge0),\qquad
 C(n)\ge11000\sqrt n\quad(n\ge L). \tag{1}
-$$
+```
 Also, for each $j$,
-$$
+```math
 \sum_{\substack{u+v\le8\\u+2v\equiv j\bmod3}}D_{u,v}\bigl(n-s(u,v)\bigr)\ge11000\sqrt n\qquad(n\ge L). \tag{2}
-$$
+```
 We also use nonnegativity of every $D_{u,v}(n)$ with $u\ge1,u+v=7$. Section 3 proves these bounds.
 
 ## 2. How finitely many tables cover all multiplicities
@@ -66,9 +66,9 @@ We also use nonnegativity of every $D_{u,v}(n)$ with $u\ge1,u+v=7$. Section 3 pr
 First consider $0\le n<L$. On the nine lists and their extensions, the program checks $D_k(n)\ge0$ for $k\ge K$, with the sole relaxation to $D_k(n)\ge-3$ on the column $(0,k)$. In the first direction one need only compute through $k=L$, and in the second through $k=L/2$. Positive additional weights are at least 1 or 2 respectively, so more numerators merely supply zeros.
 
 Take one column and denote the varying direction by $a$. The logarithmic derivative of the product defining $S_{a,k}$ gives
-$$
-mD_m(n)=\sum_{b\ge0}\sum_{k<m}D_k\bigl(n-(m-k)g_a(b)\bigr). \tag{3}
-$$
+```math
+mD_m(n)=\sum_{b\ge0}\sum_{k \lt m}D_k\bigl(n-(m-k)g_a(b)\bigr). \tag{3}
+```
 We prove $D_m(n)>0$ for every $m\ge K$ when $n\ge L$. Equation (1) gives the case $m=K$. Suppose $m>K$ and the result holds at smaller indices.
 
 - For $b=0$ the sum over $k\le K$ is at least $C(n)$ and the remaining terms are nonnegative.
@@ -80,87 +80,87 @@ The first column handles $u\ge8,v=0$. Multiplication by any $S_{2,v}$ preserves 
 **Returning to the three full sequences.** For $n\ge L$ every potentially negative term outside (2) comes from $u=0,v>8$ and is at least $-3$. Since $s(0,v)\ge v(v-3)/6$, at most $3\sqrt n$ values of $v$ contribute. Thus the sum is still at least $10991\sqrt n$.
 
 Write $F_{j,T}(n)$ for the coefficient after summation with geometric series included through $t=T$. For $n<L$ the program verifies $F_{j,T}(n)\ge-3$ for all $T\ge7$. Use
-$$
+```math
 F_{j,T}(n)=F_{j,T-1}(n)+F_{j,T}(n-d_T)
-$$
+```
 and induct on $T$, proceeding for each $T$ in increasing order of $n$. When $n\ge L$, a new term can be negative only if $0\le n-d_T<L$. Since the $d_T$ are distinct, this occurs at most $L$ times for fixed $n$, so the coefficient always remains at least $10991\sqrt n-3L>100000$. For $n<L$ we need only $T\le19$ since $d_{20}=630$. Also $6s(u,v)\ge(u+v)(u+v-3)$, so only $u+v<64$ needs counting here. The final section computes all exceptions and the minima in the table directly.
 
 ## 3. An explicit threshold for (1) and (2)
 
 Express the modulo 3 fluctuation from the seven geometric series as two complex exponentials to eliminate summation variables one at a time. Put
-$$
+```math
 W=\prod_{t=1}^7d_t,\qquad f_p(x)=\max(x,0)^p/p!,\qquad
 P=f_6+126f_5+\tfrac{14679}2 f_4 .
-$$
+```
 For $m\ge0$ with $3\mid m$,
-$$
+```math
 \left|W[q^m]E(q)-3P(m)\right|\le1620000 f_3(m+60). \tag{4}
-$$
+```
 This is a finite check. Each $d_t$ divides 1260, so $E$ can be written as a polynomial of degree less than $7\cdot1260$ divided by $(1-q^{1260})^7$. For $m=r+1260k$ with $0\le r<1260$, coefficient $m$ is a polynomial of degree at most six in $k\ge0$. The numerator term at $r+1260i$ gives the factor $\binom{k-i+6}6$, with $0\le i\le6$, which vanishes also for $k<i$. Split (4) into two nonnegativity statements, check forward differences of orders zero to six at $k=0$ for nonnegativity and apply Newton interpolation. The program multiplies the entire expression by 720.
 
 Write $\omega=e^{2\pi i/3}$ and $\chi(m)=\omega^m+\omega^{-m}$. Then
-$$
+```math
 W[q^m]\,(1-q)E(q)=P(m)-P(m-1)+\chi(m)P(m)-\chi(m-1)P(m-1)+\rho_m ,
-$$
+```
 where $|\rho_m|\le1620000 f_3(m+60)$. At most one of two adjacent integers is divisible by 3, so the remainder bound need not be doubled. Set $\rho_m=0$ at negative indices. For the first two terms alone $P(m)-P(m-1)\ge f_5(m-1)$.
 
 Expand for $u,v$ using the respective integer partitions $\lambda,\mu$. Put $z_\lambda=\prod_{k\in\lambda} k\prod_i c_i!$, where $c_i$ is the multiplicity of $i$. Taking the logarithm of the defining product and expanding the exponential gives
-$$
+```math
 S_{a,r}(q)=\sum_{\lambda\vdash r}\frac1{z_\lambda}\prod_{k\in\lambda}\sum_{b\ge0}q^{k g_a(b)}.
-$$
+```
 Include the empty partition. The two partitions have $l$ parts in all, of which $o$ are indivisible by 3. In the oscillatory part each such part gives a factor $\omega^{\pm kab}$, since $g_a(b)\equiv ab\bmod3$.
 
 **Each $f_p$ term allows elimination of up to $p$ such variables.** For $\eta=\omega$ or $\omega^{-1}$ we have $\left|\sum_{b=0}^j\eta^b\right|\le1$. If $F$ is locally absolutely continuous and zero on the nonpositive half-line, summation by parts gives
-$$
+```math
 \left|\sum_{b\ge0}\eta^b F(x-kg_a(b))\right|\le\int_{-\infty}^x|F'(y)|\,dy.
-$$
+```
 The summation operator commutes with differentiation almost everywhere, since only finitely many terms occur on bounded intervals. Applying it to $f_p$ at most $p$ times therefore gives an absolute value at most $f_p$. Induct using $f_p'=f_{p-1}$ and apply the preceding formula directly for $p=1$. It remains to take absolute bounds on only $l-\min(o,p)$ variables.
 
 **Comparing the remaining sums with integrals.** For $a=1,2$ completing the square gives
-$$
+```math
 (6b/5)^2-2\le g_a(b)\le (5b/4)^2+1 .
-$$
+```
 Write
-$$
+```math
 c_{p,i}=\frac{(\sqrt\pi/2)^i}{\Gamma(1+p+i/2)},\qquad
 U_{p,l}(x)=\sum_{i=0}^l\binom li c_{p,i}(5/6)^i x^{p+i/2}.
-$$
-The $i$-dimensional integral of $f_p(x-\|y\|^2)$ over the nonnegative orthant is $c_{p,i}x^{p+i/2}$ by successive beta integrals. Bound the sum in each coordinate from above by its value at zero plus its integral and from below by its integral. Thus when the sum of all $k$ is at most 8,
-$$
+```
+The $i$-dimensional integral of $`f_p(x-\|y\|^2)`$ over the nonnegative orthant is $c_{p,i}x^{p+i/2}$ by successive beta integrals. Bound the sum in each coordinate from above by its value at zero plus its integral and from below by its integral. Thus when the sum of all $k$ is at most 8,
+```math
 \sum_{b_i\ge0} f_p\left(x-\sum_i k_i g_{a_i}(b_i)\right)\le U_{p,l}(x+16)
 \qquad(x\ge0).
-$$
+```
 For the lower bound retain only the positive term in which both partitions consist entirely of 1s. For $r=u+v\le8$ and $0\le s\le12$, when $n\ge21$ this positive term of $WD_{u,v}(n-s)$ is at least
-$$
+```math
 \frac{c_{5,r}(4/5)^r}{u!v!}(n-21)^{5+r/2}.
-$$
+```
 Here we used $s+1+r\le21$. Indeed every $s(u,v)$ in (2) is at most 12.
 
 **One comparison at $N=180^2$ suffices.** For $n\ge N$ replace $(n-21)^{5+r/2}$ above by the smaller $\frac9{10}n^{5+r/2}$. In the error terms increase each $U_{p,l}(n+76)$ to $\frac{11}{10}U_{p,l}(n)$, since every exponent is at most 10. Write
-$$
+```math
 \begin{aligned}
-M_{u,v}(n)&=\frac9{10}\frac{c_{5,r}(4/5)^r}{u!v!}\,n^{5+r/2},\\
+M_{u,v}(n)&=\frac9{10}\frac{c_{5,r}(4/5)^r}{u!v!}\,n^{5+r/2},\\[0pt]
 V_{u,v}(n)&=\frac{11}{10}\sum_{\lambda\vdash u,\ \mu\vdash v}
 \frac{1620000\,U_{3,l}(n)+4\sum_{p=4}^6 v_p U_{p,l-\min(o,p)}(n)}
 {z_\lambda z_\mu}, \qquad (v_4,v_5,v_6)=(7340,126,1).
 \end{aligned}
-$$
+```
 The factor 4 comes from the two complex exponentials in each of the two $\chi$ terms. For any $0\le i\le n$, keeping only the error still gives $WD_{u,v}(i)\ge-V_{u,v}(n)$. For $i=n-s$ and $0\le s\le12$ we can add back $M_{u,v}(n)$.
 
 Sum separately over the nine lists and the three residue classes. Include $M$ only for $u+v=8$, but sum every $V$. The degree of $M$ is 9 and each term of $V$ has degree at most 9. Only $p=6$ needs care. If $l\ge7$ and the sum is at most 8 then at least two parts are indivisible by 3. The same reasoning applies to the separate check for $u+v=7$, with degree at most $5+7/2$.
 
 To use rational arithmetic only, write $k=p+\lfloor i/2\rfloor$. Express $c_{p,i}$ as
-$$
+```math
 (\pi/4)^{\lfloor i/2\rfloor}
 \begin{cases}
-1/k!,&i\text{ even},\\
+1/k!,&i\text{ even},\\[0pt]
 2^k/(2k+1)!!,&i\text{ odd}.
 \end{cases}
-$$
+```
 In $M$ replace $\pi/4$ by $3/4$, and in $V$ use $4/5$. For the twelve sets above the program gives the following respective values of $\lfloor1000V/M\rfloor$ at $N$,
-$$
+```math
 584,584,481,430,401,386,386,401,432,\quad399,402,402.
-$$
+```
 All satisfy $V<2M/3$ and $M>3W\cdot11000\sqrt N$, so (1) and (2) hold for $n\ge N$. A separate check for $u+v=7,u\ge1$ gives $M_{u,v}>V_{u,v}$. Compute the remaining $0\le n<N$ directly from the definitions.
 
 ## 4. Verification program

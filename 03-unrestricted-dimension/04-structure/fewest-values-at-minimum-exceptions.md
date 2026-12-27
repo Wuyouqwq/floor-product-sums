@@ -11,9 +11,9 @@ An exact optimizer satisfies $T(x)=g(M)$ and $\Phi(x)=M$, where $T(x)$ is the su
 | $3,3,3,3,2,2,1$ | 3 | Four threes | 3 |
 
 The modal numerator is 2 in the first row and 3 in the other two rows. Grouping the pairs in the first row by type gives the following sum of floored pairwise products.
-$$
+```math
  3\binom32+2\times3\times4+\binom42=39.
-$$
+```
 These three rows exhaust the possibilities, as shown by [all real solutions for the first 381 targets](../proofs/01-minimum-sum-and-all-optimizers/real-interval-proof-through-381.md).
 
 ## Does allowing one more positive value always reduce the number of exceptions?
@@ -68,7 +68,7 @@ Here “almost all” means that for a target drawn uniformly from $1,\ldots,X$,
 | One more | 70 | About 42.81% |
 | Two more | 0 | About 57.19% |
 
-[Counting up to $M=10^{12}$](../../04-computations/simultaneous-minima.md) gives 26.20% attaining both minima, 58.65% requiring one extra value and 15.15% requiring two. These proportions are still far from their limits.
+[Counting up to M = 10¹²](../../04-computations/simultaneous-minima.md) gives 26.20% attaining both minima, 58.65% requiring one extra value and 15.15% requiring two. These proportions are still far from their limits.
 
 Allowing one more distinct positive value can remove thousands of exceptions. The three minimal points for [target 499,999,450,000](../../reader.html#score/499999450000) are $(2,5000),(3,5),(4,3)$. [Explicit optimizers and computations](../06-random-sampling/extremal-and-random-optimizers.md) also compare a random optimizer with the individual minima.
 
@@ -79,9 +79,9 @@ First consider the case where all optimizers are integral and 1 must be a mode. 
 - Using only 1 and 2, we can take $h$ twos and $k-2h$ ones. The number of exceptions is $h$, which can be arbitrarily large.
 - If only three exceptions $a,b,c$ remain, then $h=\binom a2+\binom b2+\binom c2$. Gauss's triangular number theorem guarantees a representation of $h$ as a sum of three triangular numbers. We must also check $a+b+c\le k$.
 - With exactly three exceptions and at most three distinct positive values, at least two exceptions coincide. Write the exceptions as $a,b,b$. Then
-$$
+```math
  8h+3=(2a-1)^2+2(2b-1)^2.
-$$
+```
 
 This imposes arithmetic restrictions. For example, $5\mid8h+3$ implies $25\mid8h+3$. The only squares modulo 5 are 0, 1 and 4, so for the right side to vanish modulo 5, both bases must be divisible by 5. Infinitely many other primes impose similar restrictions.
 
@@ -92,23 +92,23 @@ Even when $D=2,D_E=4$, a limit of three distinct positive values may give $R_3<R
 The [general construction](../proofs/05-values-and-exceptions/four-values-suffice-for-minimum-exceptions.md) gives the upper bound 4. The key is that whenever four exceptions are necessary, some optimizer has two of those exceptions equal. When at most three exceptions are needed, including the mode gives at most four distinct values automatically. The construction also covers the exceptional cases requiring five to eight exceptions.
 
 Let $F_3(X)$ count targets in $1\le M\le X$ that admit an exact optimizer with at most three distinct positive values and at most three exceptions simultaneously. When $E\le3$ we have precisely
-$$
+```math
  D_E\le3\quad\Longleftrightarrow\quad\text{this target is counted by }F_3(X).
-$$
-If $E=3$, achieving at most three exceptions already attains the minimum. If $E\le2$, every optimizer with the fewest exceptions has at most three distinct positive values including the mode. There are [only $O(\sqrt X)$](../proofs/05-values-and-exceptions/minimum-eight-exceptions.md) remaining targets with $E\ge4$. Thus by the [count of targets admitting at most three distinct positive values and at most three exceptions](../proofs/05-values-and-exceptions/three-values-coverage-increments.md),
-$$
+```
+If $E=3$, achieving at most three exceptions already attains the minimum. If $E\le2$, every optimizer with the fewest exceptions has at most three distinct positive values including the mode. There are [only O(√X)](../proofs/05-values-and-exceptions/minimum-eight-exceptions.md) remaining targets with $E\ge4$. Thus by the [count of targets admitting at most three distinct positive values and at most three exceptions](../proofs/05-values-and-exceptions/three-values-coverage-increments.md),
+```math
 \#\{M\le X:D_E(M)\le3\}
 =F_3(X)+O(\sqrt X)
 \sim 6.256552\ldots\frac X{\sqrt{\log X}}.
-$$
+```
 This is $o(X)$. By the [classification by number of distinct positive values](minimum-number-of-distinct-values.md), the two cases $D=1,4$ each account for only $O(\sqrt X)$ targets. [About 57.19% of targets require exactly two distinct positive values at a minimum](../proofs/05-values-and-exceptions/two-values-limit-law.md), and almost all remaining targets require three. The preceding table follows. No individual target can require three extra values either, since $D=1$ implies $E=0$.
 
 ## Frequency of attaining both minima
 
 Let $S(X)$ count targets in $1\le M\le X$ for which the two measures can attain their minima simultaneously. We have
-$$
- S(X)\sim C\,\frac X{\sqrt{\log X}},\qquad 2.96018<C<2.96084 .
-$$
+```math
+ S(X)\sim C\,\frac X{\sqrt{\log X}},\qquad 2.96018 \lt C<2.96084 .
+```
 Thus infinitely many targets admit both minima simultaneously, but their proportion tends to zero. Among targets counted by $F_3(X)$, the probability that a uniformly sampled target admits both minima tends to approximately 47.3%.
 
 Split these targets according to whether three exceptions are necessary. The limiting proportions in both classes round to **47.3%**, but they differ strictly.

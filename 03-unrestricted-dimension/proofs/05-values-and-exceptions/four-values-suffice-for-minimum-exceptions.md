@@ -4,20 +4,20 @@ Let $T(x)$ be the sum of the coordinates, $\Phi(x)$ the sum of the floored pairw
 
 **Theorem.** For every positive integer target $M$ admitting an exact optimizer, let $E(M)$ be the minimum number of exceptions over all exact optimizers. There is always **a single** exact optimizer satisfying both conditions,
 
-$$
+```math
 \boxed{\text{At most four distinct positive values and exactly }E(M)\text{ exceptions.}}
-$$
+```
 
 Write $R_i(M)$ for the minimum number of exceptions with at most $i$ distinct positive values. The theorem gives the pointwise equality $R_4(M)=E(M)$. Together with $E(M)\le8$ it guarantees at most four distinct positive values and at most eight exceptions uniformly. Both caps are sharp. Every exact optimizer for target [38](../../../reader.html#score/38) has at least four distinct positive values, and target [1,984,658,083](minimum-eight-exceptions.md) has no exact optimizer with at most 7 exceptions. If we also require the largest coordinate to be at most $\sqrt{35/3}$, the three caps need not be simultaneously attainable. Target [1,003](../../04-structure/simultaneous-constraints.md) is the first counterexample to these three fixed caps.
 
 For example, target [499,999,450,000](../../../reader.html#score/499999450000) has minimum sum one million. We can use 900,000 ones and 50,000 twos. We can also use 999,453 ones and one each of 161, 185 and 201. The second vector has exactly four distinct positive values and only three entries remain after removing the ones. Both vectors have objective 50,000 below that of one million ones, since
-$$
+```math
 \binom{161}2+\binom{185}2+\binom{201}2=50\,000.
-$$
-Three exceptions are already minimal. Write $k=10^6$ for the minimum sum and $h=50\,000$ for the deficit. By the [deficit formula for integer plateaus](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md), $2h-k<-1$ rules out half-integer optimizers with noninteger entries. The entries other than 1 sum to at most $2h=100\,000$, so 1 must be a mode. If at most two entries sufficed, padding with a 1 of zero loss as needed would give $\binom a2+\binom b2=50\,000$, hence
-$$
+```
+Three exceptions are already minimal. Write $k=10^6$ for the minimum sum and $`h=50\,000`$ for the deficit. By the [deficit formula for integer plateaus](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md), $2h-k<-1$ rules out half-integer optimizers with noninteger entries. The entries other than 1 sum to at most $`2h=100\,000`$, so 1 must be a mode. If at most two entries sufficed, padding with a 1 of zero loss as needed would give $`\binom a2+\binom b2=50\,000`$, hence
+```math
  (a+b-1)^2+(a-b)^2=200\,001.
-$$
+```
 The right-hand side is divisible by 3 but not by 9. If the two squares on the left sum to zero modulo 3, both are divisible by 9.
 
 ## Why only a minimum of 4 exceptions needs a separate proof
@@ -62,17 +62,17 @@ Each article explains why no counterexample can escape, what the finite program 
 
 Use the [uniform formula for the minimum sum](../../01-minimum-sum/minimum-sum-formula.md) and the [optimizer count on plateaus](../../02-counts-and-inverse-questions/recurring-counts.md). For a zero-offset plateau write
 
-$$
-p=dn+j,\quad 0\le j<d,\qquad
+```math
+p=dn+j,\quad 0\le j \lt d,\qquad
 H_d(p)=d\binom n2+nj,\qquad h=H_d(p)-M.
-$$
+```
 
 To bound both the number of distinct positive values and the number of exceptions by four, it suffices to find at most four nonnegative integer numerators $b_i$ with at most three distinct positive values, satisfying
 
-$$
+```math
 W=\sum_i b_i\equiv j\pmod d,\qquad
-h=H_d(W)-\sum_{i<k}\left\lfloor b_i b_k/d\right\rfloor .\tag{1}
-$$
+h=H_d(W)-\sum_{i \lt k}\left\lfloor b_i b_k/d\right\rfloor .\tag{1}
+```
 
 Zero means the entry is omitted, and numerator $d$ may be moved into the main entries. When $p/\sqrt d$ is indeed the minimum sum and $d>1$, the [slack theorem for plateaus](../../02-counts-and-inverse-questions/recurring-counts.md) and the [slack proof for square root 2](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) show that after discarding $0,d$ the numerator sum is at most $p$. We treat slack on integer plateaus separately below. Complete the sum with copies of numerator $d$ and divide through by $\sqrt d$. If the main value is not a mode, the actual number of exceptions is even smaller than the number of numerators listed.
 
@@ -86,16 +86,16 @@ Zero means the entry is omitted, and numerator $d$ may be moved into the main en
 
 Take $j=0,1$. Write $4h+1+j$ as a sum of three integer squares, possible by Legendre's three-square theorem. Set
 
-$$
+```math
 4h+1+j=t_1^2+t_2^2+t_3^2,\qquad b_i=1+|t_i|.
-$$
+```
 
 Reduction modulo 4 shows that exactly $1+j$ of the $t_i$ are odd. Thus the number of odd numerators is $o=2-j$ and the total numerator sum modulo 2 is $j$. By the [lattice loss formula for square root 2](../../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md),
 
-$$
+```math
 H_2(o)+\sum_i H_2(b_i)
 =0+\sum_i\lfloor t_i^2/4\rfloor=h .
-$$
+```
 
 Here taking absolute values preserves the only residue information needed, namely parity. For other denominators we cannot simply change signs this way.
 
@@ -103,11 +103,11 @@ Here taking absolute values preserves the only residue information needed, namel
 
 If $b_i=r_i+dk_i$ with $0\le r_i<d$ and $k_i\ge0$, then (1) is equivalent to
 
-$$
+```math
 h=h_0(r)+\sum_i \left(r_i k_i+d\binom{k_i}{2}\right),\qquad
-h_0(r)=H_d\left(\sum r_i\right)-\sum_{i<k}\lfloor r_i r_k/d\rfloor .
+h_0(r)=H_d\left(\sum r_i\right)-\sum_{i \lt k}\lfloor r_i r_k/d\rfloor .
 \tag{2}
-$$
+```
 
 The increments from the three entries are independent. We can enumerate the residue triples one by one. Use bit $h+2$ of an integer to record whether the given loss is attainable. To add two attainable sets, shift one set by each element of the other and take the union. The program below directly tests every value in $-2\le h\le10^6$.
 
@@ -150,10 +150,10 @@ All four denominators give output `ok`. The program also verifies that for $d=6,
 
 **Why this covers every target up to one trillion.** For $M\le10^{12}$ a sufficiently large number of ones gives $T\le\lceil\sqrt{2M}\rceil+1<1.5\cdot10^6$. For $d=3,5,6,7$ take $u=\lfloor\sqrt2 T\rfloor$. The units belong to different square classes, so $u/\sqrt2$ is strictly less than $T$ and hence $M>H_2(u)>T^2/2-\sqrt2 T$. Thus
 
-$$
+```math
 h<(\sqrt2-\sqrt d/2)T+\frac{j(d-j)}{2d}
 \le(\sqrt2-\sqrt3/2)T+7/8<10^6 .
-$$
+```
 
 Even when the minimum sum greatly exceeds this bound, the same verification applies whenever the deficit remains in the proved range.
 
@@ -161,24 +161,20 @@ Even when the minimum sum greatly exceeds this bound, the same verification appl
 
 Restricting (1) to three numerators gives the following three-square problem with congruence conditions. Fix residues $r_i$ with $\sum r_i\equiv j\pmod d$. Set $t_i=2b_i-d$. Then
 
-$$
+```math
 \begin{aligned}
-\sum_i t_i^2 &= N=8dh+C,\\
-C&=3d^2-4j(d-j)-8\sum_{i<k}(r_ir_k\bmod d),\\
+\sum_i t_i^2 &= N=8dh+C,\\[0pt]
+C&=3d^2-4j(d-j)-8\sum_{i \lt k}(r_ir_k\bmod d),\\[0pt]
 t_i&\equiv 2r_i-d\pmod{2d}.
 \end{aligned}\tag{3}
-$$
+```
 
 We need the $t_i$ to be **simultaneously positive**. Take a fixed small spherical cap $\Omega$ lying entirely in the positive octant, for example the points on the unit sphere at Euclidean distance less than $1/10$ from $(1,1,1)/\sqrt3$. We count directly inside this cap.
 
 ### Two results from analytic number theory
 
 1. **Distribution of directions with prescribed residues.** Take a fixed modulus $a$ and a fixed residue vector $\nu$. Let $R_\nu(N)$ count all ordered integer solutions of $\sum t_i^2=N,\ t\equiv\nu\pmod a$, and let $R_{\nu,\Omega}(N)$ impose the additional condition $t/\sqrt N\in\Omega$. When $N$ has bounded valuations at all primes dividing $2a$, [Duke and Schulze-Pillot, 1990, Theorem 1, original publication p. 53](https://www.math.ucla.edu/~wdduke/preprints/lattice2.pdf#page=5) give some $\delta>0$ such that
-   $$
-   R_{\nu,\Omega}(N)=\mu(\Omega)R_\nu(N)+
-   O_{\epsilon,a,\Omega}\left(R_\nu(N)N^{-\delta}+N^{1/2-\delta+\epsilon}\right).
-   \tag{4}
-   $$
+   $`\displaystyle R_{\nu,\Omega}(N)=\mu(\Omega)R_\nu(N)+ O_{\epsilon,a,\Omega}\left(R_\nu(N)N^{-\delta}+N^{1/2-\delta+\epsilon}\right). \tag{4}`$
    Page 50 of the original article defines the congruence count and Lemma 3 on page 52 specifies the admissible $N$. Substitute the quadratic form $q(x)=a^2\sum x_i^2$ and shift $\nu/a$. The lattice points are exactly $x=t/a$. The level is $4a^2$, the shift lies in the dual lattice and $q(\nu/a)$ is integral. Our valuation condition is stronger than the one required there. Here $\mu$ is the fraction of the sphere covered by the cap.
 2. **Counting solutions in all directions.** For the lattice coset $a\mathbb Z^3+\nu$ use the decomposition in [Kane and Kim, Theorem 1.2 and the ensuing asymptotic discussion on pp. 3–4](https://arxiv.org/pdf/2211.03987#page=2). Under local representability and bounded valuations at the bad primes, the Eisenstein term is at least a constant times $N^{1/2-\epsilon}$. The cusp term orthogonal to unary theta series has a power saving. The unary theta terms that must be excluded separately are supported on finitely many $u\mathbb Z^2$. Here $u$ is squarefree and every prime divisor divides $2a$. This last assertion is precisely the conclusion of the [first paragraph of the proof of Theorem 5.6, p. 22](https://arxiv.org/pdf/2211.03987#page=22), taking the original lattice to be the standard three-square lattice, whose level has no odd prime factors. The Eisenstein lower bound also follows directly from [Duke and Schulze-Pillot, Lemma 5(i), p. 55](https://www.math.ucla.edu/~wdduke/preprints/lattice2.pdf#page=7). We use this square-class exclusion only for nontrivial cosets with $\gcd(N,2a)=1$.
 
@@ -188,10 +184,10 @@ Below we can always choose one or several fixed cosets whose combined count in a
 
 Take $a=2d$. For $j\ne0$ choose residues $(j,0,0)$ and for $j=0$ choose $(1,d-1,0)$. By (3),
 
-$$
+```math
 N\equiv3\pmod8,\qquad
 N\equiv\begin{cases}4j^2\pmod d&j\ne0,\\8\pmod d&j=0.\end{cases}
-$$
+```
 
 Thus $N$ is coprime to $2a$ and $N$ is not a square. In the second result above, $N=u v^2$ would force $u=1$, already excluded. The coset really does have the stated modulus since the $\nu_i=2r_i-d$ are all odd and are not all divisible by $d$.
 
@@ -243,7 +239,7 @@ print('d=6 ok')
 
 Each point in the cap gives three positive numerators, all strictly greater than $d$ for sufficiently large deficits. The number of unordered solutions obtained is $h^{1/2+o(1)}$. Forgetting the order costs at most a factor of 6. For the upper bound fix the first coordinate and use the bound of four times the divisor function for the number of two-square representations. Since there are only finitely many denominators and residues, a common threshold for large deficits exists.
 
-**How can this argument be connected to the first million deficits?** The [uniform effective threshold](../07-three-and-four-term-constructions/effective-three-term-threshold.md) guarantees that beyond a certain $H$ computable in principle there are at least $10^{-38} h^{31/64}$ representations by distinct positive numerators. For [residue 0 with square root 6](../07-three-and-four-term-constructions/root-6-residue-0-explicit-threshold.md) the constants have been evaluated individually. The result holds for every $h\ge10^{250}$ and for odd deficits starting at $10^{169}$. In addition, [small-modulus criteria](../07-three-and-four-term-constructions/root-6-three-term-congruences.md) directly cover at least $99.99554\%,99.99702\%,99.98218\%$ of the deficits for $(6,0),(6,3),(3,0)$, respectively. These coverage rates are natural densities and cannot replace a proof for each remaining integer.
+**How can this argument be connected to the first million deficits?** The [uniform effective threshold](../07-three-and-four-term-constructions/effective-three-term-threshold.md) guarantees that beyond a certain $H$ computable in principle there are at least $10^{-38} h^{31/64}$ representations by distinct positive numerators. For [residue 0 with square root 6](../07-three-and-four-term-constructions/root-6-residue-0-explicit-threshold.md) the constants have been evaluated individually. The result holds for every $h\ge10^{250}$ and for odd deficits starting at $10^{169}$. In addition, [small-modulus criteria](../07-three-and-four-term-constructions/root-6-three-term-congruences.md) directly cover at least $`99.99554\%,99.99702\%,99.98218\%`$ of the deficits for $(6,0),(6,3),(3,0)$, respectively. These coverage rates are natural densities and cannot replace a proof for each remaining integer.
 
 In the range $M\le X$ the uniform formula for the minimum sum gives only $O(\sqrt X)$ plateaus. Each zero-offset plateau has only a bounded number of $h$ below the threshold above. Each positive-offset plateau covers at most two targets. Summing gives the $O(\sqrt X)$ conclusion at the outset.
 

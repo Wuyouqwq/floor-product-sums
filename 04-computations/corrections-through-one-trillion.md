@@ -1,6 +1,6 @@
 # Minimum sums up to one trillion and corrections to the candidate table
 
-[Problem and notation](../00-problem-and-methods.md) · [Inspect $M=213$](../reader.html#score/213) · [Unified minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [Verification instructions](../lab/README.md)
+[Problem and notation](../00-problem-and-methods.md) · [Inspect M = 213](../reader.html#score/213) · [Unified minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [Verification instructions](../lab/README.md)
 
 **For $1\le M\le10^{12}$ the old table gives upper bounds strictly above the minimum sum at 1,141 targets, beginning at $M=213$.** The representative vectors in all 5,257,290 rows of the original table are feasible. After including six missing families and one exceptional case, the minimum-sum function has **5,258,430 plateaus**.
 
@@ -14,17 +14,17 @@ For a nonnegative vector $x$ of arbitrary finite dimension, write $T(x)=\sum_i x
 | New solution, $(15^{[7]},21^{[4]},35)/\sqrt{105}$ | $2\binom72+4\binom42=66$ | $3\cdot7\cdot4+5\cdot7+7\cdot4=147$ | 213 |
 
 The product of unequal coordinates in the old vector is $\sqrt{10}$, which rounds down to 3. In the new vector the corresponding products are 3, 5 and 7, and the numerator sum is $7\cdot15+4\cdot21+35=224$. Since $113^2<10\cdot36^2$ we have $\sqrt{10}>113/36$, hence
-$$
+```math
  \left(\frac{224}{\sqrt{105}}\right)^2
  =\frac{7168}{15}<478<252+72\sqrt{10}=(6\sqrt2+6\sqrt5)^2.
-$$
+```
 Both vectors have $\Phi$ equal to 213, yet the new sum is smaller by about $0.04153$. The [proof over all real vectors](../03-unrestricted-dimension/proofs/01-minimum-sum-and-all-optimizers/uniqueness-at-213-and-381.md) further establishes optimality and uniqueness of the new vector. Its coordinates all lie on the $1/\sqrt{105}$ lattice and hence belong to one square class. Specifically, the square root of a squarefree positive integer and all its positive rational multiples form a square class. The first target requiring coordinates in two distinct square classes in an optimizer is 381.
 
 ## What the tables establish
 
 | Research question | Reference | Scope |
 |---|---|---|
-| What are $g(M)$, the exact optimizer count and the total optimizer count? | [Table for $1\le M\le381$](exact-results-through-381.md) | Exhaustive proof for nonnegative real vectors, with 91 plateaus and 1,454 exact optimizers |
+| What are $g(M)$, the exact optimizer count and the total optimizer count? | [Table for 1 ≤ M ≤ 381](exact-results-through-381.md) | Exhaustive proof for nonnegative real vectors, with 91 plateaus and 1,454 exact optimizers |
 | Which families did the old table omit, and which upper bounds improve? | Correction table below | Interval-by-interval comparison of both versions for $1\le M\le10^{12}$ |
 | Can the numbers of distinct positive values and exceptional entries be minimized simultaneously? | [Comparing targets with minimum exception counts 3 and 2](two-versus-three-exceptions.md) · [Conditions for attaining both minima](simultaneous-minima.md) | Counts through $10^{12}$ and separate analyses of limiting proportions |
 | With at most three distinct positive values, how large can the minimum number of exceptions be? | [A drop from 128 to 2 at adjacent targets](from-128-exceptions-to-2.md) | Proof of the maximum over a finite range and recurrence of the same family beyond it |
@@ -54,11 +54,11 @@ Each row covers all targets from 1 through the stated limit, including the last 
 For example, row 716 of the old table gives 140 copies of $\sqrt2$ with $\Phi=2\binom{140}{2}=19{,}460$, covering 19,325 through 19,460. If every coordinate must be an integral multiple of $1/\sqrt2$, the [lattice maximum](../03-unrestricted-dimension/01-minimum-sum/fixed-lattices.md) at the next smaller sum $279/\sqrt2$ is only $139^2=19{,}321$. Thus $280/\sqrt2=140\sqrt2$ is indeed the minimum sum on that lattice.
 
 Remove the lattice restriction and take 111 copies of $\sqrt3$ together with $(2,3,3,6)/\sqrt6$. The four remaining entries contribute 11 internally, and each $\sqrt3$ contributes $1+2+2+4=9$ in pairs with them. Thus $\Phi=3\binom{111}{2}+9\cdot111+11=19{,}325$. From $\sqrt2<17/12$ we obtain
-$$
+```math
  (111\sqrt3+14/\sqrt6)^2
  =110987/3+1554\sqrt2<39{,}200=(140\sqrt2)^2.
-$$
-This strictly improves the upper bound for [$M=19{,}325$](../reader.html#score/19325). From [19,326](../reader.html#score/19326) through 19,460 the minimum sum remains $140\sqrt2$.
+```
+This strictly improves the upper bound for [M = 19,325](../reader.html#score/19325). From [19,326](../reader.html#score/19326) through 19,460 the minimum sum remains $140\sqrt2$.
 
 ## The six omitted families and one exceptional case
 
@@ -96,7 +96,7 @@ By the [unified minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum
 | $b$ | Four copies of $a$ and one $c$ | 732,162,595 | 15 |
 | $b$ | Four copies of $a$ | 897,841,530 | 17 |
 
-For $M\le10^{12}$ every plateau in the fourth row contains two targets. The unique optimizer at the smaller target $M$ has $\Phi=M+1$. For example, the only optimizer at [$M=58{,}324$](../reader.html#score/58324) has $\Phi=58{,}325$. All plateaus in the other eight rows are singletons. Hence the number of targets with $N(M)=0$ is $112{,}954-111{,}389=1{,}565$.
+For $M\le10^{12}$ every plateau in the fourth row contains two targets. The unique optimizer at the smaller target $M$ has $\Phi=M+1$. For example, the only optimizer at [M = 58,324](../reader.html#score/58324) has $\Phi=58{,}325$. All plateaus in the other eight rows are singletons. Hence the number of targets with $N(M)=0$ is $112{,}954-111{,}389=1{,}565$.
 
 **The statement that every fourth-row plateau has length 2 holds only within this table's range.** The [first counterexample of length 1](../03-unrestricted-dimension/01-minimum-sum/singleton-plateaus-with-six-root-5-entries.md) has been found beyond it. For limiting frequencies of the various types of plateau, see the [frequency theorem](plateau-and-mixed-radical-frequencies.md).
 

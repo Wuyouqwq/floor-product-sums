@@ -15,7 +15,7 @@ Record the largest coordinate of the sampled vector. Delete all occurrences of a
 
 In the first row 13 solutions have largest coordinate below 2 and the next 11 have largest coordinate exactly 2, so the middle value at rank 14 is 2. In the second row 22 solutions have largest coordinate below $\sqrt3$ and the next 6 have largest coordinate $\sqrt3$, so the value at rank 25 is $\sqrt3$.
 
-**The median exception count can also fall.** Among the first 19,672 targets, raising the limit from 67 to 68 adds 39 targets, the smallest being [target 2,714](../../reader.html#score/2714). Of the $39\times68=2\,652$ additional solutions, 1,342 have at most 11 exceptions.
+**The median exception count can also fall.** Among the first 19,672 targets, raising the limit from 67 to 68 adds 39 targets, the smallest being [target 2,714](../../reader.html#score/2714). Of the $`39\times68=2\,652`$ additional solutions, 1,342 have at most 11 exceptions.
 
 | Limit $A$ | Solutions | Solutions with at most 11 exceptions | Difference from half the total | Median exceptions |
 |---:|---:|---:|---:|---:|
@@ -25,9 +25,9 @@ In the first row 13 solutions have largest coordinate below 2 and the next 11 ha
 ## How much can a small increase in the limit change the medians?
 
 For the first $X$ targets there are two positive constants $\lambda_1,\lambda_2$ such that the medians change sharply near the following two points
-$$
+```math
  A_1=\lambda_1 X^{9/28},\qquad A_2=\lambda_2 X^{7/16}.
-$$
+```
 **Prescribe any positive relative increase, say 1%. For sufficiently large $X$, near each point one can find a pair of limits with a smaller relative increase for which the two medians change as follows.**
 
 | Point crossed | Median exceptions | Median largest coordinate |
@@ -50,10 +50,10 @@ Classify targets as A, B or C by the [three growth rates](../05-few-distinct-val
 | A | Both even, say 4 and 6 | Overtakes B at the second transition and supplies over half the solutions. |
 
 The minimum sum and deficit determine the class of a target. Individual numerator patterns may differ from the examples. The key quantity is **the proportion of the pooled sample supplied by each class**. Set $A=\lfloor t A_i\rfloor$ with $t>0$ fixed. At the first transition consider class B, and at the second class A. Their respective shares tend to
-$$
+```math
  \frac{t^{7/3}}{1+t^{7/3}},\qquad
  \frac{t^2}{1+t^2}.
-$$
+```
 At either transition with $t=1$ both neighboring classes have limiting share one half. Fix $t$ slightly above 1. For a sufficiently large range the next class supplies a majority. Most of its solutions concentrate on a different scale, moving the median accordingly. Adjust the ratio of the limit to the critical value on the [interactive page](../../reader.html#page/turnover/s3).
 
 ## Observations for the first million targets

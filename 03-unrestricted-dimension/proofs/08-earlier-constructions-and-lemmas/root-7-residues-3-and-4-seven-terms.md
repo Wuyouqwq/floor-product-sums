@@ -3,10 +3,10 @@
 The [four-entry proof](../07-three-and-four-term-constructions/root-7-residues-3-and-4.md) retains the first eight rows of Section 2 below and their verification, replacing only the constructions for $h$ congruent to 10 or 13 modulo 15. Those eight rows use ordinary sums of three squares with multiplicities $111$ or $112$. Section 4 proves that two successive transformations can be reordered. The [four-entry proof for residues 1 and 6](../07-three-and-four-term-constructions/root-7-residues-1-and-6.md#part-one-full-coverage-with-four-terms-and-219-classes-with-three) also uses that section.
 
 **Proposition.** Let $j=3$ or $4$. For every nonnegative integer $h$ there are at most seven positive integer numerators $b_a$ taking at most three distinct values and satisfying
-$$
+```math
 W=\sum b_a=7m+j,\qquad
-7\binom m2+mj-\sum_{a<b}\left\lfloor b_a b_b/7\right\rfloor=h.
-$$
+7\binom m2+mj-\sum_{a \lt b}\left\lfloor b_a b_b/7\right\rfloor=h.
+```
 The numerator 7 may be deleted. Both residues share the same finite verification.
 
 We use the primitive representations and direction clipping from [the proof for residue 0 on the lattice with denominator √7](root-7-residue-0-seven-terms.md). We also use the fact that two transformations with coprime denominators can be reordered. Requiring both paths to reach the same region of directions lets us handle sparser target sets than checking each edge separately.
@@ -14,10 +14,10 @@ We use the primitive representations and direction clipping from [the proof for 
 ## 1. Positive roots and constants
 
 A three-digit string $t$ denotes a multiplicity vector, for instance $112$ denotes $(1,1,2)$. Convert three odd integers $u_i$ into numerators $(7+|u_i|)/2$ and expand according to the multiplicities. Put $Q_t(u)=\sum t_i u_i^2$. If the numerator sum is congruent to $j$ modulo 7, completing the squares gives
-$$
+```math
 Q_t(u)=56h+c,\qquad
-c=49\sum t_i-48-8\sum_{a<b}(r_a r_b\bmod7),
-$$
+c=49\sum t_i-48-8\sum_{a \lt b}(r_a r_b\bmod7),
+```
 where $r_a$ are the least nonnegative residues of the numerators modulo 7. Since $4j(7-j)=48$, the constant term is the same for both residues.
 
 Set $\lambda=1$ for $j=3$ and $\lambda=-1$ for $j=4$. The program records $\lambda x\bmod7$ as $r$ and always retains the actual direction of $x$. For $u=Ax$, multiply the residues $\lambda |u_i|\bmod7$ by 4 and expand with multiplicities. Check that their sum is 3 modulo 7 and the formula above gives the specified $c$. Negating all residues preserves the pairwise products, so a single verification covers both cases. We must retain all eight octants here.
@@ -42,20 +42,18 @@ Suppose $h\ge5$. The first three multiplicity patterns start from an ordinary su
 | 43 | 133 | $-137$ | 1 | 1273 |
 
 For the first three multiplicity patterns, $n$ is a positive integer and
-$$
+```math
 n\equiv2\pmod3,\qquad n\bmod5\in\{1,4\},\qquad n\bmod7\in\{3,5,6\}.
-$$
+```
 Each row also satisfies the corresponding parity conditions below. [Legendre's three-square theorem](https://math.berkeley.edu/~avizeff/additive/talk_1.pdf#page=6) gives a representation, and the [lemma on obtaining primitive representations](root-6-residues-2-and-4-eight-terms.md) allows us to remove any common factor of the three coordinates. The lemma requires only $4\nmid n$, since restoring the common factor involves only odd primes. Finally, permute the coordinates as needed.
 
 - In rows of type $111$ we have $n\equiv3\pmod8$, so all three roots are odd. Put $u=(x,y,z)$.
 - In rows of type $112$ we have $n\equiv2\pmod4$. Take $x$ even and $y,z$ odd. Put $u=(x+y,y-x,z)$, optionally interchanging $y,z$ first.
 - In rows of type $123$ we have $n\equiv1\pmod4$. Take $x$ odd and $y,z$ even. Put
-  $$
-  u=(x-2y-z,\ x+y-z,\ x+z).
-  $$
+  $`\displaystyle u=(x-2y-z,\ x+y-z,\ x+z).`$
   We may first apply arbitrary sign changes and permutations to $y,z$, giving eight choices in all.
 
-Each of these rows gives three odd roots with $Q_t(u)=an$. The final row of type $133$ satisfies $n\equiv7\pmod8$ and $n\bmod9\in\{1,3,7\}$, with the same conditions modulo 5 and 7 as above. [Section 2 of the proof for residue 0](root-7-residue-0-seven-terms.md) gives a primitive representation with all roots odd. Put $u=(x,y,z)$.
+Each of these rows gives three odd roots with $Q_t(u)=an$. The final row of type $133$ satisfies $n\equiv7\pmod8$ and $`n\bmod9\in\{1,3,7\}`$, with the same conditions modulo 5 and 7 as above. [Section 2 of the proof for residue 0](root-7-residue-0-seven-terms.md) gives a primitive representation with all roots odd. Put $u=(x,y,z)$.
 
 ## 3. States and directions of a counterexample
 
@@ -64,9 +62,9 @@ If a row fails for a given $n$, every primitive representation of the same norm 
 For $p=p_0,5,7$ every matrix $B$ in the code satisfies $B^{\mathsf T}JB=p^2J$, where $J$ is the diagonal matrix of the initial quadratic form. Use $Bx/p$ only if $Bx$ is divisible by $p$ and the output has the required parity. These transformations preserve primitivity. For an odd denominator the norm is a unit at the corresponding prime, and the matrix is invertible at all other primes. For denominator 2 the output has all coordinates odd. At each prime it must be possible to proceed in two directions.
 
 The program uses the update rule and clipping method of [Section 4 of the proof for residue 0](root-7-residue-0-seven-terms.md). Let $v$ be the record modulo $p^k$ and $w$ any nonzero column of $B$ modulo $p$. The vectors
-$$
-Bv/p+i p^{k-1}w\bmod p^k,\qquad 0\le i<p
-$$
+```math
+Bv/p+i p^{k-1}w\bmod p^k,\qquad 0\le i \lt p
+```
 include all allowed successors. At other moduli apply $B/p$ directly. If several signed permutations attain the minimum record, list all such legal permutations.
 
 At each state start with eight octants. For finite paths of transformations at $p_0$ and 5 allowed by the available precision, subtract the real directions yielding the desired output one path at a time. Record the remaining regions as convex polygons bounded by integer rays. Retain regions with nonempty interior. For a transformation to connect two regions, each inward normal of the transformed first region and of the second region must be positive on at least one vertex of the other. Some coordinates of the actual integer starting vector may be zero, but all outputs tested for success are odd. For any finite number of sign tests and deletions, a sufficiently small perturbation of the initial real direction avoids all clipping planes and their preimages while preserving every output sign and all arithmetic records. Thus removing boundaries cannot discard an actual counterexample.
@@ -74,9 +72,9 @@ At each state start with eight octants. For finite paths of transformations at $
 ## 4. Commuting squares
 
 Write $G$ for the group of allowed signed permutations. For two distinct denominators $p,q$ the program first uses the matrix lists to verify
-$$
+```math
 A_q H B_p=H' B'_p A'_q,\qquad H,H'\in G. \tag{1}
-$$
+```
 Here $A_q,B_p,H$ on the left are arbitrary, and the factors on the right are sought in the same lists. The denominator-2 list includes both signs for each pair of coordinates.
 
 If the left side gives an actual two-step integer path, the first step $A'_q x/q$ on the right is also integral. Indeed, $B'_p$ is invertible modulo $q$ and applying the right side to $x$ gives a vector divisible by $pq$. Integrality at the second step follows directly from the identity. If denominator 2 comes first, the first output has all coordinates odd because the final output does and the subsequent odd-denominator transformation is invertible modulo 2 and fixes the all-ones vector modulo 2. If denominator 2 comes second, oddness of the final output suffices directly. The lists for ordinary sums of three squares preserve the required parity pattern. Any intermediate normalizing signed permutation can be absorbed into the next step matrix and the final normalizing permutation, as the matrix lists also verify directly.

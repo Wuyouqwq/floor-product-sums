@@ -1,12 +1,12 @@
 # Upper bounds on the increment and minimum offsets for main entry $\sqrt2$
 
-Take finitely many positive numbers $t_i=\sqrt2\,y_i$. Write $b_i=\lfloor t_i\rfloor$, $e_i=t_i-b_i$, $B=\sum b_i$, $E=\sum e_i$ and $p=B\bmod2$. Set
+Take finitely many positive numbers $`t_i=\sqrt2\,y_i`$. Write $b_i=\lfloor t_i\rfloor$, $e_i=t_i-b_i$, $B=\sum b_i$, $E=\sum e_i$ and $p=B\bmod2$. Set
 
-$$
+```math
 H_2(B)=\left\lfloor\frac{(B-1)^2}4\right\rfloor
 =\frac{B^2-2B+p}4,\qquad
-\Delta=\sum_{i<j}\left\lfloor t_it_j/2\right\rfloor-H_2(B).
-$$
+\Delta=\sum_{i \lt j}\left\lfloor t_it_j/2\right\rfloor-H_2(B).
+```
 
 Thus $H_2(2r+j)=r(r-1)+rj$ for $j=0,1$. Throughout we assume **$E<1$**. The original vector $y$ has coordinate sum $(B+E)/\sqrt2$. The baseline $H_2(B)$ is the sum of the floored pairwise products for a vector of $\lfloor B/2\rfloor$ copies of $\sqrt2$ and a remaining entry $p/\sqrt2$. Appending $t_i=2$ increases both $\Phi(y)$ and the baseline by $B$. We can therefore study the increment $\Delta$ according to the parity of $B$.
 
@@ -31,55 +31,55 @@ If $t_it_j<2$, merge the two entries. Since $e_i+e_j<1$, both $B,E$ are preserve
 
 Let $n_h$ count the remaining entries with $b_i=h$ and put $m=\max b_i$. Each pair contributes at least 1, so $n_0\le1$ and $n_0n_1=0$. Three entries with integer part 1 and all pairwise products at least 2 would have sum at least $3\sqrt2>4$, so $n_1\le2$. For each even $b_i=h$, the impossibility of deletion gives
 
-$$
+```math
 \sum_{j\ne i}\left(\lfloor t_it_j/2\rfloor-hb_j/2\right)>\frac{h(h-2)}4. \tag{1}
-$$
+```
 
 For each of $h=2,4$, choose an entry in the class with the smallest $e_i=u$. By (1) the extra contributions from the neighbors sum to at least $K$, with $K=1$ for $h=2$ and $K=3$ for $h=4$. Select integer contributions totaling $K$, taking a positive integer $c_j$ from each selected neighbor, with $\sum c_j=K$. Then $(h+u)e_j\ge2c_j-b_ju$. If $a$ of the selected neighbors also belong to class $h$, then
 
-$$
+```math
 1>E\ge(n_h-a)u+\frac{2K-u\sum_j b_j}{h+u}.
-$$
+```
 
 Thus $u>0$ and
-$$
+```math
 hn_h+(2K-h)/u<1+\sum_j(b_j+h\,\mathbf1_{b_j=h}).
-$$
+```
 
 Using $n_hu<1$ gives
-$$
+```math
 2n_2<1+\max(4,m),\qquad 6n_4<1+3\max(8,m).
-$$
+```
 If $m\le3$ and $n_2=2$, the neighbor selected in the derivation of the first inequality can only be the other entry in class 2, so this pair contributes at least 3.
 
 Put $n=n_3$. Expanding the sum of the floored pairwise products gives
-$$
+```math
 4\Delta<\sum_i b_i(4-b_i)+1-p-2\sum_i b_i e_i-\sum_i e_i^2
--2\sum_{i<j}\bigl(t_it_j-2\lfloor t_it_j/2\rfloor\bigr).
-$$
+-2\sum_{i \lt j}\bigl(t_it_j-2\lfloor t_it_j/2\rfloor\bigr).
+```
 
 In the last term keep only pairs with both integer parts equal to 3. Put $v=3(e_i+e_j)+e_ie_j$. The expression in parentheses is $1+v-2\lfloor(1+v)/2\rfloor\ge1-v$. Summing these inequalities and using $2\sum_{i<j}e_ie_j<1$ gives
 
-$$
+```math
 4k\le4\Delta<3n_1+4n_2+3n-n(n-1)+6(n-2)_++2-p-\sum_{h\ge5}h(h-4)n_h. \tag{2}
-$$
+```
 
-Here $3n-n(n-1)+6(n-2)_+$ is at most 13. If $m\ge9$, the right-hand side is at most $21+2m-m(m-4)<4$, a contradiction. Hence $m\le8$ and $n_2,n_4\le4$. If $n\ge11$, the expression in $n$ above is at most $-23$, again contradicting (2). Finally, $\sum_{h\ge5}h(h-4)n_h<33$, so we may use the following componentwise bounds on $n_0,\ldots,n_8$.
+Here $`3n-n(n-1)+6(n-2)_+`$ is at most 13. If $`m\ge9`$, the right-hand side is at most $`21+2m-m(m-4)<4`$, a contradiction. Hence $`m\le8`$ and $`n_2,n_4\le4`$. If $`n\ge11`$, the expression in $`n`$ above is at most $`-23`$, again contradicting (2). Finally, $`\sum_{h\ge5}h(h-4)n_h<33`$, so we may use the following componentwise bounds on $n_0,\ldots,n_8$.
 
-$$
+```math
 (1,2,4,10,4,6,2,1,1).
-$$
+```
 
 ## 2. Four candidate patterns of integer parts
 
 Sort by increasing $b_i$ and then by increasing $e_i$ within each class. Put $D=256$ and $q_i=\lfloor D e_i\rfloor$. If $E<R/1000$, then $\sum q_i\le\lfloor(DR-1)/1000\rfloor$. Given integer intervals $l_i\le q_i\le u_i$, the contribution of any pair with $x=b_i\ge b_j=y$ is at most
 
-$$
+```math
 \min\left(
 \left\lfloor\frac{(Dx+u_i+1)(Dy+u_j+1)-1}{2D^2}\right\rfloor,
 \left\lfloor\frac{xy+x-\mathbf1_{x\ne y}}2\right\rfloor
 \right).
-$$
+```
 
 The first bound uses the open upper endpoints. The second follows from $e_i+e_j<1$. If $x>y$, then $t_it_j-xy=x e_j+(y+e_j)e_i<x$. If $x=y$, the increase is less than $x+1/4$.
 
@@ -103,16 +103,16 @@ With five entries of class 3, sum $t_i+t_j\ge2z$ over all pairs to obtain a tota
 In the other two cases let $S$ be the sum of the $r=3$ or $4$ entries of class 3. As before, $S\ge rz$. Write $t$ for the entry of class 1. Then $tS\ge4r$. Since $S+4r/S$ is strictly increasing for $S\ge rz$, the sum is at least $rz+w$. Equality requires all entries of class 3 to equal $z$ and $t=w$. These vectors attain the increments listed in the table.
 
 **Reversing the reductions.** If the original vector attains the corresponding minimum $E$, only integer entries could have been deleted. Restoring an entry $2h$ changes $\Delta$ by
-$$
+```math
 \sum_i\lfloor he_i\rfloor-h(h-1)\le h-1-h(h-1).
-$$
+```
 A reverse step cannot increase $\Delta$ but may decrease it. We must check whether $h\ge2$ can decrease $\Delta$ by exactly 1. For $h\ge3$ the change is at most $-4$. For $h=2$ all entries satisfy $e_i<1/2$ in every vector in the table and in every extension by copies of 2, so the change is $-2$. Both losses exceed the allowed amount. Taking $h=1$ preserves $\Delta$.
 
 A reverse split requires $x+y=t$ and $xy<2$ and must preserve the sum of the integer parts. When splitting $z$, integer parts 1 and 2 would give $xy\ge2$, so the only possibility is 0 and 3. The smaller entry is at most $z-3$ and contributes 0 against any other $z$. The larger contributes at most 4 against that $z$. When splitting $w$, the smaller entry is at most $w-1$ and the larger contributes at most 1 against each $z$. An entry 2 can only split into two ones, again reducing the total contribution against each external $z$ by 1. All three splits decrease $\Delta$ by at least 2, whereas the four equality cases allow a decrease in $\Delta$ of at most 1. Thus no first split is possible, and we can only append arbitrary copies of 2.
 
-## A direct consequence for $M=58\,324$
+## A direct consequence for $`M=58\,324`$
 
-If $T(y)\le6\sqrt5+233\sqrt2$, then $\sum t_i\le484+(6z-18)$. Assuming $E<1$, we have $\Phi(y)\le H_2(483)+3=58\,084$ if $B\le483$. If $B=484$, then $H_2(484)=58\,322$. To have $\Phi(y)\ge58\,324$ we must attain the minimum $E$ in the table. The scaled vector therefore consists of six copies of $z$ and 233 copies of 2, giving $\Phi(y)=58\,325$. **The assumption $E<1$ is still needed here.** The [criterion for the existence of an exact optimizer](../../01-minimum-sum/when-exact-optimizers-do-not-exist.md) uses a global loss estimate to rule out $E\ge1$.
+If $T(y)\le6\sqrt5+233\sqrt2$, then $\sum t_i\le484+(6z-18)$. Assuming $E<1$, we have $`\Phi(y)\le H_2(483)+3=58\,084`$ if $B\le483$. If $B=484$, then $`H_2(484)=58\,322`$. To have $`\Phi(y)\ge58\,324`$ we must attain the minimum $E$ in the table. The scaled vector therefore consists of six copies of $z$ and 233 copies of 2, giving $`\Phi(y)=58\,325`$. **The assumption $E<1$ is still needed here.** The [criterion for the existence of an exact optimizer](../../01-minimum-sum/when-exact-optimizers-do-not-exist.md) uses a global loss estimate to rule out $E\ge1$.
 
 ## Reproducing the calculation in Python
 

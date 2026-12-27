@@ -3,9 +3,9 @@
 **On any one plateau of $g$, decreasing the target by 1 can lower the number of exact optimizers by at most 908. Decreasing it by 2 or 3 never lowers the count. Decreasing it by 4 or more always raises the count.** Here $g(M)$ is the minimum sum subject to $\Phi(x)\ge M$, and $N(M)$ counts only solutions with $T(x)=g(M)$ and $\Phi(x)=M$, up to permutation and insertion or deletion of zeros.
 
 Let $M$ be the larger target and $u$ the difference between the targets. Throughout, we compare counts in the direction of **decreasing targets**,
-$$
+```math
 N(M-u)-N(M),\qquad M>u\ge1,\qquad g(M-u)=g(M).
-$$
+```
 The assertions above hold for all positive integer targets satisfying these conditions. We first give examples attaining the bounds, then the complete criteria, followed by exact frequencies for $M\le10^{12}$ and asymptotic frequencies as the limit tends to infinity.
 
 For example, throughout $19{,}326\le M\le19{,}460$ we have $g(M)=140\sqrt2$. Starting at the right endpoint and decreasing $M$ by 1 at a time, we see $N(M)$ fall 61 times on this plateau. The table shows three key steps.
@@ -36,19 +36,19 @@ Counting all optimizers subject to $\Phi(x)\ge11$ also includes the two solution
 ## Complete criteria for comparing adjacent targets
 
 Take $u=1$ and first use the [minimum-sum formula](../01-minimum-sum/minimum-sum-formula.md) to verify $g(M-1)=g(M)$. If the minimum sum is $p/\sqrt d$, put
-$$
-p=dk+j,\qquad 0\le j<d,\qquad H_d(p)=d\binom k2+kj,\qquad h=H_d(p)-M .
-$$
+```math
+p=dk+j,\qquad 0\le j \lt d,\qquad H_d(p)=d\binom k2+kj,\qquad h=H_d(p)-M .
+```
 Here $H_d(p)$ is the sum of the floored pairwise products of a vector with $k$ copies of $\sqrt d$ and one entry $j/\sqrt d$. It can lie slightly below the right endpoint of the plateau. The table defines $h$ using the larger target $M$. For an integral minimum sum it uses the index $w=h+1$ corresponding to $M-1$. For example, $140\sqrt2=280/\sqrt2$ gives $H_2(280)=19{,}460$, so the largest drop occurs at $h=19{,}460-19{,}356=104$.
 
 | Minimum sum $g(M)$ | $N(M-1)<N(M)$ | $N(M-1)=N(M)$ |
 |---|---|---|
-| [Integer $p$](../proofs/02-counts-on-a-plateau/monotonicity-on-integer-plateaus.md) | Never | $w\in\{1,2,4,5,7,8,11,14,17\}$ with $w<\lfloor p/2\rfloor$, and also $(p,w)=(12,7)$ |
-| [$p/\sqrt2$](../proofs/02-counts-on-a-plateau/root-2-last-drop.md) | $j=0$ and either $h=0,2,\ldots,118$ or $122$ | $j=1$ and $h=1,4$ |
-| [$p/\sqrt3$](../proofs/02-counts-on-a-plateau/root-3-two-drops.md) | $j=0$ and $h=0,3$, except $M=18$ | $j=0$ and $h=6,12$, and also $M=18$ |
-| [$p/\sqrt5$](../proofs/02-counts-on-a-plateau/root-5-only-drop.md) | $j=0$ and $h=0$ | $(j,h)=(0,5),(2,0),(4,1)$ |
-| [$p/\sqrt6$](../proofs/02-counts-on-a-plateau/root-6-only-tie.md) | Never | $j=0$ and $h=0$ |
-| [$p/\sqrt7$](../proofs/02-counts-on-a-plateau/root-7-strict-increase.md) | Never | Never |
+| [Integer p](../proofs/02-counts-on-a-plateau/monotonicity-on-integer-plateaus.md) | Never | $`w\in\{1,2,4,5,7,8,11,14,17\}`$ with $w<\lfloor p/2\rfloor$, and also $(p,w)=(12,7)$ |
+| [p/√2](../proofs/02-counts-on-a-plateau/root-2-last-drop.md) | $j=0$ and either $h=0,2,\ldots,118$ or $122$ | $j=1$ and $h=1,4$ |
+| [p/√3](../proofs/02-counts-on-a-plateau/root-3-two-drops.md) | $j=0$ and $h=0,3$, except $M=18$ | $j=0$ and $h=6,12$, and also $M=18$ |
+| [p/√5](../proofs/02-counts-on-a-plateau/root-5-only-drop.md) | $j=0$ and $h=0$ | $(j,h)=(0,5),(2,0),(4,1)$ |
+| [p/√6](../proofs/02-counts-on-a-plateau/root-6-only-tie.md) | Never | $j=0$ and $h=0$ |
+| [p/√7](../proofs/02-counts-on-a-plateau/root-7-strict-increase.md) | Never | Never |
 | [Mixed radicals](../01-minimum-sum/when-exact-optimizers-do-not-exist.md) | From 1 to 0 whenever $g(M-1)=g(M)$ | Never |
 
 The count increases strictly at every unlisted position. By the [complete classification of real optimizers](from-the-minimum-sum-to-the-count.md) all other plateaus are singletons. At $M=17$ there are two additional solutions off the lattice, giving $N(18)=N(17)=4$. The target $M=31$ forms a plateau of its own. The two solutions off the $1/\sqrt2$ lattice can enter the count only upon reaching the left endpoint, where $h$ is even, so they do not change any comparison in the table.
@@ -65,7 +65,7 @@ Suppose $u\ge2$ and $g(M)=g(M-u)$. The table lists all cases of $N(M)=N(M-u)$. I
 | 3 | The minimum sum is $p/\sqrt2$ with $j=0$ and $h=0,2,6$ |
 | At least 4 | None |
 
-**Proof.** For an integral minimum sum there are at most two consecutive ties. For instance, [$M=13,14,15$](../../reader.html#score/14) have $g(M)=6$ and $N(M)=1$. The cases $d=6,7$ follow directly from the adjacent comparisons. A plateau with mixed radicals contains at most two targets.
+**Proof.** For an integral minimum sum there are at most two consecutive ties. For instance, [M = 13,14,15](../../reader.html#score/14) have $g(M)=6$ and $N(M)=1$. The cases $d=6,7$ follow directly from the adjacent comparisons. A plateau with mixed radicals contains at most two targets.
 
 For $d=3$ we need only the initial terms $4,2,4,11,8,12,20$ of the column for residue 0. From $h=4$ onward all ties are isolated single steps. For $d=5$ the only column with a drop begins at $h=-1$ with $1,11,7,16,20,\ldots$, and all other ties are likewise separated. The single-step drops are 2 or 3 for $d=3$ and 4 for $d=5$.
 

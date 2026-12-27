@@ -3,9 +3,9 @@
 The [four-entry proof](../07-three-and-four-term-constructions/root-6-residues-0-and-3.md) has reduced the six-entry bound for these two columns to four. The primitivity lemma cited there appears under “Primitivity” in Section 3 below. For sufficient conditions for three entries see the [congruence criteria for residues 0 and 3](../07-three-and-four-term-constructions/root-6-three-term-congruences.md).
 
 **Theorem.** For every integer $h\ge0$ and $j=0,3$ there exist at most six positive integer numerators taking at most three distinct values and satisfying
-$$
-W=\sum_i b_i\equiv j\pmod6,\qquad H_6(W)-\sum_{i<l}\lfloor b_ib_l/6\rfloor=h,\qquad H_6(6n+j)=6\binom n2+nj.
-$$
+```math
+W=\sum_i b_i\equiv j\pmod6,\qquad H_6(W)-\sum_{i \lt l}\lfloor b_ib_l/6\rfloor=h,\qquad H_6(6n+j)=6\binom n2+nj.
+```
 We select rows independently for both columns, including the case $h\equiv1\pmod3$, without invoking the [earlier constructions on the lattice with denominator √6](root-6-positive-numerators.md). The cycle check uses the same principle as the [proof for residues 2 and 4](root-6-residues-2-and-4-eight-terms.md).
 
 ## 1. Construction tables
@@ -13,10 +13,10 @@ We select rows independently for both columns, including the case $h\equiv1\pmod
 Choose a positive integer $N$ from the tables and seek a three-square representation. Every row has $N\equiv2\pmod3$ and $N\bmod8$ among $1,2,3,5,6$. Legendre's three-square theorem guarantees a representation. Take absolute values of the roots. Write $x,y$ for the two roots prime to 3 and $z$ for the other. Below “congruent” and “incongruent” compare only the residues of the nonnegative integers $x,y$ modulo 3. Unless all three roots are odd, exactly one differs in parity from the other two. Call it the marked root. If all are odd, mark any one.
 
 Choose three offsets $v_i$ and take $m_i$ copies of each numerator $3+|v_i|$. Three digits specify the multiplicities $m$, so 411 denotes $(4,1,1)$. If $r_i$ denotes the residue modulo 6 of each numerator, the original conditions are equivalent to
-$$
+```math
 \sum r_i\equiv j\pmod6,\qquad \sum_i m_i v_i^2=12h+c,\qquad
-c=9\sum_i m_i-j(6-j)-2\sum_{i<l}(r_i r_l\bmod6).
-$$
+c=9\sum_i m_i-j(6-j)-2\sum_{i \lt l}(r_i r_l\bmod6).
+```
 The last column gives $|v_i|\bmod6$, allowing interchange of entries with equal multiplicity. Direct substitution verifies $j,c$. Passing the corresponding test in each row suffices for the construction.
 
 ### $j=0$
@@ -35,7 +35,7 @@ The last column gives $|v_i|\bmod6$, allowing interchange of entries with equal 
 
 ### $j=3$
 
-The first four rows cover all cases except $h\bmod5=2$ with $h\bmod4\in\{1,2\}$. Apply the last four rows only to the remaining parameters.
+The first four rows cover all cases except $h\bmod5=2$ with $`h\bmod4\in\{1,2\}`$. Apply the last four rows only to the remaining parameters.
 
 | $h\bmod5$ | Extra condition | $N$ | $m$ | $c$ | Test | Admissible residues |
 |:---:|:---|:---|:---:|---:|:---:|:---|
@@ -57,7 +57,7 @@ The first four rows cover all cases except $h\bmod5=2$ with $h\bmod4\in\{1,2\}$.
 
 Suppose the required row fails for every integral representation. Write $u$ for the signed triple and use $-1,0,1$ as coordinate representatives of the label $r\equiv u\bmod3$. Multiply the two roots prime to 3 by the corresponding label entries to obtain $X,Y$ and write $Z$ for the remaining root. Congruence means that $X,Y$ have the same sign, and incongruence that they have opposite signs. For E we may write $x>z$ as $|X|>|Z|$. Each success condition is therefore a finite union of systems of strict linear inequalities. Under the assumption of failure all corresponding open regions must be excluded.
 
-Use the base $q$ and its power $p$ from the table below. By the construction tables we have $N\bmod5\in\{1,4\}$ for $q=5$ and $N\bmod7\in\{3,5,6\}$ for $q=7$. Scale $u\bmod p$ to make the first invertible coordinate 1 and call the result $e$. Multiplication by the square of a unit preserves both sets of conditions modulo $q$.
+Use the base $q$ and its power $p$ from the table below. By the construction tables we have $`N\bmod5\in\{1,4\}`$ for $q=5$ and $`N\bmod7\in\{3,5,6\}`$ for $q=7$. Scale $u\bmod p$ to make the first invertible coordinate 1 and call the result $e$. Multiplication by the square of a unit preserves both sets of conditions modulo $q$.
 
 | Test | $q$ | $p$ | Steps $d$ per side | Steps $s$ per graph edge | Segment counts by mark | Final edges |
 |:---:|---:|---:|---:|---:|:---|---:|
@@ -72,10 +72,10 @@ Use the base $q$ and its power $p$ from the table below. By the construction tab
 
 **Transformations with denominator $p$.** Take the matrices $B$ listed in the program, satisfying $B^{\mathsf T}B=p^2 I$. When $Be\equiv0\pmod p$, the vector $Bu/p$ is again an integral representation with label $pBr\bmod3$. The program composes several simple matrices scaling the norm by $q^2$, allowing row permutations and sign changes. The listed matrices suffice. Each $B$ reduces modulo 2 to a permutation matrix. Every row of an orthogonal matrix modulo 2 has an odd number of ones, and an all-ones row could not be orthogonal to the others. Transfer the mark by that permutation. For every admissible $B$ the new representation must also fail the test.
 
-**Reflections with denominator 3.** Choose $v\in\{1,-1\}^3$ with first coordinate 1 satisfying $v\cdot r\equiv0\pmod3$. There are exactly two choices. Put
-$$
+**Reflections with denominator 3.** Choose $`v\in\{1,-1\}^3`$ with first coordinate 1 satisfying $v\cdot r\equiv0\pmod3$. There are exactly two choices. Put
+```math
 M_v=3I-2vv^{\mathsf T},\qquad u'=M_vu/3,\quad e'\sim M_v e\pmod p,\quad r'\equiv r+\lambda v\pmod3 .
-$$
+```
 Here $\sim$ denotes equality up to a unit multiple and $\lambda$ belongs to $-1,0,1$. The program tries all three values. The vector $u'$ is integral with the same length and each coordinate retains its parity. The reflection is its own inverse. Walking outward in both directions, always choosing a direction different from the preceding one, gives a doubly infinite sequence.
 
 **Records modulo 4.** For C, D, G and H the norm $N$ is odd, with one odd root and two even roots. Since $v\cdot u$ is odd, every denominator-3 reflection swaps the residues 0 and 2 modulo 4 of both even roots. Thus the original record returns every two steps.
@@ -87,19 +87,19 @@ Here $\sim$ denotes equality up to a unit multiple and $\lambda$ belongs to $-1,
 **Segments and directed graph.** Sign changes and permutations put the central label in the form $(1,1,0)$. The program uses this normalization and the symmetry between the first two coordinates. A, B and E record one marked position. C and F require no mark. G records the unordered positions of the two even roots. D and H record them in order. Walk $d$ steps on each side, checking the constraints at every point. The program records surviving central values of $e$ and the $2d$ directions read from left to right.
 
 Also allow segment reversal and every signed permutation moving marks to fixed positions. Still normalize the first coordinate of each direction to 1. Fix a single mark in the third position and two marks in the first two positions. Since reflections are self-inverse we can work backward from the center to find the projective vector $g$ at the start of the segment. Represent each segment by an edge
-$$
+```math
 (g,v_1,\ldots,v_{2d-s})\longrightarrow
 (g',v_{s+1},\ldots,v_{2d}),\qquad
 g'\sim M_{v_s}\cdots M_{v_1}g\pmod p.
-$$
+```
 Moving the center $s$ steps at a time in a fixed coordinate system leaves the marked positions unchanged. This explains the two-step shifts when records modulo 4 are involved. Each actual doubly infinite sequence gives a doubly infinite path in the graph. Repeated deletion of edges whose initial vertex has no incoming edge or whose terminal vertex has no outgoing edge preserves every actual path. The program below verifies that each final vertex has exactly one incoming and one outgoing edge. Thus the actual reflection directions are periodic.
 
 ## 3. Cycles allow only finitely many primitive norms
 
 Let the directions of a cycle be $v_1,\ldots,v_L$ and put $F=M_{v_L}\cdots M_{v_1}$. Consecutive directions differ even across the end of the cycle, so their dot products are $\pm1$. Hence
-$$
+```math
 \operatorname{tr} F\equiv(v_1\cdot v_2)\cdots(v_L\cdot v_1)\ne0\pmod3.
-$$
+```
 The orthogonal matrix $O=F/3^L$ has nonintegral rational trace and therefore infinite order. Otherwise its trace would be a sum of roots of unity and hence a rational algebraic integer. Thus $O$ has a real eigenvalue $(-1)^L$ and its other two eigenvalues are not roots of unity. Iterating the cycle produces only finitely many integer vectors of the same norm, so the starting vector must lie on the line $\ker(F-(-3)^L I)$.
 
 **Primitivity.** The lemma needed here states that if $N$ is a sum of three squares with $4\nmid N$ and $3\nmid N$, we can choose roots with greatest common divisor 1. Section 3 of the [proof for residues 2 and 4](root-6-residues-2-and-4-eight-terms.md) gives the full lattice proof, even allowing $3\mid N$. Every $N$ chosen in Section 1 satisfies $4\nmid N$ and $N\equiv2\pmod3$, so only common prime factors $q\ge5$ need to be removed.

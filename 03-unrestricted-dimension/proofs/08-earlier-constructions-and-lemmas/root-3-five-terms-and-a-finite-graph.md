@@ -7,10 +7,10 @@ The [four-entry construction](../07-three-and-four-term-constructions/root-3-fou
 Set $H_3(3n+j)=3\binom n2+nj$ for $0\le j<3$.
 
 **Theorem.** For every $j=0,1,2$ and every integer $h\ge0$, we can choose at most five positive integer numerators taking at most three distinct values and satisfying
-$$
+```math
 W=\sum_i b_i\equiv j\pmod3,\qquad
-H_3(W)-\sum_{i<k}\left\lfloor\frac{b_i b_k}3\right\rfloor=h .
-$$
+H_3(W)-\sum_{i \lt k}\left\lfloor\frac{b_i b_k}3\right\rfloor=h .
+```
 The empty list is allowed. Numerators equal to 3 can always be counted among the main entries.
 
 The verification splits into two ranges of deficits. For $0\le h\le740$ the last part of the program in Section 6 directly verifies that at most three numerators suffice. For $h>740$ Sections 1 and 2 choose the construction and a primitive starting point. Sections 3–5 use transitions of directions and congruences to confine possible counterexamples to a finite range. Section 6 gives the complete integer verification program.
@@ -18,9 +18,9 @@ The verification splits into two ranges of deficits. For $0\le h\le740$ the last
 ## 1. Six constructions
 
 With $m$ numerators, put $t_i=2b_i-3$ and $E=\sum_{i<k}(b_ib_k\bmod3)$. Since $6H_3(W)=W(W-3)+j(3-j)$, the required relation is equivalent to the congruence for the numerator sum together with
-$$
+```math
 24h=\sum_i t_i^2-9m+4j(3-j)+8E. \tag{1}
-$$
+```
 We construct positive odd $t_i$ and take $b_i=(3+t_i)/2$, so $b_i\equiv-t_i\pmod3$.
 
 Write $Q_d(x,y,z)=x^2+y^2+dz^2$ for $d=1,3$. From here on consider only $h>740$. The column $N$ gives the number to be represented by $Q_d$, and the last column gives the parameter used in the program.
@@ -40,9 +40,9 @@ Write $Q_d(x,y,z)=x^2+y^2+dz^2$ for $d=1,3$. From here on consider only $h>740$.
 - One of $A,B$ is marked.
 
 In the first row take $t_i=A,B,Z$ directly. The numerator residues are $0,1,2$ and $E=2$. In the second row take
-$$
+```math
 t_i=A+B,\ A-B,\ Z,\ Z .
-$$
+```
 Here $A,B$ have opposite parity and $Z$ is odd, so all four entries are positive and odd. The first two and last two entries have opposite residues modulo 3, giving numerator residues $1,1,2,2$ and $E=10$. Also $\sum t_i^2=2N$. Both rows satisfy (1) by substitution.
 
 **Goal for $d=3$.** Choose positive odd $x,y,z$ and put $t_i=x,y,z,z,z$. For parameter 2 require $x\equiv-y\not\equiv0\pmod3$ and $3\nmid z$. The numerator residues are then four ones and a two or four twos and a one, with $E=14$.
@@ -54,22 +54,22 @@ Write the remaining three parameters as $\eta=-1,1,0$. Require the first two coo
 A representation is primitive if the three coordinates have greatest common divisor 1. Write $N=ns^2$ with $n$ squarefree. Throughout the table $4\nmid N$ and $3\nmid N$, so $n\equiv N\pmod{24}$. For $d=1$ the residue $n\bmod8$ is one of $2,3,6$, and [Legendre's three-square theorem](https://isa-afp.org/entries/Three_Squares.html) gives a representation. For $d=3$ we have $n\equiv5\pmod8$. By [Dickson's theorem as quoted by Meng and Sun on p. 243, equation (4.2)](https://www.impan.pl/shop/publication/transaction/download/product/92360#page=15), the nonnegative integers missed by $Q_3$ are precisely $9^a(9b+6)$, so a representation exists here too. Every vector representing $n$ is automatically primitive.
 
 For $d=3$ we can also make all three roots odd. If they are not already odd, inspection modulo 8 shows that after interchanging the first two entries if necessary, $y$ is odd, $x,z$ are even and $x/2,z/2$ have opposite parity. Take
-$$
+```math
 (x,z)\longmapsto ((x+3ez)/2,(x-ez)/2),\qquad e=\pm1, \tag{2}
-$$
+```
 In this case $e=1$ gives an all-odd representation. If $x,z$ are both odd, exactly one choice of $e$ keeps both entries odd.
 
 **Restoring one prime square at a time.** For a prime $\ell\mid s$ take $\ell=a^2+b^2+d(c^2+f^2)$ with $a\ne0$. For $d=1$, if $\ell\not\equiv7\pmod8$, apply the three-square theorem to $\ell$ and append a zero. If $\ell\equiv7\pmod8$, apply it to $\ell-1$, which is 6 modulo 8, and append a one. Reorder to ensure $a\ne0$. For $d=3$ use Dickson's theorem above with $f=0$. Since $\ell\ne3$, we can interchange $a,b$ to ensure $a\ne0$. Put
-$$
+```math
 J=\operatorname{diag}(1,1,d),\quad
 S=\begin{pmatrix}0&-b&dc\\b&0&-df\\-c&f&0\end{pmatrix},
 \qquad F=\ell I+2aS+2S^2 .
-$$
+```
 From $S^\mathsf TJ=-JS$ and $S^3=-(\ell-a^2)S$ we obtain
-$$
+```math
 F^\mathsf TJF=\ell^2J,\qquad F\equiv I\pmod2,\qquad
 \operatorname{tr}F=4a^2-\ell\not\equiv0\pmod\ell.
-$$
+```
 
 For $d=1$ the signed permutations of a primitive vector span the whole space modulo $\ell$. Indeed, changing the sign of a nonzero coordinate and taking the difference isolates it. For $d=3$ first arrange that both $z$ and at least one of $x,y$ are nonzero modulo $\ell$. If this fails, choose a pair $(x,z)$ or $(y,z)$ with exactly one entry nonzero modulo $\ell$ and apply the all-odd transformation (2). Since $\ell\ne2,3$ both entries become nonzero, and this transformation is invertible at every odd prime. Sign changes and interchange of the first two entries now suffice to span the whole space.
 
@@ -80,16 +80,16 @@ Thus we can choose an input whose image under $F$ is not divisible in every coor
 Suppose some row has no representation satisfying the requirements. Write $u$ for the current integer vector in the actual iteration. The iterations below preserve primitivity throughout. At each step the denominator has only one prime factor, coprime to $N$. Only finitely many integer vectors have fixed norm $N$, so the actual sequence eventually enters a cycle. We need consider only vectors on the cycle.
 
 **Transformation with denominator 3 for S.** Retain the coordinate signs. Initially choose signs so that the two units modulo 3 have opposite residues and interchange the first two entries so that the root divisible by 3 is outside the second position. Then $3\mid\sum u_i$. Put $\mathbf 1=(1,1,1)^\mathsf T$ and
-$$
+```math
 w=(3I-2\mathbf 1\mathbf 1^\mathsf T)u/3 .
-$$
+```
 This reflection gives an integer vector, preserves the sum of squares and satisfies $\sum w_i=-\sum u_i$. Negate the unique coordinate of $w$ divisible by 3. If it is second, interchange the first two entries. This preserves the mark and allows the iteration to continue. Write the three updates as $u'=T_i u/3$, where $i=0,1,2$ indicates which coordinate is negated. The label $r$ records only the position vanishing modulo 3 and takes values 0 or 2. Represent the corresponding residue vectors by $(0,1,-1)$ or $(1,-1,0)$, since simultaneous negation has no effect on the goal.
 
 **Transformation with denominator 2 for $d=3$.** Always take a positive all-odd representation. Apply the all-odd transformation (2) to $(x,z)$, take absolute values and move the original $y$ to the first position. This step has the form $u'=T_i u/2$, with the four choices of $T_i u$ given in order by
-$$
+```math
 (2y,x+3z,x-z),\quad (2y,x+3z,z-x),\quad
 (2y,x-3z,x+z),\quad (2y,3z-x,x+z).
-$$
+```
 Put $r=u\bmod3$ for parameter 2 or $r=ju\bmod3$ for parameters $-1,1,0$. Each update gives $-T_i r\bmod3$. The program allows all branches giving positive output, relaxing the parity conditions.
 
 ## 4. Direction constraints with denominator 5 and the finite graph
@@ -121,17 +121,17 @@ Each success condition is an intersection of strict homogeneous linear inequalit
 ## 5. Bounding candidate deficits using the finite graph
 
 **The final graph for S has 259 vertices and 259 edges, with one successor per vertex.** Along a cycle of length $l$ successively left-multiply by the matrices to obtain $B$, and put $t=3^l$. The matrix $B/t$ is orthogonal. For each cycle the program verifies that $\operatorname{tr}(B)/t$ is nonintegral. If the matrix had finite order, its trace would be both rational and an algebraic integer, a contradiction. Its two nonreal eigenvalues therefore cannot be roots of unity. Repetition of this cycle must eventually reproduce the actual integer vector, which must consequently lie on the real eigenaxis. Take a primitive direction for the eigenvalue $\operatorname{sgn}(\det B)t$ of $B$. Its squared norm is $N$. All candidate values are
-$$
+```math
 11,\ 14,\ 59,\ 86,\ 101,\ 161,\ 266,\ 521.
-$$
+```
 None gives $h>740$.
 
 **The graph for $d=3$ admits branching.** Project $v$ in the final labels to the modulus $m$ in the table below, retain $r$ and remove duplicates. For each label $k=(v,r)$ choose an auxiliary vector $w_k$. Enumerate $1\le a\le(m-1)/2$ with $5\nmid a$, taking the entries of $av\bmod m$ in $[-(m-1)/2,(m-1)/2]$. Among all-odd candidates choose one minimizing $Q_3$ and divide out the common factor. Negative entries are allowed.
 
 For every pair of retained labels connected by some update $T_i$, verify directly that
-$$
+```math
 T_iw_k=\pm2w_{k'}.
-$$
+```
 This check does not even need the earlier restrictions on directions and digits. The last column below is computed from $N=24h+C$.
 
 | Parameter | $m$ | Labels | Edges checked | Maximum $Q_3(w_k)$ | Upper bound on $h$ |
@@ -142,25 +142,25 @@ This check does not even need the earlier restrictions on directions and digits.
 | 0 | 3125 | 446 | 560 | 17797 | 740 |
 
 Suppose an actual primitive vector $u$ on a cycle has label $k$. Follow the actual path for $n$ steps and put $R=2^{-n}T_{i_n}\cdots T_{i_1}$. Then $Ru,Rw_k$ are integer vectors. If $u,w_k$ are not collinear,
-$$
+```math
 L=\big[u,\ w_k,\ 3J^{-1}(u\times w_k)\big]
-$$
+```
 is an invertible integer matrix. From $R^\mathsf TJR=J$ and the cross product transformation law,
-$$
+```math
 R\,3J^{-1}(u\times w_k)
 =\det(R)\,3J^{-1}\big((Ru)\times(Rw_k)\big).
-$$
+```
 Thus $RL$ has integer entries. Multiplying by the adjugate of $L$ shows that $\det(L)R$ also has integer entries. But the four matrices $T_i$ all reduce modulo 2 to the same nonzero idempotent matrix
-$$
+```math
 \begin{pmatrix}0&0&0\\1&0&1\\1&0&1\end{pmatrix}.
-$$
+```
 Hence $2^n\mid\det(L)$ for every $n$, a contradiction. We must have $u=\pm w_k$, giving $N=Q_3(w_k)$ and proving the bounds in the table.
 
 Finally enumerate $0\le x\le y\le z<70$ directly as three numerators and discard zeros. For every $0\le h\le740$ the program finds all three residues attainable. Together with the preceding bounds this proves the theorem.
 
 ## 6. Verification program
 
-Use Python 3.9 or later with assertions enabled. The program denotes S by the parameter pair $d=1$ and `z=None`. For each level it prints $d$, the parameter, the modulus, the step count, the number of cones at the last step, and the numbers of edges and labels after pruning, in that order. Each group ends with the squared norms of the cycle axes or the results of the auxiliary vector checks. The final output is `ok` if all checks pass. It suffices to verify the quadratic form identities on $\{0,1\}^3$, since those eight points determine every coefficient.
+Use Python 3.9 or later with assertions enabled. The program denotes S by the parameter pair $d=1$ and `z=None`. For each level it prints $d$, the parameter, the modulus, the step count, the number of cones at the last step, and the numbers of edges and labels after pruning, in that order. Each group ends with the squared norms of the cycle axes or the results of the auxiliary vector checks. The final output is `ok` if all checks pass. It suffices to verify the quadratic form identities on $`\{0,1\}^3`$, since those eight points determine every coefficient.
 
 ~~~python
 from itertools import product, combinations_with_replacement

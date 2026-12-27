@@ -6,7 +6,7 @@ Let $N$ count the exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, and l
 
 ## Why does the optimizer with the fewest exceptions use numerator 85?
 
-We have $g(3\,924\,523)=1982\sqrt2$. The table gives the numerators of the three optimizers, each to be divided by $\sqrt2$. The numerator sum is 3,964 in each row.
+We have $`g(3\,924\,523)=1982\sqrt2`$. The table gives the numerators of the three optimizers, each to be divided by $\sqrt2$. The numerator sum is 3,964 in each row.
 
 | Multiplicity of numerator 2 | Other numerators | Exceptions | Largest numerator |
 |---:|---|---:|---:|
@@ -16,15 +16,15 @@ We have $g(3\,924\,523)=1982\sqrt2$. The table gives the numerators of the three
 
 Of the three, the optimizer minimizing the largest coordinate has 86 exceptions, while the one with the fewest exceptions includes numerator 85. Moving from the first row to the second reduces the largest numerator from 85 to 7 and adds 64 exceptions.
 
-**How can we check $\Phi$ quickly?** Start with 1,982 copies of numerator 2, giving $\Phi=1982\times1981=3\,926\,342$. Replace some of the 2s by $2q$ odd numerators $2a_i+1$, preserving the numerator sum. By the [deficit formula](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md), $\Phi$ decreases by $q(q-1)+\sum_i a_i^2$. The three deficits are, respectively,
-$$
+**How can we check $\Phi$ quickly?** Start with 1,982 copies of numerator 2, giving $`\Phi=1982\times1981=3\,926\,342`$. Replace some of the 2s by $2q$ odd numerators $2a_i+1$, preserving the numerator sum. By the [deficit formula](../02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md), $\Phi$ decreases by $q(q-1)+\sum_i a_i^2$. The three deficits are, respectively,
+```math
 \begin{aligned}
- 7\times6+13\times1^2+42^2&=1819,\\
- 39\times38+73\times2^2+5\times3^2&=1819,\\
+ 7\times6+13\times1^2+42^2&=1819,\\[0pt]
+ 39\times38+73\times2^2+5\times3^2&=1819,\\[0pt]
  43\times42+13\times1^2&=1819.
 \end{aligned}
-$$
-Thus all three optimizers satisfy $\Phi=3\,926\,342-1\,819=3\,924\,523$.
+```
+Thus all three optimizers satisfy $`\Phi=3\,926\,342-1\,819=3\,924\,523`$.
 
 Numerator 85 has a second significance. For any target with $g(M)=p/\sqrt2$, if $K_3\ge3$, we can choose three optimizers meeting the restriction with every numerator at most 85. **The uniform bound 85 is sharp.** If we need only two optimizers when $K_3\ge2$, the sharp constant is 33. See [why a third optimizer may require numerator 85](../proofs/06-restricted-counts/root-2-unique-restricted-optimizer.md).
 
@@ -80,7 +80,7 @@ Each row occurs infinitely often. The table counts only targets with $K_3=3$. Su
 | 207,751,421 | [135,497](../../reader.html#score/135497) | 790,879 | $(2,0,295)$ | 6 |
 | 716,366,896 | [157,669](../../reader.html#score/157669) | 790,603 | $(2,0,337)$ | 2 |
 | 31,332,589,027 | [345,845](../../reader.html#score/345845) | 789,713 | $(2,0,487)$ | **30** |
-| 4,682,363,350,856,850,773 | [3,924,523](../../reader.html#score/3924523) | 782,744 | $(2,0,1\,819)$ | 14 |
+| 4,682,363,350,856,850,773 | [3,924,523](../../reader.html#score/3924523) | 782,744 | $`(2,0,1\,819)`$ | 14 |
 
 Among $M\le10^{12}$ there are **19,079,465 occurrences** of $K_3=3$. Of these, 782,744 attain the maximum in the last row.
 
@@ -94,7 +94,7 @@ Among $M\le10^{12}$ there are **19,079,465 occurrences** of $K_3=3$. Of these, 7
 
 **Why is 30 the sharp bound?** For the 22 odd deficits with $d=2,j=0$, try each possible $q$ in the [equation for the square root of 2](../proofs/06-restricted-counts/root-2-unique-restricted-optimizer.md). Delete all copies of numerator 2 and take the smallest remaining number of entries among the three optimizers. This gives the tabulated bound on $R_3$. If another numerator occurs more often, deleting it instead only reduces the number of exceptions. In the first example with $h=487$, numerator 2 is a mode in all three optimizers. Since later examples add only more 2s, this upper bound is attained.
 
-For the other five triples, use the [construction with numerators 1 and $d+1$](../04-structure/minimum-number-of-distinct-values.md). In the order $(d,j,h)=(2,1,3),(3,1,1),(3,2,1),(5,3,1),(6,0,1)$, deleting all copies of $d$ leaves $3,4,2,3,6$ entries, respectively. The first three triples share the row with total 3, so the bound in that row is 4.
+For the other five triples, use the [construction with numerators 1 and d+1](../04-structure/minimum-number-of-distinct-values.md). In the order $(d,j,h)=(2,1,3),(3,1,1),(3,2,1),(5,3,1),(6,0,1)$, deleting all copies of $d$ leaves $3,4,2,3,6$ entries, respectively. The first three triples share the row with total 3, so the bound in that row is 4.
 
 The following calculation reproduces the bounds for the 22 odd deficits. Write the larger odd numerator as $2a+1$ and the smaller as $2b+1$, with respective multiplicities $u,2q-u$. Since $h$ is odd, $a,b$ have opposite parities. For fixed $q,a,b$, the value of $u$ is uniquely determined by $h-q(q-1)-2qb^2=(a^2-b^2)u$.
 

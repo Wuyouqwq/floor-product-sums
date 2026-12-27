@@ -4,12 +4,12 @@ The [four-entry construction](../07-three-and-four-term-constructions/root-6-res
 
 Suppose the minimum sum is $p/\sqrt6$ and $p$ has residue 2 or 4 modulo 6. Divide each numerator below by $\sqrt6$ and append copies of $\sqrt6$ according to the [remainder theorem](../../02-counts-and-inverse-questions/recurring-counts.md). The resulting exact optimizer has at most four distinct positive values and at most eight exceptions.
 
-**Theorem.** Let $j=2$ or $4$, with $h\ge0$ and $h\bmod8\in\{0,4,6\}$. There are at most eight positive integer numerators $b_i$ taking at most three distinct values and satisfying
-$$
+**Theorem.** Let $j=2$ or $4$, with $h\ge0$ and $`h\bmod8\in\{0,4,6\}`$. There are at most eight positive integer numerators $b_i$ taking at most three distinct values and satisfying
+```math
 W=\sum_i b_i\equiv j\pmod6,\qquad
-H_6(W)-\sum_{i<l}\lfloor b_i b_l/6\rfloor=h,
+H_6(W)-\sum_{i \lt l}\lfloor b_i b_l/6\rfloor=h,
 \qquad H_6(6n+j)=6\binom n2+nj .
-$$
+```
 We need only check the cases where $h$ has residue 0, 4 or 6 modulo 8. Section 1 of [Positive numerator constructions on the lattice with denominator √6](root-6-positive-numerators.md) treats every odd deficit and Section 6 treats $h\equiv2\pmod8$. Together the two articles cover all $h\ge0$.
 
 ## 1. Four starting points for three-square representations
@@ -23,13 +23,13 @@ Let $R=1$ correspond to $j=2$ and $R=-1$ to $j=4$. Choose $N$ from the table and
 | $h\bmod5=1,3$ | $6h-7$ | 211 | $-14$ | B | 124, 255, 522 |
 | $h\bmod5=4,\ h\bmod8=6$ | $3h-31$ | 422 | $-124$ | B | 144, 524 |
 
-Every row satisfies $N>0$, $N\bmod3=2$ and $N\bmod5\in\{1,4\}$. The possibilities for $N\bmod8$ in the four rows are, respectively, one of $2,6$, one of $2,6$, one of $1,5$ and $3$. Thus Legendre's three-square theorem applies. The smallest $h$ in the fourth row is 14.
+Every row satisfies $N>0$, $N\bmod3=2$ and $`N\bmod5\in\{1,4\}`$. The possibilities for $N\bmod8$ in the four rows are, respectively, one of $2,6$, one of $2,6$, one of $1,5$ and $3$. Thus Legendre's three-square theorem applies. The smallest $h$ in the fourth row is 14.
 
 Order the three nonnegative roots as $(a,b,d)$, take offsets $v=(a,b+d,b-d)$ and use $m_i$ copies of $3+|v_i|$ as numerators. Then $\sum m_i v_i^2=2N$ or $4N$, in either case equal to $12h+c$. We need only check the residues in each row. Indeed, writing $r_i=b_i\bmod6$, the original equation is equivalent to
-$$
+```math
 \sum r_i\equiv j\pmod6,\qquad
-c=9\sum m_i-j(6-j)-2\sum_{i<l}(r_ir_l\bmod6).
-$$
+c=9\sum m_i-j(6-j)-2\sum_{i \lt l}(r_ir_l\bmod6).
+```
 
 Below write $x,y$ for the absolute values of the two roots prime to 3 and $z$ for the remaining absolute value. Put $U=\max(x,y)$. Residues of unit coordinates always refer to modulus 3.
 
@@ -48,40 +48,40 @@ Suppose every representation fails the test in the chosen row. Consider any **si
 - In B avoid $X,Y>0$ together with $\max(X,Y)>|Z|$. If $X$ corresponds to the marked root, also avoid $X<0,\ |Z|>|Y|$. Use the analogous condition when $Y$ is marked.
 
 **First family of transformations.** Take $p=25$ for A and $p=125$ for B. Scale $u\bmod p$ to make its first invertible coordinate 1 and denote the resulting projective vector by $e$. Its sum of squares is 1 or 4 modulo 5. For an integer matrix $B$ listed by the program, if
-$$
+```math
 B^{\mathsf T}B=p^2 I,\qquad Be\equiv0\pmod p ,
-$$
+```
 then $Bu/p$ is a new integral representation. The label becomes $pBr\bmod3$. The matrix is a permutation matrix modulo 2, so transfer the mark by this permutation. The arbitrary mark in the fourth row can also be transferred this way. The new representation must avoid the same open regions. The code composes two or three operations, each either multiplying all coordinates by 5 or replacing two chosen coordinates by $(4a+3sb,3a-4sb)$ and multiplying the remaining one by 5, with $s=\pm1$. Matrix rows may be negated and reordered. There is no need to enumerate every possible isometry.
 
-**Second family of transformations.** Take $v\in\{1,-1\}^3$ with first coordinate 1 and $v\cdot r\equiv0\pmod3$. There are exactly two choices. Set
-$$
+**Second family of transformations.** Take $`v\in\{1,-1\}^3`$ with first coordinate 1 and $v\cdot r\equiv0\pmod3$. There are exactly two choices. Set
+```math
 M_v=3I-2vv^{\mathsf T},\quad
 u'=M_vu/3,\quad e'\sim M_v e\pmod p,\quad r'\equiv r+\lambda v\pmod3.
-$$
+```
 Here $\sim$ denotes agreement up to a unit multiple. The vector $u'$ is again an integral representation, with all coordinate parities unchanged. The parameter $\lambda$ lies in $0,1,-1$. Try all three during verification. The reflection is its own inverse and its direction is still available afterwards. Thus from any representation we can walk in both directions, always choosing a direction different from the previous one, to obtain a doubly infinite sequence.
 
 **Finite check.** Take $d=3$ for A and $d=8$ for B. Permute coordinates and change signs to put $r=(1,1,0)$ at the center. By symmetry of the first two coordinates the mark need only be in the first or third position. Walk $d$ steps on either side, checking the first family of transformations at each step including the center. Retain segments not yet excluded, recording the central $e$ and the $2d$ directions from left to right. Then allow reversal and all signed permutations taking the mark to the third coordinate, still normalizing directions to have first coordinate 1. This includes every segment of any actual doubly infinite sequence in a fixed frame with the third coordinate always marked.
 
 Work backward from the center to obtain the projective vector $g$ at the start of the segment. Each segment gives a directed edge
-$$
+```math
 (g,v_1,\ldots,v_{2d-1})\longrightarrow
 (g',v_2,\ldots,v_{2d}),\qquad g'\sim M_{v_1}g\pmod p .
-$$
+```
 Repeatedly delete edges whose initial vertex has no incoming edge or whose terminal vertex has no outgoing edge. Edges of an actual doubly infinite sequence survive. The integer program at the end checks that each vertex of the final graph has exactly one incoming and one outgoing edge. Thus every actual sequence of directions is periodic.
 
 ## 3. Cycles allow only finitely many primitive norms
 
 Let the directions of a cycle be $v_1,\ldots,v_L$ and put $F=M_{v_L}\cdots M_{v_1}$. Consecutive directions differ even across the end of the cycle, so their dot products are $\pm1$. Hence
-$$
+```math
 \operatorname{tr} F\equiv(v_1\cdot v_2)\cdots(v_L\cdot v_1)\ne0\pmod3.
-$$
+```
 The orthogonal matrix $O=F/3^L$ has nonintegral rational trace and therefore infinite order. Otherwise its trace would be a sum of roots of unity and hence a rational algebraic integer. Thus $O$ has a real eigenvalue $(-1)^L$ and its other two eigenvalues are not roots of unity. Iterating the cycle produces only finitely many integer vectors of the same norm, so the starting vector must lie on the line $\ker(F-(-3)^L I)$.
 
 **Primitivity lemma.** Suppose $N>0$ is a sum of three integer squares and $4\nmid N$. We can choose another representation whose three roots have greatest common divisor 1. The method for removing a common factor works for every odd prime, including $q=3$.
 
 **Proof.** If the roots share a prime factor $q$ then $4\nmid N$ forces $q$ to be odd. Write $u=q^a w$ with $w$ nonzero modulo $q$. Choose an integer vector $v$ with $v\cdot w\not\equiv0\pmod q$ and $q^2\mid v\cdot v$. Indeed, modulo $q$ the equation $b^2+c^2=-1$ has a solution since the two square-residue sets each contain $(q+1)/2$ elements. Signed permutations of $(b,c,1)$ span the whole space modulo $q$. Choose one that is not perpendicular to $w$, then adjust a nonzero coordinate by a suitable multiple of $q$ to lift the norm congruence to modulus $q^2$.
 
-Let $K=\{x\in\mathbb Z^3:q\mid x\cdot v\}$ and $L'=K+\mathbb Z(v/q)$. By $q^2\mid v\cdot v$ and the definition of $K$, every two vectors of $L'$ have integral inner product. The index of $K$ in both $\mathbb Z^3$ and $L'$ is $q$, so $L'$ has Gram determinant 1.
+Let $`K=\{x\in\mathbb Z^3:q\mid x\cdot v\}`$ and $L'=K+\mathbb Z(v/q)$. By $q^2\mid v\cdot v$ and the definition of $K$, every two vectors of $L'$ have integral inner product. The index of $K$ in both $\mathbb Z^3$ and $L'$ is $q$, so $L'$ has Gram determinant 1.
 
 We show that $L'$ is isometric to the standard lattice. A planar lattice of Gram determinant $D$ has shortest squared norm at most $2\sqrt{D/3}$. Complete a shortest vector to a basis and reduce the projection of the second basis vector onto it to at most half its length. Let the shortest squared norm of $L'$ be $m$. Projection perpendicular to a shortest vector gives a planar lattice of Gram determinant $1/m$. Apply the planar bound, lift the vector back and reduce the component along the shortest vector to at most half its length. This gives $m\le2/\sqrt{3m}+m/4$, so the positive integer $m$ must be 1. After splitting off this unit vector, the planar orthogonal complement of determinant 1 also contains a unit vector, proving the claim.
 
@@ -90,12 +90,12 @@ Since $L'\cap\mathbb Z^3=K$, we have $qw\in L'$ but $w\notin L'$. Map $qw$ isome
 **Application to the cycles.** The second family of reflections also preserves primitivity, since the only denominator is 3 and here $3\nmid N$. We can therefore follow the cycle to the starting point selected by the program, and $N$ must equal the squared norm of a primitive integer vector on that line.
 
 **Verification results.** The candidate segment counts for the two mark positions and the final edge count are $55,94,280$ for A and $224,264,1640$ for B. The respective unions of primitive axis norms are
-$$
+```math
 \begin{aligned}
-A:\ &11,14,26,29,41,86,554,\\
+A:\ &11,14,26,29,41,86,554,\\[0pt]
 B:\ &11,14,26,29,41,74,86,89,146,149,254,386,389,449,1346,9341,28694 .
 \end{aligned}
-$$
+```
 Substituting into the conditions and formulas of the four rows in Section 1 leaves only the following values of $h$ to check. The table already gives numerators, so direct substitution in the original equation suffices. This proves the theorem.
 
 | $h$ | $j=2$ | $j=4$ |

@@ -2,10 +2,10 @@
 
 Take any finite collection of positive real numbers $t_i=b_i+f_i$, where $b_i=\lfloor t_i\rfloor$, $B=\sum b_i$ and $E=\sum f_i$. Write
 
-$$
+```math
 H_3(3n+j)=3\binom n2+nj\quad(0\le j<3),\qquad
-\Delta=\sum_{i<k}\left\lfloor\frac{t_i t_k}3\right\rfloor-H_3(B).
-$$
+\Delta=\sum_{i \lt k}\left\lfloor\frac{t_i t_k}3\right\rfloor-H_3(B).
+```
 
 The original vector has coordinates $t_i/\sqrt3$. After appending $n$ copies of $\sqrt3$, the sum of the floored pairwise products is $H_3(3n+B)+\Delta$ and the coordinate sum is $(3n+B+E)/\sqrt3$. Thus the offset $E$ contributes $E/\sqrt3$ to the coordinate sum.
 
@@ -23,11 +23,11 @@ The original vector has coordinates $t_i/\sqrt3$. After appending $n$ copies of 
 
 To obtain $\Delta=1$, take one $3/2$ and one, two or three copies of $2$, corresponding to $B=3,5,7$, respectively. Then append any number of copies of $3$. To obtain $\Delta=2$, take
 
-$$
+```math
 (t_1,t_2,t_3,t_4)=(2,3,3,6)/\sqrt2,\qquad B=9,\qquad E=7\sqrt2-9.
-$$
+```
 
-This gives objective $11=H_3(9)+2$. Appending arbitrary copies of $3$ covers every feasible $B$ in this column. **For fixed $B$ this is the unique vector attaining the minimum offset under $\Delta\ge2$, up to permutation and zero padding.** For instance, appending 111 copies of $\sqrt3$ to the original vector gives $B=9+3\cdot111=342$, coordinate sum $111\sqrt3+14/\sqrt6$ and objective $H_3(342)+2=19\,325$. Here both $B$ and the unit of comparison are fixed. For comparisons of minimum sums across different units see the [global proof](52-families-and-endpoint-optimizers.md). For other equality cases with $\Delta=1$ see [All optimizers at plateau right endpoints](classification-at-right-endpoints.md).
+This gives objective $11=H_3(9)+2$. Appending arbitrary copies of $3$ covers every feasible $B$ in this column. **For fixed $B$ this is the unique vector attaining the minimum offset under $\Delta\ge2$, up to permutation and zero padding.** For instance, appending 111 copies of $\sqrt3$ to the original vector gives $B=9+3\cdot111=342$, coordinate sum $111\sqrt3+14/\sqrt6$ and objective $`H_3(342)+2=19\,325`$. Here both $B$ and the unit of comparison are fixed. For comparisons of minimum sums across different units see the [global proof](52-families-and-endpoint-optimizers.md). For other equality cases with $\Delta=1$ see [All optimizers at plateau right endpoints](classification-at-right-endpoints.md).
 
 First handle two small exceptions. Merging two entries with product less than $3$ cannot decrease the objective. Since $E<1$, merging preserves $B,E$. If at least two entries remain after merging, every pairwise product is at least $3$, so the sum of $m$ entries is at least $m\sqrt3$. For $B\le2$ the objective can only be zero. For $B=4$ at most two entries remain. To reach $H_3(4)+1=2$ their sum must be at least $2\sqrt6$, with equality when both equal $\sqrt6$.
 
@@ -35,48 +35,48 @@ First handle two small exceptions. Merging two entries with product less than $3
 
 Let $j=B\bmod3$ and write
 
-$$
+```math
 c_{ik}=3\lfloor t_it_k/3\rfloor-b_i b_k,\qquad
-S=\sum_i b_i(3-b_i)+2\sum_{i<k}c_{ik}=6\Delta+j(3-j).
-$$
+S=\sum_i b_i(3-b_i)+2\sum_{i \lt k}c_{ik}=6\Delta+j(3-j).
+```
 
 Since $\Delta,h$ are integers and $j(3-j)$ can be only 0 or 2, we have $\Delta\ge h$ if and only if $S\ge6h$. Using $S$ as our criterion lets us delete entries later without preserving the residue. First merge until every pairwise product is at least $3$.
 
 Let $A$ consist of the entries with $b_i\le4$ and $L$ of the remaining entries. Denote by $S_A$ the value of $S$ computed within $A$ alone. Put $Y=\sum_A f_i$, $X=\sum_L f_i$, $C=\sum_{i\in A,\ b_i\ne3}b_i$ and $z=\sum_{b_i=3}f_i$. The following bound treats all entries with $b_i\ge5$ together.
 
-$$
+```math
 S\le S_A+2CX+\sum_{i\in L}
 \left[b_i(3-b_i)+2(b_i+f_i)\frac{E-f_i}{1-f_i}\right]. \tag{1}
-$$
+```
 
 For ordinary edges use $c_{ik}\le b_i f_k+b_k f_i+f_i f_k$. If $i\in L,b_k=3$, then $c_{ik}/3=\lfloor f_i+(b_i+f_i)f_k/3\rfloor$, so $c_{ik}\le (b_i+f_i)f_k/(1-f_i)$. Indeed, $\lfloor f+u\rfloor=m\ge1$ implies $u\ge m-f\ge m(1-f)$. Sum over all edges incident to $L$. For ordinary edges the terms from the $A$ side contribute $CX$. The terms from each $i\in L$ contribute at most
 
-$$
+```math
 (b_i+f_i)\left(E-f_i-z+\frac{z}{1-f_i}\right)
 \le (b_i+f_i)\frac{E-f_i}{1-f_i}.
-$$
+```
 
 This counts $f_i f_k$ twice within $L$, which is harmless for an upper bound. This proves (1).
 
 The expression in brackets equals
-$$
+```math
 b(3+2E-b)+2f\left(1-\frac{(b+1)(1-E)}{1-f}\right).
-$$
+```
 When $b\ge5$, we have $(b+1)(1-E)>1/4$. By $(1-2f)^2\ge0$ the second term is at most $1/2$. The bracketed expression is strictly less than $b(4.9-b)+1/2$. Thus the expression is negative for $b\ge5$ and less than $-6$ for $b\ge6$. If also $E<1/2$, it is strictly less than $b(4-b)$ and hence less than $-12$ for $b\ge6$.
 
 The first finite check in the next section gives
-$$
+```math
 S_A+2C(19/20-Y)<18.
-$$
+```
 Since $X<19/20-Y$, any entry with $b_i\ge6$ makes the sum of the bracketed terms in (1) less than $-6$, giving $S<12$. If also $E<1/2$, this sum is less than $-12$, giving $S<6$. Thus we need consider only $b_i\le5$ for every candidate with $\Delta\ge2$ and every candidate with $\Delta\ge1$ and $E<1/2$.
 
 ## Three finite checks
 
 For a positive vector with all pairwise products at least $3$, assume $b_i\le m$ and $E<a/20$. In this section $C$ is the sum of the integer parts over the whole vector, excluding entries with $b_i=3$. The quantity to check is
 
-$$
+```math
 F=S+2rC(a/20-E).
-$$
+```
 
 | $(m,a,r,h)$ | Result | Prefixes | Initial boxes | Boxes examined | Left for hand calculation |
 |---|---|---:|---:|---:|---:|
@@ -93,7 +93,7 @@ The first row uses $r=1$ to allow for the cross terms with large entries in (1).
 
 **How are the continuous regions covered?** First enumerate a prefix with $p_i=\lfloor10f_i\rfloor\ge1$, sorted by decreasing $(p_i,b_i)$ and satisfying $\sum p_i<10a/20$. The remaining entries form a tail with $f_i<1/10$. No tail entry can have $b=0$, since its product with every other entry would be less than $3$, and a single entry cannot reach the required lower bound. For a pair in the tail, $c=0$ if either entry has $b=3$ and $c\le-1$ otherwise, as direct substitution of $b=1,2,3,4,5$ shows.
 
-Given the prefix, consider a tail entry with integer part $b$. Let $q_b$ bound the sum of its own term, twice its edge contributions against the prefix and $2r b\, (a/20-E)$, taking the last term to be zero when $b=3$. For the products use the open upper endpoints of the intervals. For $E$ use the lower bound on the sum of the fractional parts in the prefix. If the tail has $k$ entries outside class $3$, each of them must satisfy $q_b>2(k-1)$, since otherwise deleting it would not decrease $F$. More precisely, the value of $F$ before deleting entry $i$ minus its value afterward also includes $-2r(C-\mathrm{cost}_i)f_i\le0$. Here $\mathrm{cost}_i$ is zero for $b_i=3$ and $b_i$ otherwise, and $C$ is the sum of these costs. Dropping this nonpositive term still gives an upper bound. This bounds both $k$ and the possible entries. The code multiplies both $q_b$ and $F$ by $D$ to work with integers.
+Given the prefix, consider a tail entry with integer part $b$. Let $q_b$ bound the sum of its own term, twice its edge contributions against the prefix and $`2r b\, (a/20-E)`$, taking the last term to be zero when $b=3$. For the products use the open upper endpoints of the intervals. For $E$ use the lower bound on the sum of the fractional parts in the prefix. If the tail has $k$ entries outside class $3$, each of them must satisfy $q_b>2(k-1)$, since otherwise deleting it would not decrease $F$. More precisely, the value of $F$ before deleting entry $i$ minus its value afterward also includes $`-2r(C-\mathrm{cost}_i)f_i\le0`$. Here $\mathrm{cost}_i$ is zero for $b_i=3$ and $b_i$ otherwise, and $C$ is the sum of these costs. Dropping this nonpositive term still gives an upper bound. This bounds both $k$ and the possible entries. The code multiplies both $q_b$ and $F$ by $D$ to work with integers.
 
 **How is each box verified?** For a pair of coordinates write $l\le Dt_i<u,\ v\le Dt_k<w$. Subtract all lower endpoints of the fractional parts from the upper bound on their sum, leaving $\text{left}$ in units also scaled by $D$. The two scaled numbers sum to strictly less than $L=\min(l+v+\text{left},u+w)$. On the closure take their sum to be $L$ and the first number as close as possible to $L/2$. Let $x$ be twice that number. Then the floored product on this edge is at most $\lfloor(x(2L-x)-1)/(12D^2)\rfloor$. Subtracting 1 uses the strict upper bound on the sum and integer arithmetic. If the bounds still do not rule out the box, choose an edge whose floor is undetermined and bisect the wider of the two endpoint intervals. An assertion stops the program if the precision is insufficient or an unexplained table remains.
 
@@ -101,10 +101,10 @@ Given the prefix, consider a tail entry with integer part $b$. Let $q_b$ bound t
 
 Suppose $S\ge12$ after merging. Repeatedly delete entries whose removal does not decrease $S$. By the third check the only remaining pattern is $(1,2,2,4)$. Among these four entries the pair in class $2$ cannot contribute 2. Otherwise its fractional parts would sum to at least $2\sqrt6-4$, leaving the entry of class $1$ with fractional part less than $0.052$. Its product with the smaller entry of class $2$ would be less than $1.052\cdot2.475<3$.
 
-The other three edge types, $1$–$2$, $1$–$4$ and $2$–$4$, have upper bounds $1,2,3$ on their floored products, respectively. Thus the objective is at most $2+2+6+1=11$, giving $S\le12$. To reach $12$ all these bounds must hold with equality. Put $q=(2,3,3,6)$. Except for the edge joining the two entries in class $2$, every pair now satisfies $t_i t_k\ge q_iq_k/2$. Give edges $12,13,14,24,34$ the respective weights $1,1,2,5,5$, so that each vertex has weighted degree $2q_i$. Multiply the inequalities
-$$
+The other three edge types, $1$–$`2`$, $1$–$`4`$ and $2$–$`4`$, have upper bounds $1,2,3$ on their floored products, respectively. Thus the objective is at most $2+2+6+1=11$, giving $S\le12$. To reach $12$ all these bounds must hold with equality. Put $q=(2,3,3,6)$. Except for the edge joining the two entries in class $2$, every pair now satisfies $t_i t_k\ge q_iq_k/2$. Give edges $12,13,14,24,34$ the respective weights $1,1,2,5,5$, so that each vertex has weighted degree $2q_i$. Multiply the inequalities
+```math
 \frac{t_i}{2q_i}+\frac{t_k}{2q_k}\ge\frac1{\sqrt2}
-$$
+```
 by these weights and sum to get $\sum t_i\ge7\sqrt2$. Equality forces $t=q/\sqrt2$.
 
 The original vector therefore also has $S\le12$. If $\Delta\ge2$, we must have $S=12$ and $3\mid B$. Before and after every deletion we still have $S=12$, so the deleted integer parts are all multiples of $3$. None can be $0$, since its product with the first retained entry would be less than $3$. Thus all are $3$, and $B\ge9$ and $E\ge7\sqrt2-9$ follow. At the minimum offset every deleted entry must have fractional part zero.

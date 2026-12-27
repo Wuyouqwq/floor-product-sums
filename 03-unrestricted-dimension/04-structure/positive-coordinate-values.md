@@ -22,13 +22,13 @@ With four equal entries, all six products are $1.5$ and round down to 1. Change 
 
 With four entries, each pair contributes at least 1. If a pair contributes at least 3, then $T\ge2\sqrt3+2$. If two disjoint pairs each contribute at least 2, then $T\ge4\sqrt2$. Both lower bounds exceed $2\sqrt6$. Thus two pairs contributing at least 2 must share an entry, say $ab,ac\ge2$. Denote the fourth entry by $d$. Then $db,dc\ge1$, so
 
-$$
+```math
 6\le(a+d)(b+c)\le T^2/4\le6 .
-$$
+```
 
 Equality throughout gives $ab=ac=2$, $db=dc=1$ and $a+d=b+c$, hence the unique solution in the last row. We must also rule out more positive entries before merging. Every entry is less than 2, so splitting it into two positive entries gives a product less than 1. Splitting numerator 2 or 3 breaks at least one product equal to 1 into two numbers less than 1. When splitting 4, the only way to preserve the contribution of 2 from its pairing with 3 is to split it as $2+2$. This reduces the contribution from its pairing with the original 2 from 1 to 0. Thus every split decreases $\Phi$.
 
-## Local replacements from $M=31,38$ to $M=200\,762$
+## Local replacements from $M=31,38$ to $`M=200\,762`$
 
 In each row below, divide all numerators by $\sqrt d$. Every retained entry is $\sqrt d$. The entry with numerator $p$ contributes exactly $p$ when paired with any retained entry. Hence a replacement preserving the sum of the numerators requires only a comparison of internal contributions.
 
@@ -37,7 +37,7 @@ In each row below, divide all numerators by $\sqrt d$. Every retained entry is $
 | 3 | $(3,3)$ | $(2,2,2)$ | $3\to3$ | Retain 2 entries at $M=18$. Both vectors are optimal |
 | 5 | $(5)$ | $(3,2)$ | $0\to1$ | Retain 3, 11 or 15 entries for $M=31,331,601$, respectively |
 | 6 | $(6,6)$ | $(4,3,3,2)$ | $6\to8$ | Retain 0 or 2 entries for $M=8,38$, respectively |
-| 7 | $(7,7)$ | $(4,4,4,2)$ or $(5,3,3,3)$ | $7\to9$ | Retain 238 entries for $M=200\,762$ |
+| 7 | $(7,7)$ | $(4,4,4,2)$ or $(5,3,3,3)$ | $7\to9$ | Retain 238 entries for $`M=200\,762`$ |
 
 **At $M=31$ two optimizers have different largest coordinates.** Splitting one of the four copies of $\sqrt5$ as in the table increases $\Phi$ from 30 to 31. The seven-entry vector $(8,8,5,5,5,5,4)/\sqrt{20}$ also satisfies $T=4\sqrt5$ and $\Phi=31$. The largest coordinate of the first vector exceeds 2, whereas every entry of the second is less than 2. In either vector, splitting any entry further decreases $\Phi$. [Why are these the only two optimizers?](../01-minimum-sum/targets-31-to-36.md)
 
@@ -59,9 +59,9 @@ The same phenomenon occurs in the construction for $M=31$. Splitting one of four
 
 More generally, for the replacements with $d=5,6,7$ in the table, a single replacement increases $\Phi$ by $b=1,2,2$, respectively. When two groups undergo the same replacement, their mutual contributions change from $5,24,28$ to $3,20,24$, respectively. Thus whenever the original vector contains enough copies of $\sqrt d$, the net increase after replacing $h$ groups is exactly the following change in $\Phi$.
 
-$$
+```math
 bh-2b\binom h2=bh(2-h).
-$$
+```
 
 For $h\ge3$ the net increase is negative. The [formula for the lattice maximum](../01-minimum-sum/fixed-lattices.md) further shows that among all vectors of the same sum on the corresponding lattice, $\Phi$ never exceeds its value after a single replacement.
 
@@ -89,7 +89,7 @@ We have $g(381)=15\sqrt2+17/\sqrt5$, whose square $2539/5+102\sqrt{10}$ is irrat
 
 **Only two combinations of mixed radicals can occur in an optimizer.** They are $\sqrt2,\sqrt5$ and $\sqrt3,\sqrt6$. Each positive entry is a positive rational multiple of the square root of a squarefree positive integer. Distinct such square roots are linearly independent over the rationals, so all optimizers with the same minimum sum must use the same square classes. [Why every entry has this form](../../00-problem-and-methods.md) · [Complete list of nine mixed-radical forms](../01-minimum-sum/minimum-sum-formula.md)
 
-When $g(M)$ involves mixed radicals, the optimizer subject to $\Phi\ge M$ is always unique, and $\Phi$ exceeds $M$ by at most 1. The second combination first occurs at $M=19\,325$. Its unique optimizer consists of 111 copies of $\sqrt3$ together with $(2,3,3,6)/\sqrt6$. The earlier table omitted this entire family.
+When $g(M)$ involves mixed radicals, the optimizer subject to $\Phi\ge M$ is always unique, and $\Phi$ exceeds $M$ by at most 1. The second combination first occurs at $`M=19\,325`$. Its unique optimizer consists of 111 copies of $\sqrt3$ together with $(2,3,3,6)/\sqrt6$. The earlier table omitted this entire family.
 
 ## Sharp bounds on the largest coordinate, the number of distinct positive values and the number of exceptions
 
@@ -105,14 +105,14 @@ All three bounds also hold for optimizers subject to $\Phi\ge M$. Indeed, when $
 
 At $M=655$ an earlier search found a vector with eight exceptions, but its sum was $505/\sqrt{180}>37$, whereas $g(655)=37$. Eleven copies of 2 and fifteen of 1 give $T=37$ and $\Phi=655$. To prove that eight exceptions can be necessary, we must rule out every exact optimizer with fewer exceptions.
 
-### At least eight exceptions are necessary at $M=1\,984\,658\,083$
+### At least eight exceptions are necessary at $`M=1\,984\,658\,083`$
 
 [Looking up this target](../../reader.html#score/1984658083) gives $g(M)=771637/\sqrt{150}$. There are exactly two exact optimizers, with the following numerators.
 
-$$
+```math
 (30^{[25715]},25^{[7]},12),\qquad
 (30^{[25715]},25^{[7]},6,6).
-$$
+```
 
 Both vectors can be checked directly to satisfy $\Phi=M$. By the [unified formula](../01-minimum-sum/minimum-sum-formula.md), under the constraint $T<g(M)$ the maxima of $\Phi$ for the six candidate classes are 1,984,657,505, 1,984,657,951, 1,984,656,377, 1,984,647,002, 1,984,658,082 and 1,984,646,860, respectively. By the [table of equality cases at plateau right endpoints](../proofs/01-minimum-sum-and-all-optimizers/classification-at-right-endpoints.md), the numerator 12 can be split into two equal parts of 6, and this exhausts the possibilities. The two optimizers have 8 and 9 exceptions, so the minimum is 8. This bound guarantees the existence of an optimizer satisfying it. In the interior of a plateau other optimizers may have more exceptions.
 
@@ -134,19 +134,19 @@ For the positive-offset families, the [unified formula](../01-minimum-sum/minimu
 
 Take $r$ copies of $\sqrt d$ and append $j/\sqrt d$, where $d$ is a positive integer and $0\le j<d$ is an integer. Set $q=dr+j$. The sum $t=T(x)$ and the sum of the floored pairwise products $\Phi(x)=H_d(q)$ for this family are given by
 
-$$
+```math
 t=q/\sqrt d,\qquad H_d(q)=d\binom r2+rj
 =\frac{t^2}2-\frac{t\sqrt d}2+\frac{j(d-j)}{2d}.
-$$
+```
 
 **Within this family alone**, to maximize $\Phi$ given an upper bound on $T$, it suffices to consider $d=1,2,3,5,6,7$. The family excludes the four-entry optimizer at $M=8$ above.
 
 If $r\ge2$ and $d\ge10$, then $t\ge2\sqrt d$ and $7d/8-3\sqrt d+1>0$. Hence
 
-$$
+```math
 H_d(q)\le\frac{t^2}2-\frac{t\sqrt d}2+\frac d8
 <\frac{(t-1)(t-2)}2\le\binom{\lfloor t\rfloor}2 .
-$$
+```
 
 Thus taking $\lfloor t\rfloor$ ones strictly increases $\Phi$. If $r=1,j>0$, then $\Phi=j$. Replacing the vector by two copies of $\sqrt j$ preserves $\Phi$ without increasing the sum, reducing to the case $r=2$. The cases $r=0$ and $r=1,j=0$ give $\Phi=0$ and can be handled separately.
 
