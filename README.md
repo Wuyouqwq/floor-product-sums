@@ -131,6 +131,8 @@ Now the distinction between the two counts matters. Let $N(M)$ count exact optim
 
 Change the question slightly. Keep the minimum sum fixed but count only exact optimizers with at most three distinct positive values. At [M = 2,038](reader.html#score/2038), exactly 54 of the 361 qualify. With at most two distinct positive values, the [first occurrence of 54](03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md) is at $`M=1\,360\,159\,208\,100`$.
 
+**Why do counts repeat?** Only two targets have 97 exact optimizers. Their minimum sums are 62 and 64, and $\binom{62}{2}-1859=\binom{64}{2}-1984=32$. Among counts that occur at least twice but only finitely often, [almost all arise from a pair like this](03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md).
+
 **Open conjecture.** If $N(M)=r$ has only finitely many solutions for a fixed positive integer $r$, are there at most three? The row for $55$ shows that $3$ would be sharp. [Known cases and criteria for a counterexample](conjectures-and-results.md)
 
 ### Further reading
@@ -291,6 +293,8 @@ g(381)=15\sqrt2+\frac{17}{\sqrt5},
 | [55](reader.html#inverse/55) | 仅有 445、966、1,199 |
 
 最后把问题改一点。仍取相同的最小和，只数至多含三种不同正值的精确最优解。[M = 2,038](reader.html#score/2038) 时，361 个解中恰有 54 个符合。若至多允许两种正值，[第一次恰有 54 个解](03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md)则要到 $`M=1\,360\,159\,208\,100`$。
+
+**为什么不同目标会有相同的解数？** 恰有 97 个精确最优解的目标只有两个。它们的最小和分别为 62 和 64，恰好满足 $\binom{62}{2}-1859=\binom{64}{2}-1984=32$。把所有至少出现两次、又只出现有限次的解数从小到大排列，[由这样一对目标产生的解数所占的比例趋于 100%](03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md)。
 
 **一个仍然开放的猜想。** 若方程 $N(M)=r$ 对固定的正整数 $r$ 只有有限多个解，它是否至多有三个解？上表中的 $55$ 表明，如果猜想成立，常数 $3$ 不能再小。[已知范围与反例的条件](conjectures-and-results.md)
 

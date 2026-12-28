@@ -17,6 +17,8 @@ For $k=64$ every partition is realizable, including pairing 64 ones to form 32 t
 
 So far we have proved only $\mu(97)\ge2$. Checking the 24 columns in the [inverse counting theorem](why-54-never-occurs.md) finds 97 in none of them. Checking the finitely many exceptions leaves only the two targets in the table, so $\mu(97)=2$. [Inverse query over all targets](../../reader.html#inverse/97)
 
+[Why do counts repeat?](why-counts-repeat.md) compares 97 with 99,723 and explains how often the same calculation accounts for every occurrence.
+
 ## Infinitely many counts occur exactly twice
 
 Replace 32 by $h$ and take $k=2h$ and $k=2h-2$ in turn. Put $M=\binom k2-h$. If both choices of $k$ are the minimum sums for their respective targets and both are at least 12, the counts become

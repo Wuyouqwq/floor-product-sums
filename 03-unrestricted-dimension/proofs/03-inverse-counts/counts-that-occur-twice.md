@@ -1,5 +1,7 @@
 # Infinitely many counts occur exactly twice over all targets
 
+This article counts repetitions arising from a prescribed pair. The [global theorem](almost-all-finite-repetitions.md) shows that these pairs account for almost all counts of finite multiplicity greater than one. For a concrete example see [the two occurrences of 97](../../02-counts-and-inverse-questions/two-targets-with-97-exact-optimizers.md).
+
 Let $N(M)$ be the number of exact optimizers satisfying $T(x)=g(M)$ and $\Phi(x)=M$, up to permutation and insertion or deletion of zeros. Let $P(h)$ count unordered partitions of $h$ into $1,3,6,10,\ldots$, with $P(0)=1$. For a positive integer $v$ write
 ```math
  \mu(v)=\#\{M\ge1:N(M)=v\}.

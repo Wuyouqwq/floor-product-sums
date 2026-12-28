@@ -1,5 +1,7 @@
 # The gap from a triangular partition number to the next attainable count is at most 12
 
+The [Pell conditions](when-five-is-not-enough.md) restrict the indices where the next attainable count could be more than five steps away. Even if we skip the count $P(h)+5$, [eighteen steps suffice](neighbors-of-a-standard-pair.md).
+
 Let $N(M)$ count the exact optimizers with $T(x)=g(M)$ and $\Phi(x)=M$, up to permutation and insertion or deletion of zeros. Write $`\mathcal A=\{N(M):M\ge1\}`$ and let $P(h)$ count unordered partitions of $h$ into any number of parts from $1,3,6,10,\ldots$, with $P(0)=1$. By the [inverse counting theorem](../../02-counts-and-inverse-questions/why-54-never-occurs.md) each $P(h)$ occurs at infinitely many targets. Define the distance from $P(h)$ to the next larger attainable count by
 ```math
 g_+(h)=\min\{a\ge1:P(h)+a\in\mathcal A\}.

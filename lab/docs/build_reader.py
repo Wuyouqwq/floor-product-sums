@@ -172,6 +172,7 @@ PAGES = [
     ("stable", 3, "03-unrestricted-dimension/02-counts-and-inverse-questions/recurring-counts.md"),
     ("inv", 3, "03-unrestricted-dimension/02-counts-and-inverse-questions/why-54-never-occurs.md"),
     ("near", 3, "03-unrestricted-dimension/02-counts-and-inverse-questions/two-targets-with-97-exact-optimizers.md"),
+    ("repeatGuide", 3, "03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md"),
     ("kintro", 3, "03-unrestricted-dimension/02-counts-and-inverse-questions/54-with-at-most-two-values.md"),
     ("individual", 3, "03-unrestricted-dimension/03-growth-and-records/pointwise-bounds.md"),
     ("record", 3, "03-unrestricted-dimension/03-growth-and-records/adjacent-ratios-and-records.md"),
@@ -226,9 +227,21 @@ PAGES = [
     ("primestep", 6, "03-unrestricted-dimension/proofs/02-counts-on-a-plateau/root-7-strict-increase.md"),
     ("distinctCounts", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/sparsity-of-attainable-counts.md"),
     ("twice", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/counts-that-occur-twice.md"),
+    ("gridPair", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/two-square-roots-and-five-triples.md"),
+    ("pairWindow", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/seventeen-consecutive-deficits.md"),
+    ("pairEight", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/a-gap-of-eight.md"),
+    ("pellFour", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/four-consecutive-pell-indices.md"),
     ("nearproof", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/gaps-after-triangular-partition-counts.md"),
+    ("pairNearby", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/neighbors-of-a-standard-pair.md"),
+    ("largerGaps", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/when-five-is-not-enough.md"),
     ("mult", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/upper-bounds-on-finite-multiplicities.md"),
+    ("tripleSpan", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/where-three-targets-can-lie.md"),
     ("newmult", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/a-double-logarithmic-bound.md"),
+    ("shortMult", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/multiplicity-in-short-intervals.md"),
+    ("extraTwo", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/two-extra-optimizers.md"),
+    ("repeats", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/almost-all-finite-repetitions.md"),
+    ("differencePoints", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/integer-points-near-partition-differences.md"),
+    ("gapSizes", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/gaps-and-the-curved-cutoff.md"),
     ("mirror", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/comparing-mirror-sequences.md"),
     ("mirrorcheck", 7, "03-unrestricted-dimension/proofs/03-inverse-counts/constants-for-the-mirror-comparison.md"),
     ("saddle", 8, "03-unrestricted-dimension/proofs/04-asymptotics-and-sampling/relative-error-bounds.md"),
@@ -557,11 +570,13 @@ def valid_route(route, sections):
 
 
 def article_suffix(path, fragment):
-    """Resolve a simple level-two heading, with spaces replaced by hyphens in a link."""
+    """Resolve a level-two heading, including GitHub slugs such as '2-first-example'."""
     if not fragment:
         return ""
     headings = re.findall(r"^## (.+)$", path.read_text("utf8"), re.M)
     anchors = [s.lower().replace(" ", "-") for s in headings]
+    if fragment not in anchors:
+        anchors = [re.sub(r"^(\d+)\.-", r"\1-", s) for s in anchors]
     require(anchors.count(fragment) == 1, ("section does not exist or is ambiguous", path.name, fragment))
     return f"/s{anchors.index(fragment)+1}"
 

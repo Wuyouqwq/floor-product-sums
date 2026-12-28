@@ -1,5 +1,7 @@
 # Sparsity and precise asymptotics of attainable counts
 
+The [classification of almost all finite repetitions](almost-all-finite-repetitions.md) sharpens the error terms for uniform sampling over targets. The [analysis of gaps](gaps-and-the-curved-cutoff.md) refines the count of distinct values and estimates the longest interval of missing counts.
+
 Let $T(x)$ be the sum of the coordinates of a vector and $\Phi(x)$ the sum of the floored pairwise products. For a given target $M$, let $g(M)$ be the minimum sum over vectors satisfying $\Phi(x)\ge M$. A vector with $T(x)=g(M)$ and $\Phi(x)=M$ is an exact optimizer. Let $N(M)$ count these vectors up to permutation and insertion or deletion of zeros. Write $`\mu(r)=\#\{M\ge1:N(M)=r\}`$. Restrict the **counts** to the range from $1$ to $Y$ and let the **targets** run over all positive integers. How many distinct counts occur? How many occur infinitely often?
 ```math
 D(Y)=\#\{1\le r\le Y:\mu(r)>0\},\qquad

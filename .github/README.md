@@ -108,6 +108,8 @@ Expect $g=65$, $K_3=54$, and $N=361$. The command checks one target. Ruling out 
 
 </details>
 
+**Why do counts repeat?** Only two targets have 97 exact optimizers. Their minimum sums are 62 and 64, and $\binom{62}{2}-1859=\binom{64}{2}-1984=32$. Among counts that occur at least twice but only finitely often, [almost all arise from a pair like this](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md).
+
 **Open question.** If a positive integer $r$ occurs only finitely often as a count, can $N(M)=r$ hold for more than three targets? [Known results and what a counterexample would require](../conjectures-and-results.md)
 
 [Full introduction](../README.md) · [Ten-page PDF](../floor-product-sums.pdf) · [Minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [Guide to the proofs](../03-unrestricted-dimension/proofs/README.md) · [Corrections to the large table](../04-computations/corrections-through-one-trillion.md) · [Reproducing the calculations](../lab/README.md)
@@ -223,6 +225,8 @@ python -B -X utf8 lab/math_ai/theory/prices.py 2038 --three --count
 应得到 $g=65$、$`K_3=54`$、$`N=361`$。这条命令核对单个目标。排除所有目标仍需上面的分类证明。
 
 </details>
+
+**为什么不同目标会有相同的解数？** 恰有 97 个精确最优解的目标只有两个。它们的最小和分别为 62 和 64，恰好满足 $\binom{62}{2}-1859=\binom{64}{2}-1984=32$。把所有至少出现两次、又只出现有限次的解数从小到大排列，[由这样一对目标产生的解数所占的比例趋于 100%](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md)。
 
 **一个未解问题**　若某个正整数 $r$ 只在有限多个目标上满足 $N(M)=r$，这样的目标是否至多有三个？[已知结果和反例需要满足的条件](../conjectures-and-results.md)
 
