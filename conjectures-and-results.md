@@ -4,6 +4,8 @@ Let $n\ge2$ and $t\ge0$. Take nonnegative real numbers $x_1,\ldots,x_n$ with $T(
 
 [Open questions and conjectures](reader.html#goals/open) · [Look up a target](reader.html#score/2713) · [Look up a count](reader.html#inverse/13) · [Problem and conventions](00-problem-and-methods.md)
 
+For $\sum_{i\lt j}\lfloor x_ix_j+c\rfloor$ with $0\le c\lt1$, see the [shifted results](05-shifted-products/results.md), [one-parameter formula](05-shifted-products/inverse/by-length.md) and [open questions](05-shifted-products/results.md#open-questions). The tables below concern the original problem at $c=0$.
+
 ## Notation and scope of the proofs
 
 Since $\Phi$ is nondecreasing in each coordinate, relaxing $T=t$ to $T\le t$ leaves the maximum unchanged. In unrestricted dimension we allow arbitrary finite vectors and write $`g(M)=\min\{T(x):\Phi(x)\ge M\}`$. A feasible vector with $T(x)=g(M)$ is an optimizer. If also $\Phi(x)=M$, we call it an **exact optimizer**. The count $N(M)$ includes only exact optimizers, up to permutation and insertion or deletion of zeros. Both $g(M)$ and $N(M)$ are computable for every target. A plateau is a maximal interval on which $g$ is constant. Its right endpoint is characterized by $g(M)<g(M+1)$.

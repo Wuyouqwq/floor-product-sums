@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'">
+<title>Shifted floor products · 取整前平移</title>
+<style>
+:root{--page:#fffefa;--ink:#1c302e;--weak:#526664;--rule:#d5dfd9;--soft:#f3f6f1;--accent:#006d61;--hover:#e1efea;--hot:#9a421f;--sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;--serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;--side:296px;--bar:62px}
+@media(prefers-color-scheme:dark){:root{--page:#151e21;--ink:#e7ede8;--weak:#acbdb9;--rule:#36484b;--soft:#1b292c;--accent:#7ad5bf;--hover:#253e40;--hot:#ffb891}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);background:var(--page);color:var(--ink);font:15px/1.55 var(--sans)}
+body{margin:0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--hot)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--rule);background:var(--page);border-radius:6px;padding:7px 10px}
+button,select,input[type=range],summary{cursor:pointer}button:hover,summary:hover{background:var(--hover)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;min-height:var(--bar);padding:0 25px;border-bottom:1px solid var(--rule);background:var(--page)}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:600 18px/1.15 var(--sans);color:var(--ink)}
+.logo span{color:var(--accent);font:italic bold 29px/1 var(--serif)}.logo small{font:normal 14px var(--sans);color:var(--weak)}
+.spacer{flex:1}header a:not(.logo),header select,header button{font-size:13px}#section{max-width:min(34vw,350px)}
+#menu{display:none}#shade{display:none}
+#rail{position:fixed;left:0;top:var(--bar);bottom:0;width:var(--side);background:var(--soft);border-right:1px solid var(--rule);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.find{padding:20px 16px 12px;position:sticky;top:0;background:var(--soft);z-index:2}
+#search{width:100%;font-size:14px;padding:10px 12px}
+nav{padding:0 12px 32px}
+nav a,nav summary{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;line-height:1.42;border-radius:5px;overflow-wrap:anywhere}
+nav summary{display:grid;grid-template-columns:25px 1fr;align-items:start;font-weight:600;list-style:none}
+nav summary::-webkit-details-marker{display:none}nav summary i{font:500 13px/1.6 var(--sans);color:var(--accent)}
+nav summary small,nav a small{color:var(--weak);font-weight:400;display:block;margin-top:2px;font-size:12px}
+nav a:hover,nav a[aria-current=page]{color:var(--accent);background:var(--hover)}
+nav a[aria-current=page]{font-weight:650;box-shadow:inset 3px 0 var(--accent)}
+nav details[open]{padding-bottom:10px;border-bottom:1px solid var(--rule)}
+nav details[open] summary{color:var(--accent)}nav details a{padding:5px 8px 5px 35px;font-size:13px}
+nav h3,nav h4{font-size:12px;letter-spacing:.06em;color:var(--weak);font-weight:600;margin:20px 10px 6px}
+nav h3{border-top:1px solid var(--rule);padding-top:15px;text-transform:uppercase}
+nav h4{margin:11px 10px 3px 35px;letter-spacing:0}
+#hits{padding-bottom:55px}#hits a{margin-bottom:3px}#hits h4{margin:5px 8px 10px}
+main{margin-left:var(--side);min-height:calc(100vh - var(--bar))}
+.wrap{max-width:965px;margin:auto;padding:36px clamp(26px,4vw,72px) 75px}
+#crumb{font-size:13px;margin-bottom:15px;color:var(--weak);overflow-wrap:anywhere;letter-spacing:.025em}
+article{font:18.5px/1.68 var(--serif);overflow-wrap:break-word}
+article[lang=zh]{font:17px/1.84 var(--sans)}
+h1,h2,h3,h4{line-height:1.24;letter-spacing:-.018em}
+h1{margin:.4em 0 .68em;font:600 clamp(30px,3vw,44px)/1.14 var(--serif);text-wrap:balance}
+article h2{font-size:1.5em;margin:1.85em 0 .7em;border-top:1px solid var(--rule);padding-top:1em}
+article h3{font-size:1.2em;margin-top:1.8em}
+article h4{font-size:1em}
+article a:hover{text-decoration-thickness:2px}article p{margin:.9em 0}
+article ul,article ol{padding-left:1.5em}article li{margin:.42em 0}article li::marker{color:var(--accent)}
+article strong{font-weight:bold}
+article h1,article h2,article h3,article h4{scroll-margin-top:6px}
+article :is(h1,h2,h3,h4):hover .mark,article .mark:focus{opacity:1}
+.mark{font:500 15px var(--sans);color:var(--weak);opacity:0;text-decoration:none;margin-left:7px}
+article p:lang(zh),article h1:lang(zh),article h2:lang(zh),article li:lang(zh),article th:lang(zh),article td:lang(zh){font-family:var(--sans)}
+article[data-page="proofs.md"] li{font-size:16.5px;margin:.68em 0}
+article[data-page="proofs.md"] li strong{font:650 .89em var(--sans)}
+article[data-page="README.md"] h2{margin-top:1em}
+code,pre{font-family:Consolas,"SFMono-Regular",monospace;font-variant-ligatures:none}code{font-size:.84em;background:var(--soft);padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{padding:16px;font-size:14px;line-height:1.55;background:var(--soft);overflow:auto;tab-size:4;border:1px solid var(--rule);border-radius:6px}
+pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+blockquote{border-left:3px solid var(--accent);padding-left:1em;margin:1.4em 0;color:var(--weak)}
+.table-scroll{max-width:100%;overflow:auto;margin:1.4em 0}
+table{font:15.5px/1.6 var(--sans);border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums;letter-spacing:0}
+td,th{padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+th{background:var(--soft);font-size:14px}tr:last-child td{border-bottom:1px solid var(--rule)}
+table math{font-size:1.12em}table tr{transition:background-color .14s}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;overflow-wrap:normal}
+math[display=block]{margin:0;min-width:max-content}
+.eq{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.95em 0;padding:6px 2px 10px;scrollbar-width:thin;text-align:center}
+.eq>math{display:block math;margin-inline:auto}
+article math[display=inline]{display:inline math;max-width:100%;vertical-align:baseline}
+.exercise{border-left:3px solid var(--accent);padding:15px 20px;margin:-5px 0 1.2em;background:var(--soft);font:14px/1.65 var(--sans)}
+.exercise label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.exercise output,.exercise b{color:var(--accent);font-variant-numeric:tabular-nums}
+.exercise input{accent-color:var(--accent);min-width:94px;width:45%;flex:1;padding:0}
+.exercise p{margin:.55em 0 0}.exercise button{font-size:13px;margin:4px 8px 4px 0}
+.exercise button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--page)}
+tr.eligible{background:var(--hover)}tr.ineligible{color:var(--weak);background:transparent}tr.ineligible td:last-child{text-decoration:line-through}
+.footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.footer a{font-size:15px;text-decoration:none;overflow-wrap:anywhere}.footer a:last-child{text-align:right}
+.footer small{display:block;color:var(--weak);font-size:12px;margin-bottom:4px}
+#notice{font-size:13px;color:var(--weak);margin-top:32px}
+[hidden]{display:none!important}
+@media(max-width:900px){:root{--side:min(338px,90vw);--bar:55px}#top{padding:0 12px;gap:10px}#menu{display:block}.logo small{display:none}#rail{z-index:9;display:none}body.nav-open #rail{display:block}body.nav-open #shade{display:block;position:fixed;inset:var(--bar) 0 0 0;background:#142b2855;z-index:8}main{margin:0}.wrap{padding:25px 28px 55px}}
+@media(max-width:600px){.logo{font-size:15px}.logo span,#file{display:none}#top{gap:8px}#section{max-width:32vw}header button,header select{padding:7px}article{font-size:17px;line-height:1.63}.wrap{padding:22px 18px 50px}table{font-size:14px}th,td{padding:8px}pre{font-size:13px}article math[display=inline]{font-size:.96em}.exercise{padding:12px}article h1{font-size:29px}}
+@media print{:root{--bar:0;--ink:#000;--page:white;--weak:#333;--accent:#000;--rule:#aaa;--soft:white}header,#rail,#shade,.footer,.mark,.exercise,#notice,#crumb{display:none!important}main{margin:0}.wrap{padding:0;max-width:none}article{font-size:11pt}a{text-decoration:none}h1{font-size:21pt}h2,h3,h4{break-after:avoid}.table-scroll,.eq,pre{overflow:visible;break-inside:avoid}pre{white-space:pre-wrap}tr.ineligible td:last-child{text-decoration:none}}
+</style>
+</head>
+<body>
+<header id="top">
+<button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Contents and search">☰</button>
+<a class="logo" href="#/README.md"><span>Φ</span> Shifted floor products <small>取整前平移</small></a>
+<div class="spacer"></div>
+<a id="file" target="_blank" rel="noopener">Source</a>
+<a href="#/README.md@中文" aria-label="中文导读">中文</a>
+<select id="section" aria-label="Section in this article"></select>
+</header>
+<div id="shade"></div>
+<aside id="rail">
+<div class="find"><input id="search" type="search" spellcheck="false" autocomplete="off" placeholder="Search · 搜索文章与公式   /" aria-label="Search the collection"></div>
+<nav id="contents" aria-label="Contents"></nav>
+<nav id="hits" aria-label="Search results" hidden></nav>
+</aside>
+<main><div class="wrap">
+<div id="crumb">Shifted products · 取整前平移</div>
+<article id="article"><h1>Shifted floor products</h1><p id="status">Opening the book…</p>
+<p><a href="README.md">Overview / 双语首页</a> · <a href="proofs.md">Proof guide / 证明目录</a></p>
+<noscript>Enable JavaScript to use this offline edition. The Markdown files are also available above.</noscript></article>
+<div class="footer" id="pager"></div>
+<div id="notice"></div>
+</div></main>
+<script id="library" type="application/octet-stream">@@LIBRARY@@</script>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id);
+const article=$("article"), rail=$("rail"), nav=$("contents"), hits=$("hits"), search=$("search");
+const menu=$("menu"), sections=$("section"), compact=matchMedia("(max-width:900px)");
+let pages,order,position={},searchIndex=[],current="",activeChapter=null;
+function el(name,txt,cls) {
+  const n=document.createElement(name);
+  if(txt!==undefined) n.textContent=txt;
+  if(cls) n.className=cls;
+  return n;
+}
+function route(path,id) {return "#/"+path+(id?"@"+encodeURIComponent(id):"")}
+function link(path,txt) {
+  const a=el("a",txt);a.href=route(path);a.dataset.key=path;return a;
+}
+function toggleNav(show) {
+  document.body.classList.toggle("nav-open",show);
+  menu.setAttribute("aria-expanded",String(show));
+}
+function norm(t) {
+  return t.normalize("NFKC").toLowerCase().replace(/(\d)(?:,|\\,)(?=\d)/g,"$1").replace(/\s+/g," ");
+}
+function heading(source) {
+  return source.split("\n",1)[0].replace(/^#\s+/,"").replace(/\\[()]/g,"").replace(/[\x60$]/g,"");
+}
+function contents(data) {
+  pages=data.pages;order=data.front.slice();
+  for(const path of order) {
+    nav.append(link(path,pages[path].label));
+    position[path]={title:"Shifted products · 取整前平移"};
+  }
+  nav.append(el("h3","Proofs · 按问题阅读"));
+  data.chapters.forEach(([title,groups],i)=>{
+    const fold=el("details"), sum=el("summary");
+    const [en,zh]=title.split(" · "), words=el("span",en);
+    words.append(el("small",zh));sum.append(el("i",String(i+1).padStart(2,"0")),words);fold.append(sum);
+    for(const [label,paths] of groups) {
+      fold.append(el("h4",label));
+      for(const path of paths) {
+        const a=link(path,pages[path].label);a.title=heading(pages[path].source);
+        fold.append(a);order.push(path);position[path]={fold,title,group:label};
+      }
+    }
+    nav.append(fold);
+  });
+  const scripts=el("details"), title=el("summary");
+  title.append(el("i","∑"),el("span","Source files · 复算代码"));scripts.append(title);
+  for(const path of Object.keys(pages).filter(k=>!k.endsWith(".md")).sort()) {
+    scripts.append(link(path,path));position[path]={fold:scripts,title:"Source files · 复算代码"};
+  }
+  nav.append(scripts);
+  for(const path of Object.keys(pages)) {
+    const p=pages[path],info=position[path];
+    const name=p.html?heading(p.source):path;
+    searchIndex.push({path,name,head:norm(name+" "+path+" "+p.label),
+      group:norm(info.title+" "+(info.group||"")),source:norm(p.source)});
+  }
+  $("notice").textContent=order.length+" articles · "+(Object.keys(pages).length-order.length)+" source files · Offline edition";
+}
+function query() {
+  const q=norm(search.value.trim());
+  hits.hidden=!q;nav.hidden=!!q;
+  hits.replaceChildren();
+  if(!q) return;
+  const tokens=q.split(" "), found=[];
+  for(const e of searchIndex){
+    let rank=0, at=-1, ok=true;
+    for(const word of tokens) {
+      const i=e.source.indexOf(word);
+      if(e.head.includes(word)) rank+=10;
+      else if(i>=0) { rank+=4; if(at===-1) at=i; }
+      else if(e.group.includes(word)) rank+=1;
+      else {ok=false;break}
+    }
+    if(ok) found.push({...e,rank,at});
+  }
+  found.sort((a,b)=>b.rank-a.rank);
+  hits.append(el("h4",found.length+" results · 检索结果"));
+  for(const r of found) {
+    const a=link(r.path,r.name);
+    const s=r.at<0?r.path:r.source.slice(Math.max(0,r.at-20),r.at+57).replace(/[$#]/g,"");
+    a.append(el("small",s));hits.append(a);
+  }
+  rail.scrollTop=0;
+}
+function selectActive(path) {
+  const meta=position[path];$("crumb").textContent=meta.title+(meta.group?"  /  "+meta.group:"");
+  if(activeChapter && activeChapter!==meta.fold) activeChapter.open=false;
+  activeChapter=meta.fold;
+  if(activeChapter) activeChapter.open=true;
+  for(const a of nav.querySelectorAll("a")) {
+    if(a.dataset.key===path){
+      a.setAttribute("aria-current","page");
+      if(!nav.hidden) {
+        const rect=a.getBoundingClientRect(),box=rail.getBoundingClientRect();
+        if(rect.top<box.top+92 || rect.bottom>box.bottom-25) rail.scrollTop+=rect.top-box.top-150;
+      }
+    } else a.removeAttribute("aria-current");
+  }
+}
+function targetDemo(){
+  const table=article.querySelector("table");
+  const rows=Array.from(table.tBodies[0].rows);
+  const scores=rows.map(row=>Number(row.cells[row.cells.length-1].textContent));
+  const demo=el("div",undefined,"exercise"), label=el("label","Target M · 目标分");
+  const value=el("b"), s=el("input"), detail=el("p");
+  s.type="range";s.min=79;s.max=91;s.step=1;s.value=79;s.setAttribute("aria-label","Minimum target score");
+  detail.setAttribute("aria-live","polite");label.append(s,value);demo.append(label,detail);
+  function update(){
+    const M=Number(s.value);value.textContent=M;
+    const n=scores.filter(x=>x>=M).length;
+    rows.forEach((r,i)=>{r.classList.toggle("eligible",scores[i]>=M);r.classList.toggle("ineligible",scores[i]<M)});
+    detail.textContent=n+" minimum-sum "+(n===1?"list":"lists")+" · "+n+" 组最小总和解　"+(scores.includes(M)?"Exact hit · 可恰取":"Every list overshoots · 全部超过目标");
+  }
+  table.parentElement.after(demo);s.addEventListener("input",update);update();
+}
+function stableCount(tick){
+  // The three zero-gain families, evaluated on the 10^-8 grid with exact integers.
+  const k=4000000n, u=BigInt(tick), n=100000000n, d=999999n;
+  const a=2n*d+1n, b=3n*d+2n, p=5n*d+4n;
+  const base=k*(k-1n)/2n;
+  if(p*d*(5n*n+u)**2n >= (2n*p+b)**2n*n*n) return [base+1n,1n];
+  const triangle=d*(6n*n+u)**2n>=9n*p*n*n;
+  let count=triangle?2n:1n;
+  for(const [x,y] of [[d,a],[a-d,a],[p*p*d+a*a*b-3n*a*d*p,a*d*p]]){
+    const r=(u*y-x*n)*d/(n*y);
+    if(r>0n) count+=r;
+  }
+  return [base,count];
+}
+function graphDemo(){
+  const hdr=$("five-values-between-two-jumps");
+  const demo=el("div",undefined,"exercise"),label=el("label","k = 4,000,000");
+  const s=el("input"),v=el("b"),out=el("p"),bar=el("div");
+  s.type="range";s.min=0;s.max=81377889;s.value=81377888;s.step=1;
+  s.setAttribute("aria-label","Fraction of normalized sum, from zero through the first extra point");
+  out.setAttribute("aria-live","polite");label.append(s,v);demo.append(label,out,bar);
+  function update(){
+    const tick=Number(s.value);const [score,count]=stableCount(tick);
+    v.textContent="u = 0."+String(tick).padStart(8,"0");
+    out.replaceChildren("Score · 最高分  ",el("b",score.toLocaleString("en-US")),"　Graphs · 最优图  ",el("b",count.toLocaleString("en-US")));
+    for(const button of bar.children) button.setAttribute("aria-pressed",String(Number(button.value)===tick));
+  }
+  for(const [tick,title] of [[0,"Start · 起点"],[81000000,"u = 0.81"],[81377888,"Before · 跳前"],[81377889,"After · 跳后"]]){
+    const btn=el("button",title);btn.value=tick;btn.onclick=()=>{s.value=tick;update()};bar.append(btn);
+  }
+  hdr.before(demo);s.addEventListener("input",update);update();
+}
+function show(path) {
+  const page=pages[path];current=path;selectActive(path);
+  $("file").href=path;
+  article.dataset.page=path;
+  if(page.html) article.innerHTML=page.html;
+  else {
+    const pre=el("pre");pre.append(el("code",page.source));article.replaceChildren(el("h1",page.label),pre);
+  }
+  document.title=(page.html?heading(page.source):path)+" · Shifted floor products";
+  for(const math of article.querySelectorAll('math[display="block"]')) {
+    const frame=el("span",undefined,"eq");math.replaceWith(frame);frame.style.display="block";frame.append(math);
+  }
+  for(const n of article.querySelectorAll("h1,h2,h3,p,li,td,th")){
+    if(/[\u3400-\u9fff]/.test(n.textContent)) n.lang="zh";
+  }
+  sections.replaceChildren(new Option("On this page · 本页",""));
+  for(const h of article.querySelectorAll("h2[id],h3[id],h4[id]")){
+    const name=h.cloneNode(true);
+    name.querySelectorAll("annotation").forEach(n=>n.remove());
+    const caption=name.textContent;
+    sections.add(new Option((h.tagName==="H2"?"":"　")+caption,h.id));
+    const ref=el("a","#","mark");ref.href=route(path,h.id);ref.setAttribute("aria-label","Link to "+caption);h.append(ref);
+  }
+  sections.hidden=sections.options.length<2;
+  if(path==="README.md") targetDemo();
+  if(path==="results.md") graphDemo();
+  const idx=order.indexOf(path);$("pager").replaceChildren();
+  for(const [target,txt] of [[order[idx-1],"← Previous · 上一篇"],[order[idx+1],"Next · 下一篇 →"]]){
+    if(idx<0 || !target) { $("pager").append(el("span"));continue }
+    const a=link(target,pages[target].label);a.prepend(el("small",txt));$("pager").append(a);
+  }
+}
+function visit(){
+  const [key,id]=location.hash.slice(2).split("@").map(x=>decodeURIComponent(x));
+  const path=Object.hasOwn(pages,key)?key:"README.md";
+  if(path!==current) show(path);
+  const anchor=id?document.getElementById(id):null;
+  sections.value=anchor?id:"";
+  if(anchor && article.contains(anchor)) anchor.scrollIntoView();
+  else window.scrollTo(0,0);
+  toggleNav(false);
+}
+async function start(){
+  const payload=$("library").textContent.trim();
+  const bytes=Uint8Array.from(atob(payload),v=>v.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const library=await new Response(stream).json();
+  contents(library);
+  search.oninput=query;
+  nav.addEventListener("click",e=>{if(e.target.closest("a"))toggleNav(false)});
+  hits.addEventListener("click",e=>{if(e.target.closest("a")){toggleNav(false);search.value="";query()}});
+  menu.onclick=()=>toggleNav(!document.body.classList.contains("nav-open"));
+  $("shade").onclick=()=>toggleNav(false);
+  sections.onchange=()=>{location.hash=route(current,sections.value)};
+  document.addEventListener("keydown",e=>{
+    if((e.key==="/" && !e.ctrlKey && !e.metaKey && e.target!==search)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){
+      e.preventDefault();if(compact.matches)toggleNav(true);search.focus();search.select();
+    }else if(e.key==="Escape"){
+      if(search.value){search.value="";query()}else{toggleNav(false);search.blur()}
+    }else if(e.key==="Enter" && e.target===search && !hits.hidden)hits.querySelector("a")?.click();
+  });
+  window.addEventListener("hashchange",visit);
+  visit();
+}
+start().catch(e=>{
+  const status=$("status")||$("crumb");status.textContent="Use a current browser or open README.md · 请用新版浏览器或打开双语首页。 "+e.message;
+  console.error(e);
+});
+</script>
+</body>
+</html>

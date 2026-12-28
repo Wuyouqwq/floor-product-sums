@@ -1,6 +1,6 @@
 # Extremal sums of floored pairwise products
 
-English · [简体中文](#中文导读)
+English · [简体中文](#中文导读) · [Shifted products / 取整前平移](05-shifted-products/README.md)
 
 Let $n\ge2$, and let $x_1,\ldots,x_n$ be nonnegative real numbers with $x_1+\cdots+x_n=t$. **For fixed $t$, how large can the sum of the pairwise products be if we round each product down before adding? Which vectors attain the maximum?**
 
@@ -135,6 +135,20 @@ Change the question slightly. Keep the minimum sum fixed but count only exact op
 
 **Open conjecture.** If $N(M)=r$ has only finitely many solutions for a fixed positive integer $r$, are there at most three? The row for $55$ shows that $3$ would be sharp. [Known cases and criteria for a counterexample](conjectures-and-results.md)
 
+## What if we shift every product before rounding?
+
+Replace each $\lfloor x_ix_j\rfloor$ by $\lfloor x_ix_j+c\rfloor$, with $0\le c\lt1$. Try to reach **at least 79** with the smallest possible sum. At $c=1/5$ there are exactly three minimizing vectors. They score **79, 80 and 91**.
+
+Move $c$ slightly in either direction and none of the minimizers scores 79. In fact, [only this one positive shift](05-shifted-products/results.md#three-answers-at-the-same-sum) lets a minimizer hit 79 exactly.
+
+[For the shifted problem](05-shifted-products/README.md), we can [find every minimizer for each positive shift below one](05-shifted-products/inverse/all-targets.md). At most 11 vectors can tie at the minimum for any such shift. To recover a minimizer with the highest score, [one integer parameter suffices](05-shifted-products/inverse/by-length.md) in each of 36 families. Given the target and the shift, that parameter is simply the number of positive entries.
+
+To list the three vectors, run this command from the repository root with Python 3.11 or later.
+
+~~~sh
+python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
+~~~
+
 ### Further reading
 
 [PDF introduction](floor-product-sums.pdf) · [Offline reader and calculator](reader.html) · [Guide to the proofs](03-unrestricted-dimension/proofs/README.md) · [Reproduce the examples](lab/README.md)
@@ -145,6 +159,7 @@ Change the question slightly. Keep the minimum sum fixed but count only exact op
 | [02 Fixed dimension](02-fixed-dimension/when-dimension-matters.md) | When does a cap on dimension change the optimum? You can independently verify [M = 357 in dimension five](02-fixed-dimension/dimensions-5-to-7.md). In dimension seven, [infinitely many pairs of adjacent targets satisfy g₇(21m−1) = g₇(21m)](02-fixed-dimension/adjacent-equalities-in-dimension-7.md). |
 | [03 Unrestricted dimension](03-unrestricted-dimension/README.md) | The [general formula](03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) computes $g(M)$ by comparing 52 families of constructions, with one extra case at $M=213$. [Attainment](03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md) and [counting](03-unrestricted-dimension/02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) determine whether $N(M)$ vanishes and give its value. |
 | [04 Computations](04-computations/corrections-through-one-trillion.md) | [Exact results for the first 381 targets](04-computations/exact-results-through-381.md) and statistics for $M\le10^{12}$. The original candidate table overestimated $g(M)$ at 1,141 targets. |
+| [05 Shifted products](05-shifted-products/README.md) | [Maximum at a fixed sum](05-shifted-products/forward/README.md), [minimum at a fixed target](05-shifted-products/inverse/README.md), [proof guide](05-shifted-products/proofs.md) and [offline reader](05-shifted-products/reader.html). |
 
 ### Verification
 
@@ -298,6 +313,20 @@ g(381)=15\sqrt2+\frac{17}{\sqrt5},
 
 **一个仍然开放的猜想。** 若方程 $N(M)=r$ 对固定的正整数 $r$ 只有有限多个解，它是否至多有三个解？上表中的 $55$ 表明，如果猜想成立，常数 $3$ 不能再小。[已知范围与反例的条件](conjectures-and-results.md)
 
+### 如果在每次取整前加上同一个数呢？
+
+把 $\lfloor x_ix_j\rfloor$ 换成 $\lfloor x_ix_j+c\rfloor$，其中 $0\le c\lt1$。要使结果**至少为 79**，总和最小能是多少？当 $c=1/5$ 时，恰有三组最优解，得分分别是 **79、80 和 91**。
+
+把 $c$ 稍微调大或调小，恰好得到 79 的那组解就消失了。事实上，在所有 $0\lt c\lt1$ 中，[只有这一个平移量](05-shifted-products/results.md#three-answers-at-the-same-sum)能让最优解恰好得到 79。
+
+[平移问题](05-shifted-products/README.md#中文)给出了正平移时[求全部最优解的公式](05-shifted-products/inverse/all-targets.md)。正平移时，最优解至多有 11 组。如果只想求一组在最小总和下得分最高的解，给定目标和平移量后，[36 族构造都能用同一个整数参数表示](05-shifted-products/inverse/by-length.md)，这个参数就是正坐标的个数。
+
+在项目根目录运行下面的命令，可以列出这三组解。更多算例见[复算说明](05-shifted-products/reproduce.md)。
+
+~~~sh
+python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
+~~~
+
 #### 继续阅读
 
 [数学导读 PDF](floor-product-sums.pdf) · [离线阅读与查询](reader.html) · [证明路线](03-unrestricted-dimension/proofs/README.md) · [复核算例](lab/README.md)
@@ -308,6 +337,7 @@ g(381)=15\sqrt2+\frac{17}{\sqrt5},
 | [02　限制维数](02-fixed-dimension/when-dimension-matters.md) | 限制项数从何时开始改变极值？例如[五维的 M = 357](02-fixed-dimension/dimensions-5-to-7.md) 可独立复算。七维有[无穷多对相邻目标满足 g₇(21m−1) = g₇(21m)](02-fixed-dimension/adjacent-equalities-in-dimension-7.md)。 |
 | [03　不限维数](03-unrestricted-dimension/README.md) | [统一公式](03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md)将 $g(M)$ 的计算化为比较 52 类构造，另计 $M=213$ 的特例。[等式可行性](03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md)与[计数公式](03-unrestricted-dimension/02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md)分别回答 $N(M)$ 是否为零、具体是多少。 |
 | [04　大计算表与发现](04-computations/corrections-through-one-trillion.md) | [前 381 个目标值的精确结果](04-computations/exact-results-through-381.md)与 $M\le10^{12}$ 的统计。旧候选表在 1,141 个目标值上高估了 $g(M)$。 |
+| [05　取整前平移](05-shifted-products/README.md#中文) | [固定总和求最大值](05-shifted-products/forward/README.md)、[固定目标求最小和](05-shifted-products/inverse/README.md#中文)、[证明目录](05-shifted-products/proofs.md)与[离线阅读版](05-shifted-products/reader.html)。 |
 
 #### 如何复核
 

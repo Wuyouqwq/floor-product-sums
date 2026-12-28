@@ -1,6 +1,6 @@
 # Extremal sums of floored pairwise products
 
-English · [简体中文](#中文导读)
+English · [简体中文](#中文导读) · [Shifted products / 取整前平移](../05-shifted-products/README.md)
 
 Let $x_1,\ldots,x_n$ be nonnegative real numbers, with $n\ge2$ and $\sum_i x_i=t$. **For a fixed sum $t$, how large can the following expression be?**
 
@@ -111,6 +111,14 @@ Expect $g=65$, $K_3=54$, and $N=361$. The command checks one target. Ruling out 
 **Why do counts repeat?** Only two targets have 97 exact optimizers. Their minimum sums are 62 and 64, and $\binom{62}{2}-1859=\binom{64}{2}-1984=32$. Among counts that occur at least twice but only finitely often, [almost all arise from a pair like this](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md).
 
 **Open question.** If a positive integer $r$ occurs only finitely often as a count, can $N(M)=r$ hold for more than three targets? [Known results and what a counterexample would require](../conjectures-and-results.md)
+
+## What if we shift every product before rounding?
+
+Replace each $\lfloor x_ix_j\rfloor$ by $\lfloor x_ix_j+c\rfloor$, with $0\le c\lt1$. Try to reach **at least 79** with the smallest possible sum. At $c=1/5$ there are exactly three minimizing vectors. They score **79, 80 and 91**.
+
+Move $c$ slightly in either direction and none of the minimizers scores 79. In fact, [only this one positive shift](../05-shifted-products/results.md#three-answers-at-the-same-sum) lets a minimizer hit 79 exactly.
+
+[For the shifted problem](../05-shifted-products/README.md), we can [find every minimizer for each positive shift below one](../05-shifted-products/inverse/all-targets.md). To recover a minimizer with the highest score, [one integer parameter suffices](../05-shifted-products/inverse/by-length.md) in each of 36 families. Given the target and the shift, that parameter is simply the number of positive entries.
 
 [Full introduction](../README.md) · [Ten-page PDF](../floor-product-sums.pdf) · [Minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [Guide to the proofs](../03-unrestricted-dimension/proofs/README.md) · [Corrections to the large table](../04-computations/corrections-through-one-trillion.md) · [Reproducing the calculations](../lab/README.md)
 
@@ -229,6 +237,14 @@ python -B -X utf8 lab/math_ai/theory/prices.py 2038 --three --count
 **为什么不同目标会有相同的解数？** 恰有 97 个精确最优解的目标只有两个。它们的最小和分别为 62 和 64，恰好满足 $\binom{62}{2}-1859=\binom{64}{2}-1984=32$。把所有至少出现两次、又只出现有限次的解数从小到大排列，[由这样一对目标产生的解数所占的比例趋于 100%](../03-unrestricted-dimension/02-counts-and-inverse-questions/why-counts-repeat.md)。
 
 **一个未解问题**　若某个正整数 $r$ 只在有限多个目标上满足 $N(M)=r$，这样的目标是否至多有三个？[已知结果和反例需要满足的条件](../conjectures-and-results.md)
+
+### 如果在每次取整前加上同一个数呢？
+
+把 $\lfloor x_ix_j\rfloor$ 换成 $\lfloor x_ix_j+c\rfloor$，其中 $0\le c\lt1$。要使结果**至少为 79**，总和最小能是多少？当 $c=1/5$ 时，恰有三组最优解，得分分别是 **79、80 和 91**。
+
+把 $c$ 稍微调大或调小，恰好得到 79 的那组解就消失了。事实上，在所有 $0\lt c\lt1$ 中，[只有这一个平移量](../05-shifted-products/results.md#three-answers-at-the-same-sum)能让最优解恰好得到 79。
+
+[平移问题](../05-shifted-products/README.md#中文)给出了正平移时[求全部最优解的公式](../05-shifted-products/inverse/all-targets.md)。如果只想求一组在最小总和下得分最高的解，给定目标和平移量后，[36 族构造都能用同一个整数参数表示](../05-shifted-products/inverse/by-length.md)，这个参数就是正坐标的个数。
 
 [完整导读](../README.md) · [十页 PDF](../floor-product-sums.pdf) · [最小和公式](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [证明路线](../03-unrestricted-dimension/proofs/README.md) · [大表的修正](../04-computations/corrections-through-one-trillion.md) · [复算方法](../lab/README.md)
 

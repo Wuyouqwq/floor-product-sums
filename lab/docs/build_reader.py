@@ -32,6 +32,7 @@ from math_ai.theory.inverse import catalogue, frequencies, DEPTH, MAX_GROUPS
 from math_ai.theory.verify_unrestricted import Stage, RANGES, prove, critical
 
 TARGET = ROOT / "reader.html"
+SHIFTED = "05-shifted-products"
 GITHUB_INTRO = ".github/README.md"
 BUNDLE = ROOT / "发布" / "floor-product-sums.zip"
 STATES = ("Open", "Conjecture", "Proved", "Computer-assisted", "Finite check", "Conditional", "Disproved")
@@ -540,6 +541,14 @@ def archive():
 def publication_files():
     """Include the research, reader and code. Omit archives, experiments, private settings and build caches."""
     yield from (p for _, _, p in PAGES)
+    # The shifted problem has its own index, proof dependencies and offline book.
+    for name in ("README.md", "results.md", "proofs.md", "reproduce.md",
+                 "reader.html", "reader/build.py", "reader/book.html"):
+        yield f"{SHIFTED}/{name}"
+    for section in ("forward", "inverse"):
+        for path in sorted((ROOT / SHIFTED / section).rglob("*")):
+            if path.is_file() and path.suffix in {".md", ".py", ".cs"}:
+                yield path.relative_to(ROOT).as_posix()
     yield from (
         ".gitignore", GITHUB_INTRO, TARGET.name, "floor-product-sums.pdf", "lab/.gitignore", "lab/pyproject.toml",
         "lab/docs/build_reader.py", "lab/docs/reader.html", "lab/docs/handbook.tex",
@@ -682,6 +691,8 @@ def check_sources():
     for topic in catalog["topics"]:
         require(posixpath.normpath("lab/" + topic["document"]) in listed, ("broken historical topic link", topic))
     require(all(page in sections for _, page, _ in REPORTS), "historical category points to an unknown article")
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / SHIFTED / "reader/build.py"),
+                    "--check"], check=True)
     print(f"All {len(listed)} articles reachable from the main guide. Checked {total:,} local links and {len(archive())} historical summaries.")
     print(f"Checked {intro_links} additional local links in the short GitHub introduction.")
     print(f"Checked syntax in {blocks} complete Python examples. Found {fragments} fragments. No code executed.")
@@ -693,6 +704,9 @@ def source_digest(files):
     """Check that the reader matches its sources and template, ignoring platform line endings."""
     digest = hashlib.sha256()
     for name in files:
+        # The companion book checks its own digest. Its pages open in a separate book.
+        if name.startswith(SHIFTED + "/"):
+            continue
         if name != TARGET.name and name.endswith((".md", ".py", ".json", ".html", ".cs")):
             digest.update(name.encode() + b"\0")
             digest.update((ROOT / name).read_bytes().replace(b"\r\n", b"\n") + b"\0")
@@ -826,7 +840,7 @@ def compute_tables(full_proof):
 def table_inputs(files):
     # Changes to articles, the template or the historical index alone allow reuse of verified tables.
     from inspect import getsource
-    modules = [p for p in files if p.startswith("lab/math_ai/") or p.endswith(".cs")]
+    modules = [p for p in files if p.startswith("lab/math_ai/") or (p.startswith("lab/") and p.endswith(".cs"))]
     digest = hashlib.sha256(source_digest(modules).encode())
     for func in (score_rows, small_table, half_counts, coefficients, compute_tables):
         digest.update(getsource(func).encode())
