@@ -132,7 +132,7 @@ The two readings of a late row now give different endpoint conventions.
 
 | Question in a sufficiently late row | Answer |
 |:---|:---|
-| Does the $j$th extra point appear **before** $k+1$, for $j=1,2$? | Exactly when $c\lt c_j$. |
+| Does the $`j`$th extra point appear **before** $k+1$, for $j=1,2$? | Exactly when $c\lt c_j$. |
 | Can a minimizer for $C(k)+j$ score that target **exactly**? | Exactly when $c\le c_j$. |
 | Which other target in $`(C(k),C(k+1)]`$ can be hit exactly? | Only $C(k+1)$. |
 

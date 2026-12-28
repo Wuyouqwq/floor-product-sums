@@ -174,9 +174,9 @@ Compactness gives a uniform positive lower bound for the maximum
 of the absolute values of the polynomial and its first four
 derivatives. Split at the points where any of these absolute
 values crosses half this lower bound. There are boundedly many
-pieces. On a piece with the $j$th derivative bounded away from
+pieces. On a piece with the $`j`$th derivative bounded away from
 zero, $1\le j\le4$, each interval satisfying (7) has length
-$O_D(A^{-2/j})$ by taking a $j$th finite difference on equally spaced
+$O_D(A^{-2/j})$ by taking a $`j`$th finite difference on equally spaced
 points. There are boundedly many such intervals by the degree.
 Consequently the original integer points are in $O(1)$ boxes of
 side $`O_D(A^{1/2})=O_D(T^{1/4})`$. The degree-two plane curve estimate
@@ -215,7 +215,7 @@ their distance $\delta$ from the nearer endpoint. Omit endpoint
 pieces of length $O(B^{-1})$, each containing $O(1)$ points by
 horizontal spacing. There are $O(\log B)$ retained intervals.
 On them $`|f^{(j)}|\ll_M\delta^{1-j}`$ for $1\le j\le M$.
-For instance use the $(j-1)$st finite difference of $f'$ on a
+For instance use the $`(j-1)`$st finite difference of $f'$ on a
 segment of length comparable to $\delta$ on the side where
 $`|f^{(j)}|`$ is larger, by monotonicity. After rescaling each
 interval to unit length, derivatives through $M$ are bounded.

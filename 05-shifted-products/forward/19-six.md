@@ -253,7 +253,7 @@ For $137\le P\le173$, retain the exact lower bound
 ```
 At fixed $q$ the right side decreases with $P$. Substitution of $P=\lfloor(q+1)\sqrt3\rfloor$ gives the following minima over each indicated group.
 
-| $q$ | $79,80$ | $81$ | $82$–$84$ | $85$–$88$ | $89$–$92$ | $93$–$95$ | $96$ | $97$–$99$ |
+| $q$ | 79, 80 | 81 | 82–84 | 85–88 | 89–92 | 93–95 | 96 | 97–99 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Lower bound on $2G$ | 83 | 15 | 74 | 63 | 50 | 123 | 35 | 110 |
 

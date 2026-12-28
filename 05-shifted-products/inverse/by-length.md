@@ -273,16 +273,28 @@ of the same length and price may carry different scores.
 
 For $M\le66$ the following checks against the
 [initial tables](all-targets.md#3-the-first-66-targets) suffice.
-In addition to $K$ equal entries the reciprocal choices needed in
-rows 2 and 3 have the following indices. An entry means that this
-choice need only be tested at the indicated targets.
+Start with $K$ equal entries. For the reciprocal constructions with
+$d=2,3$, only the following targets require a test. The first column
+gives the index $p=I_d$ to use. For instance, at $M=38$ test $d=3$
+with $p=17$. At $M=39$ test both $d=2$ with $p=14$ and $d=3$ with $p=17$.
 
-| $d$ | Targets grouped by index $p=I_d$ |
-|---|---|
-| 2 | $4:5$, $8,9:7$, $12:8$, $16:9$, $22$–$25:11$, $29,30:12$, $39$–$42:14$, $46$–$49:15$, $56:16$ |
-| 3 | $7:8$, $18:12$, $22:13$, $38$–$40:17$, $50,51:19$, $57:20$ |
+| Index $p$ | Targets $M$ to test for $d=2$ | Targets $M$ to test for $d=3$ |
+|---:|:---|:---|
+| 5 | 4 | — |
+| 7 | 8, 9 | — |
+| 8 | 12 | 7 |
+| 9 | 16 | — |
+| 11 | 22–25 | — |
+| 12 | 29, 30 | 18 |
+| 13 | — | 22 |
+| 14 | 39–42 | — |
+| 15 | 46–49 | — |
+| 16 | 56 | — |
+| 17 | — | 38–40 |
+| 19 | — | 50, 51 |
+| 20 | — | 57 |
 
-Here $M:p$ gives the target and index. The other tests are as follows.
+The remaining tests use the other families.
 
 * For the triples at targets $2,8,11,17,31$, take $(n,m)=(r,p)$.
   In each case $r+2p+\ell=K$. The same identity holds at 7 for

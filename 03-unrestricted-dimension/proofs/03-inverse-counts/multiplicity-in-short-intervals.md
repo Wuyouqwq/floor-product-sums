@@ -131,7 +131,7 @@ We choose $K$ sufficiently large **after** fixing $C_2,H$. This is possible beca
  |u_{jl}-u_{j'l}|\gg |j-j'|/d,\qquad
  |v_l-v_{l'}|\gg |l-l'|/d .
 ```
-Then all coefficients of $F_0$ are at most $\eta\exp(O(d))$ in modulus. Indeed, for fixed $l$ the denominator of the $j$th Lagrange polynomial has modulus at least $(c_1/d)^d j!(d-j)!\ge(c_1/(2e))^d$. The sum of absolute coefficients of its numerator is at most $\exp(O(d))$. Interpolate first in the horizontal variable and then apply the same estimate to each coefficient in the vertical variable.
+Then all coefficients of $F_0$ are at most $\eta\exp(O(d))$ in modulus. Indeed, for fixed $l$ the denominator of the $`j`$th Lagrange polynomial has modulus at least $(c_1/d)^d j!(d-j)!\ge(c_1/(2e))^d$. The sum of absolute coefficients of its numerator is at most $\exp(O(d))$. Interpolate first in the horizontal variable and then apply the same estimate to each coefficient in the vertical variable.
 
 ### When $-w_0\le200d$
 
