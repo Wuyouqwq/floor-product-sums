@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta name="source-digest" content="@@DIGEST@@">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>取整以后 · 乘积与概率</title>
+<style>
+:root{
+ color-scheme:light;
+ --page:#f8f7f1;--panel:#fffef9;--ink:#1d292a;--dim:#52605e;--faint:#687672;
+ --line:#d2d9d0;--subtle:#e9ede4;--teal:#006459;--mint:#dfefe8;--copper:#a34a23;--warm:#f8e7d7;
+ --blue:#3b65a0;--purple:#83559c;--grid:#c9d4d0;--ash:#617271;--focus:#bb570f;
+ --size:18px;--bar:66px;
+ --serif:"Charter","Iowan Old Style","Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --page:#121d1f;--panel:#192729;--ink:#ecf0eb;--dim:#bccbc7;--faint:#a4b5b3;
+ --line:#405353;--subtle:#243537;--teal:#80d9c1;--mint:#163f38;--copper:#f6af7f;--warm:#452f25;
+ --blue:#98bff1;--purple:#d1a9f7;--grid:#455e5e;--ash:#b7c5c5;--focus:#ffc27a
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.72 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+button,input,select{font:inherit;color:inherit}
+button,.tab,.pill{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 12px;line-height:1.5;transition:background .12s,color .12s;text-decoration:none;color:var(--ink)}
+button:hover,.tab:hover,.pill:hover{background:var(--subtle)}
+button.primary,.pill[aria-pressed=true]{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+button.primary:hover{filter:brightness(1.1)}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:0;max-width:100%}
+input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:fixed;top:-100px;z-index:80;background:var(--panel);padding:1em}
+.skip:focus{top:6px}
+header{position:sticky;top:0;background:var(--page);z-index:40;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;margin:auto;max-width:1580px;padding:0 28px;height:var(--bar)}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font:bold 1.22rem var(--serif);letter-spacing:.07em;text-decoration:none;white-space:nowrap}
+.brand svg{display:block;color:var(--teal);height:32px;width:35px}
+.bar nav{display:flex;align-items:center;gap:3px;margin-left:24px;font-size:15px}
+.tab{border:0;background:none;padding:6px 13px}
+.tab[aria-current=page]{color:var(--teal);background:var(--mint);font-weight:600}
+.spacer{flex:1}
+.tools{display:flex;gap:7px;align-items:center}
+.tools button,#menu{font-size:14px;background:none}
+.tools button:hover,#menu:hover{background:var(--subtle)}
+#menu{display:none}
+#progress{position:absolute;bottom:-1px;height:2px;background:var(--teal);width:0;left:0;pointer-events:none}
+.wrap{max-width:1580px;display:grid;grid-template-columns:268px minmax(0,1fr) 211px;gap:clamp(22px,3.1vw,54px);margin:auto;padding:0 28px}
+aside{position:sticky;align-self:start;top:var(--bar);max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;font-size:14px;padding:26px 0 42px}
+#side{height:calc(100vh - var(--bar));padding-top:0;padding-right:15px;border-right:1px solid var(--line)}
+.find{position:sticky;top:0;background:var(--page);padding:24px 3px 13px;z-index:2}
+.find input{width:100%;font-size:15px;padding:9px 10px}
+#status,.kicker,.topic,.eyebrow,.note,.minor,figcaption{font:14px/1.7 var(--sans);color:var(--dim)}
+#status{margin:8px 0 0;font-size:12px;letter-spacing:.05em}
+#nav summary{cursor:pointer;color:var(--dim);font-weight:600;padding:10px 2px 7px;line-height:1.55}
+#nav details{border-top:1px solid var(--line);padding:2px 0 6px}
+#nav a,#toc a{display:block;border-radius:6px;line-height:1.6;padding:6px 10px;color:var(--dim);text-decoration:none;overflow-wrap:anywhere}
+#nav a[aria-current=page],#toc a.active,#nav a:hover,#toc a:hover{background:var(--mint);color:var(--teal)}
+#nav a[aria-current=page]{font-weight:600}
+#nav small{display:block;padding-top:4px;font-size:12px;font-weight:400}
+mark{color:var(--ink);background:var(--warm);border-bottom:1px solid var(--copper)}
+#toc{font-size:13px;border-left:1px solid var(--line);padding-left:14px}
+#toc a{padding:6px 8px}
+#toc a.active{box-shadow:inset 2px 0 var(--teal);border-radius:0 5px 5px 0}
+.topic{font-weight:600;color:var(--ink);margin:12px 8px}
+#chapterData{padding:18px 7px;margin:20px 0;border-top:1px solid var(--line);font-size:12px}
+main{min-width:0;padding:clamp(28px,3.5vw,56px) 0 64px}
+main:focus{outline:none}
+.kicker{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;color:var(--teal);letter-spacing:.06em;font-weight:600;margin-bottom:12px}
+.kicker:before{content:"";width:28px;height:2px;background:currentColor}
+article{font-size:var(--size);line-height:1.96;overflow-wrap:anywhere}
+h1,h2,h3,h4,h5,h6{line-height:1.45;text-wrap:pretty;scroll-margin-top:calc(var(--bar) + 18px)}
+h1,h2{font-family:var(--serif);letter-spacing:.025em}
+h1{font-size:clamp(1.72em,3.1vw,2.45em);margin:.15em 0 .55em;line-height:1.34}
+h2{font-size:1.48em;margin:2em 0 .72em;padding-top:.7em;border-top:1px solid var(--line)}
+h3{font-size:1.14em;margin:1.9em 0 .55em}
+h4{font-size:1.02em;margin:1.5em 0 .4em}
+p{margin:.92em 0}
+article h1+p:has(a:first-child){font-size:.87em;color:var(--dim);line-height:1.75}
+article h1+p:has(a:first-child) a{text-decoration:none}
+article h1+p:has(a:first-child) a:hover{text-decoration:underline}
+strong{font-weight:650}
+li+li{margin-top:.55em}
+ul,ol{padding-inline-start:1.6em}
+li::marker{color:var(--teal)}
+blockquote{margin:1.5em 0;padding:2px 1.2em;border-left:3px solid var(--teal);background:var(--mint)}
+hr{border:0;border-top:1px solid var(--line);margin:2em auto}
+pre,code{font-family:"Cascadia Mono","Consolas",monospace;font-size:.89em;line-height:1.55;tab-size:4}
+code{padding:2px 5px;background:var(--subtle);border-radius:4px}
+pre{background:var(--subtle);padding:1em;overflow:auto;border-radius:7px;max-width:100%;font-size:.92em}
+pre code{background:none;padding:0;font-size:.95em}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.08em}
+math[display=block]{display:block math;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.55em .1em;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+p:has(>math[display=block]:only-child){margin:1.1em 0;max-width:100%;overflow-x:auto}
+.scroll{overflow:auto;margin:1.4em 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+table{border-collapse:collapse;min-width:100%;background:var(--panel);line-height:1.68;font-size:.9em;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.65em .85em;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+thead th{font-weight:600;background:var(--subtle)}
+td:first-child,th:first-child{min-width:6em}
+#pager{margin-top:52px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:20px 0}
+#pager a{display:block;text-decoration:none;line-height:1.55}
+#pager a:last-child{text-align:right}
+#pager small{display:block;margin-bottom:5px;color:var(--dim)}
+#shade{display:none}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.7em 0}
+.hero a{background:var(--panel);padding:18px 15px;font-size:.93em;line-height:1.45;text-decoration:none;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:6px}
+.hero a:nth-child(2){border-top-color:var(--copper)}
+.hero a:nth-child(3){border-top-color:var(--blue)}
+.hero a:hover{background:var(--subtle)}
+.hero span,.hero b{display:block}
+.hero b{font:600 1.4em/1.25 var(--serif);font-variant-numeric:lining-nums;margin-bottom:8px;color:var(--ink)}
+.hero span{font-size:.82em;color:var(--dim);margin-top:6px}
+.experiment{margin:1.25em 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(13px,2vw,26px);font:16px/1.72 var(--sans)}
+.experiment form,.controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.experiment form button{padding:9px 24px}
+.experiment label{font:14px/1.6 var(--sans);display:grid;gap:5px;color:var(--dim)}
+.experiment input,.experiment select{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.experiment label.grow{flex:1;min-width:min(100%,170px)}
+.experiment .options{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 6px}
+.experiment .pill{font-size:13px;color:var(--dim);padding:4px 10px}
+.experiment .pill[aria-pressed=true]{color:var(--panel)}
+.readout{padding:16px 0 0;margin-top:15px;border-top:1px solid var(--line)}
+.flag{display:inline-block;padding:3px 9px;border-radius:4px;font-size:13px;letter-spacing:.045em;color:var(--teal);background:var(--mint);font-weight:600}
+.flag.lower,.error{color:var(--copper);background:var(--warm)}
+.error{border-radius:8px;padding:10px 14px}
+.answer{font:600 clamp(1.55rem,3vw,2.28rem)/1.43 var(--serif);margin:8px 0 3px;color:var(--teal);overflow-wrap:anywhere}
+.digits{display:block;word-break:break-all;user-select:all;font:14px/1.6 monospace}
+.readout summary{cursor:pointer;color:var(--teal);font-size:.91em;margin-top:12px}
+.readout p{margin:.5em 0}
+.readout li+li{border-top:1px solid var(--line);padding-top:10px}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.metric-grid > div{padding:12px 14px;border:1px solid var(--line);border-radius:8px;line-height:1.5;font-size:.92em}
+.metric-grid b{display:block;margin:3px 0;letter-spacing:.02em;font:600 clamp(1.33rem,2.4vw,1.75rem) var(--serif);font-variant-numeric:tabular-nums}
+.metric-grid .win:first-child{background:var(--mint);border-color:var(--teal)}
+.metric-grid .win:last-child{background:var(--warm);border-color:var(--copper)}
+.metric-grid small{color:var(--dim);display:block}
+.negative{color:var(--teal)}
+.positive{color:var(--copper)}
+.chart{position:relative;margin:15px 0 4px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:15px var(--sans);fill:var(--dim);font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .curve{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.chart .dash{stroke-dasharray:6 5;stroke-width:2}
+.chart-dot{vertical-align:middle;border-radius:50%;display:inline-block;width:.75em;height:.75em;margin-inline-end:6px;background:currentColor}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;margin:.6em 0;color:var(--dim);font-size:.86em}
+#cloud{width:100%;max-width:565px;height:auto;aspect-ratio:1;display:block;margin:14px auto}
+#phase-label{font-variant-numeric:tabular-nums;color:var(--teal)}
+#return-table td,#return-table th,#atom-detail td,#atom-detail th{white-space:nowrap;text-align:right}
+#returns button:disabled{opacity:.45;cursor:not-allowed}
+#return-table td:first-child,#return-table th:first-child,#atom-detail td:first-child,#atom-detail th:first-child{text-align:left}
+.experiment .scroll{margin:1em 0}
+.labjump{display:flex;flex-wrap:wrap;gap:8px 19px;font-size:.91em}
+#location{scroll-margin-top:calc(var(--bar) + 12px)}
+@media (max-width:1190px){
+ .wrap{grid-template-columns:248px minmax(0,1fr);gap:28px}
+ #toc{display:none}
+ main{width:100%;max-width:850px;margin:auto}
+}
+@media (max-width:850px){
+ :root{--bar:60px;--size:17px}
+ .wrap{display:block;padding:0 22px}
+ .bar{padding:0 18px;gap:12px}
+ .bar nav{margin-left:5px}
+ #menu{display:block}
+ #side{display:none;position:fixed;top:var(--bar);left:0;padding:0 18px 28px;max-width:92vw;width:335px;background:var(--page);z-index:32}
+ body.open{overflow:hidden}
+ body.open #side{display:block}
+ body.open #shade{display:block;position:fixed;inset:var(--bar) 0 0;background:#10242362;z-index:31}
+ .hero a{padding:14px 12px}
+}
+@media (max-width:620px){
+ .wrap{padding:0 16px}
+ .bar{padding:0 12px;gap:7px}
+ .brand{gap:5px;font-size:17px;letter-spacing:.03em}
+ .brand svg,.wide,.bar nav a:not([href="#lab"]){display:none}
+ .bar nav{margin:0}
+ .tab,.tools button,#menu{font-size:14px;padding:5px 9px}
+ .tools{gap:4px}
+ .hero{grid-template-columns:1fr;gap:8px}
+ .hero a{display:grid;grid-template-columns:105px auto;align-items:center;padding:12px 13px;border-top:1px solid var(--line);border-left:3px solid var(--teal)}
+ .hero a:nth-child(2){border-top-color:var(--line);border-left-color:var(--copper)}
+ .hero a:nth-child(3){border-top-color:var(--line);border-left-color:var(--blue)}
+ .hero b{grid-row:span 2;font-size:1.25em;margin-bottom:0}
+ .hero span{margin-top:1px}
+ .metric-grid>div{padding:9px;font-size:13px}
+ .metric-grid b{font-size:1.19rem}
+ .chart text{font-size:18px}
+ .experiment{font-size:15px}
+ .experiment form button{padding:8px 15px}
+ h2{font-size:1.34em}
+ footer{align-items:flex-start}
+}
+@media (max-width:365px){
+ .bar{padding:0 7px;gap:5px}
+ .tab,.tools button,#menu{font-size:13px;padding:5px 7px}
+ .wrap{padding:0 12px}
+ .metric-grid{grid-template-columns:1fr}
+}
+@media print{
+ :root,:root[data-theme=dark]{--page:white;--panel:white;--ink:#111;--dim:#333;--teal:#16483f;--line:#bbb;--subtle:#eee;--size:11pt;--bar:0pt;color-scheme:light}
+ header,aside,footer,#pager,#shade,.skip,.labjump,button,.options,.tools,.hero{display:none!important}
+ .wrap,main{display:block;margin:0;padding:0;max-width:none}
+ article{line-height:1.65}
+ h1,h2,h3{break-after:avoid}
+ table,figure,pre,tr,math[display=block]{break-inside:avoid}
+ math[display=block],.scroll,p:has(>math[display=block]:only-child){overflow:visible}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ a{color:inherit;text-decoration:none}
+ .experiment{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<a href="#location" class="skip" id="skip">跳到正文</a>
+<header>
+ <div class="bar">
+  <button id="menu" aria-expanded="false" aria-controls="side">目录</button>
+  <a class="brand" href="#en"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 29H13V21H23V12H33V3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M2 27L32 3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><circle r="2.9" fill="currentColor" cx="13" cy="21"/><circle r="2.9" fill="currentColor" cx="23" cy="12"/></svg>取整以后</a>
+  <nav aria-label="主导航"><a class="tab" href="#en">English</a><a class="tab" href="#README">中文</a><a class="tab" href="#lab">Lab<span class="wide"> · 实验</span></a></nav>
+  <div class="spacer"></div>
+  <div class="tools">
+   <button id="font" aria-label="切换正文字号" title="切换正文字号">字<span class="wide">号</span></button>
+   <button id="theme" aria-label="切换浅色和深色">夜间</button>
+   <button class="wide" id="print" title="打印当前文章">打印</button>
+  </div>
+ </div>
+ <div id="progress" aria-hidden="true"></div>
+</header>
+<div id="shade"></div>
+<div class="wrap">
+ <aside id="side" aria-label="全文检索和文章目录">
+  <div class="find">
+   <input type="search" id="query" aria-label="搜索全部文章" placeholder="Search · 搜索全文  /" autocomplete="off" maxlength="100">
+   <div id="status" aria-live="polite"></div>
+  </div>
+  <nav id="nav" aria-label="文章列表"></nav>
+ </aside>
+ <main id="location" tabindex="-1">
+  <div class="kicker" id="part"></div>
+  <article id="page"><noscript>此读本需要 JavaScript 来装入正文和本地实验。也可直接阅读随附的 Markdown 文稿。</noscript></article>
+  <nav id="pager" aria-label="上一篇和下一篇"></nav>
+  <footer><span>乘积取整研究 · 研究读本<br>文内实验在本机运行</span><a href="#verification">核验范围</a><button id="top">回到顶部 ↑</button></footer>
+ </main>
+ <aside id="toc" aria-label="本篇目录"><div class="topic">本篇目录</div><nav id="outline"></nav><div id="chapterData" class="note"></div></aside>
+</div>
+<template id="experiments">
+ <h1>在跳点附近做实验</h1>
+ <p>总和只增加一点，有时会同时改变许多乘积的整数部分。试着把总和从 4.95 推到 5，再看同样的突变怎样出现在概率曲线上。</p>
+ <nav class="labjump"><a href="#lab/1">算最高分</a><a href="#lab/2">算最长等待</a><a href="#lab/3">找交点</a><a href="#lab/4">看四个原子</a><a href="#lab/5">找回归</a></nav>
+ <h2>01　给定总和，最多得几分？</h2>
+ <p>把总和拆成任意有限个非负实数。选取 <i>r</i> 个不同下标相乘，逐个向下取整后加总。原题取 <i>r</i> = 2。</p>
+ <section class="experiment">
+  <form id="evaluate">
+   <label>阶数 r<input type="number" min="2" max="1200" step="1" id="order" value="2" required style="width:94px"></label>
+   <label class="grow">总和 t<input type="text" id="total" maxlength="96" value="8.9" required autocomplete="off" spellcheck="false"></label>
+   <button type="submit" class="primary">计算</button>
+  </form>
+  <div class="options" id="examples">
+   <button class="pill" data-r="2" data-t="8.9">原题 8.9</button><button class="pill" data-r="3" data-t="4.95">三阶 4.95</button><button class="pill" data-r="3" data-t="4.99999">三阶 4.99999</button><button class="pill" data-r="3" data-t="5">三阶 5</button><button class="pill" data-r="1000" data-t="5600/3">同步升阶</button><button class="pill" data-r="1000" data-t="23099.92">十项进位</button>
+  </div>
+  <div class="note">支持 2 至 1200 阶，输入整数、小数或分数。高阶中间区间会标明保证范围。</div>
+  <div id="score" class="readout" aria-live="polite"></div>
+ </section>
+ <p class="note">二阶用原项目的最低成本公式。高阶若仅得到可行构造，会同时列出连续上界的整数部分。未用完的总和可加到任意一项。<a href="#verification">了解判定方法</a></p>
+ <h2>02　从任意正分出发，还要等多久？</h2>
+ <p>每次取两项。再多要 <i>h</i> 分的最长等待，恰好等于从总和 2 开始，攒到第 <i>h</i> + 1 分所需的增量。</p>
+ <section class="experiment">
+  <form id="waiting"><label class="grow">还想多拿的分数 h<input type="text" inputmode="numeric" id="extra" maxlength="64" value="30" required autocomplete="off"></label><button type="submit" class="primary">算等待</button></form>
+  <div class="options" id="targets"><button class="pill" data-h="1">再要 1 分</button><button class="pill" data-h="30">再要 30 分</button><button class="pill" data-h="212">第 213 分</button></div>
+  <div id="wait-result" class="readout" aria-live="polite"></div>
+  <div id="wait-plot" class="chart"></div>
+  <div class="note">横轴是多要的分数，纵轴是最长等待。台阶持平表示同一组坐标一次越过了几个得分目标。</div>
+ </section>
+ <p class="note"><a href="#gaps">最坏等待的证明</a>　<a href="#metric">为什么它定义了整数上的距离</a></p>
+ <h2>03　概率上界在哪里换形？</h2>
+ <p>独立抽取 <i>k</i> 个同分布、均值为 0、方差为 1 的数。总和至少为 √(<i>kC</i>) 的概率，最大能有多大？改变样本数，观察蓝绿色和橙色曲线何时交换高低。</p>
+ <section class="experiment">
+  <div class="controls">
+   <label>样本数 k<select id="samples"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>10</option><option>25</option><option>50</option><option>100</option><option>1000</option><option value="inf">∞ 极限</option></select></label>
+   <label class="grow">门槛参数 <output for="phase" id="phase-label"></output><input type="range" id="phase" min="0.02" max="3.4" step="0.001" value="1.1"></label>
+   <button id="meet">移到交点</button>
+  </div>
+  <div id="phase-plot" class="chart"></div>
+  <div class="legend"><span class="negative"><i class="chart-dot"></i>零次负跳</span><span class="positive"><i class="chart-dot"></i>至少一次正跳</span><span>灰虚线为一般单侧方差界</span></div>
+  <div id="phase-result" aria-live="polite"></div>
+ </section>
+ <p class="note">曲线用浮点数绘制。∞ 表示样本数趋于无穷的极限，也给出无穷可分分布的精确上界。<a href="#iid_small">有限样本</a>　<a href="#id_variation">泊松极限</a>　<a href="#star_fixed">返回乘积问题</a></p>
+ <h2>04　四条斜线从哪里来？</h2>
+ <p>原题在整数总和处的涨分除以该整数，记作 <i>L</i>。从这个位置再多拿三分的等待，记作 <i>R</i>。同一个根式分支同时决定两者时，<i>L</i> + <i>R</i> 会钉在一个点上。</p>
+ <section class="experiment">
+  <div class="controls">
+   <label>相位样本数<select id="amount"><option value="10000">1 万</option><option value="60000" selected>6 万</option><option value="120000">12 万</option></select></label>
+   <label class="grow">显示<select id="layer"><option value="-1">全部点</option><option value="4">连续部分</option><option value="0">原子一</option><option value="1">原子二</option><option value="2">原子三</option><option value="3">原子四</option></select></label>
+  </div>
+  <canvas id="cloud" width="1100" height="1100" role="img" aria-label="整数相位生成的涨分与等待散点图，表格列出四条斜线上各点的总比例"></canvas>
+  <div class="note">横轴为归一涨分 L，纵轴为等待 R。灰点是连续部分。可筛出最稀少的第三条斜线。</div>
+  <div class="scroll" id="atom-detail" aria-live="polite"></div>
+  <div id="atom-summary" class="note"></div>
+ </section>
+ <p class="note">这里将从 2 起的连续整数代入五个相位的极限公式，没有逐项计算有限整数处的真实分数。样本占比与极限概率会有差异。<a href="#pair_duality">四个原子和两个空档的证明</a></p>
+ <h2>05　完整星输了，还能再赢吗？</h2>
+ <p>从整数总和 <i>n</i> 往下走，每个乘积用 <i>n − k</i> 项。每下调一层，完整星就多指定一个必须参加的坐标。「新」表示另一种构造领先，「星」表示完整星领先。试着找一次<strong>连赢两层后才回落</strong>的情形。</p>
+ <section class="experiment">
+  <form id="return-form">
+   <label>漏项数 k<select id="omitted"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>15</option><option>19</option><option>20</option><option>25</option><option>30</option><option>50</option><option>100</option><option>250</option><option>1000</option></select></label>
+   <label class="grow">整数 n<input type="number" min="10000" max="1000000000" step="1" id="population" value="1000022" required></label>
+   <button type="submit" class="primary">看这八层</button>
+  </form>
+  <div class="options" id="returns">
+   <button type="button" class="pill" data-look="1">找新星新</button>
+   <button type="button" class="pill" data-look="2">找新新星新</button>
+   <button type="button" class="pill" data-look="3">找新星星新</button>
+  </div>
+  <div class="note">按钮向后找下一个例子。灰色表示这里的极限规律排除了该模式。</div>
+  <div class="readout" id="return-result" aria-live="polite"></div>
+  <div class="chart" id="return-chart"></div>
+  <div class="legend"><span class="positive"><i class="chart-dot"></i>新构造领先</span><span class="negative"><i class="chart-dot"></i>完整星领先</span></div>
+  <div class="scroll" id="return-table"></div>
+  <p class="minor" id="return-summary" aria-live="polite"></p>
+  <div class="note">表中样本从 n = 1,000,000 起连续取 6 万个整数。理论频率按固定 k 计算。</div>
+ </section>
+ <p class="note">柱高是归一化分差的渐近式，有限 n 的最后几分仍要比较精确门槛。相位靠近断点或 k 相对 n 偏大时尤其要谨慎。<a href="#star_return">回归的三种模式</a>　<a href="#star_fixed_second">逐分判别</a></p>
+</template>
+<script id="library" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
