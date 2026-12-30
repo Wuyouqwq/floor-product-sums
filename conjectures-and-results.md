@@ -4,7 +4,9 @@ Let $n\ge2$ and $t\ge0$. Take nonnegative real numbers $x_1,\ldots,x_n$ with $T(
 
 [Open questions and conjectures](reader.html#goals/open) · [Look up a target](reader.html#score/2713) · [Look up a count](reader.html#inverse/13) · [Problem and conventions](00-problem-and-methods.md)
 
-For $\sum_{i\lt j}\lfloor x_ix_j+c\rfloor$ with $0\le c\lt1$, see the [shifted results](05-shifted-products/results.md), [one-parameter formula](05-shifted-products/inverse/by-length.md) and [open questions](05-shifted-products/results.md#open-questions). The tables below concern the original problem at $c=0$.
+For $\sum_{i\lt j}\lfloor x_ix_j+c\rfloor$ with $0\le c\lt1$, see the [shifted results](05-shifted-products/results.md), [one-parameter formula](05-shifted-products/inverse/by-length.md) and [open questions](05-shifted-products/results.md#open-questions). The tables below concern the original pair problem at $c=0$.
+
+The [six-row formula](05-shifted-products/forward/six-rows.md) computes both directions of the original problem. For higher-order products, start with the [scope of the exact formulas](06-higher-products/README.md), [the onset question](06-higher-products/linear.md) and the [proof guide](06-higher-products/proof-guide.md). The [power-moment question](06-higher-products/moments.md) remains open in part of the range $1\lt p\lt2$.
 
 ## Notation and scope of the proofs
 

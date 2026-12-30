@@ -1,6 +1,6 @@
 # Extremal sums of floored pairwise products
 
-English · [简体中文](#中文导读) · [Shifted products / 取整前平移](../05-shifted-products/README.md)
+English · [简体中文](#中文导读) · [Shifted products / 取整前平移](../05-shifted-products/README.md) · [Higher products / 任意阶乘积](../06-higher-products/README.md)
 
 Let $x_1,\ldots,x_n$ be nonnegative real numbers, with $n\ge2$ and $\sum_i x_i=t$. **For a fixed sum $t$, how large can the following expression be?**
 
@@ -119,6 +119,20 @@ Replace each $\lfloor x_ix_j\rfloor$ by $\lfloor x_ix_j+c\rfloor$, with $0\le c\
 Move $c$ slightly in either direction and none of the minimizers scores 79. In fact, [only this one positive shift](../05-shifted-products/results.md#three-answers-at-the-same-sum) lets a minimizer hit 79 exactly.
 
 [For the shifted problem](../05-shifted-products/README.md), we can [find every minimizer for each positive shift below one](../05-shifted-products/inverse/all-targets.md). To recover a minimizer with the highest score, [one integer parameter suffices](../05-shifted-products/inverse/by-length.md) in each of 36 families. Given the target and the shift, that parameter is simply the number of positive entries.
+
+For the original problem, [six rows and three columns](../05-shifted-products/forward/six-rows.md) now give both the maximum at a fixed total and the minimum total at a fixed target. For rational $c$ and rational $t^2$, the shifted maximum takes at most [six integer square roots](../05-shifted-products/forward/six-roots.md).
+
+## What if we multiply three coordinates at a time?
+
+Allow any finite number of nonnegative coordinates with sum $t$. Add the floors of the products over all triples of distinct indices. Which maxima occur just before $t=5$?
+
+| $t$ | 4.95 | 4.99999 | 5 |
+|---|---:|---:|---:|
+| Maximum over all lengths | 6 | 7 | 10 |
+
+The maximum skips 8 and 9. The [first jumps](../06-higher-products/README.md) have a formula for **every order**. For sufficiently large totals, [at most six branches](../06-higher-products/higher-orders.md) give the maximum and an optimizer. One sequence of thresholds first appears at order **360**.
+
+How large is sufficiently large? At order 1,000 and total $5600/3$, [a different construction](../06-higher-products/linear.md) beats the table by more than 4.6%. The [finite algorithm](../06-higher-products/higher-orders.md) covers the remaining range in principle. The [calculator](../06-higher-products/reproduce.md) distinguishes exact answers from lower bounds.
 
 [Full introduction](../README.md) · [Ten-page PDF](../floor-product-sums.pdf) · [Minimum-sum formula](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [Guide to the proofs](../03-unrestricted-dimension/proofs/README.md) · [Corrections to the large table](../04-computations/corrections-through-one-trillion.md) · [Reproducing the calculations](../lab/README.md)
 
@@ -246,6 +260,20 @@ python -B -X utf8 lab/math_ai/theory/prices.py 2038 --three --count
 
 [平移问题](../05-shifted-products/README.md#中文)给出了正平移时[求全部最优解的公式](../05-shifted-products/inverse/all-targets.md)。如果只想求一组在最小总和下得分最高的解，给定目标和平移量后，[36 族构造都能用同一个整数参数表示](../05-shifted-products/inverse/by-length.md)，这个参数就是正坐标的个数。
 
-[完整导读](../README.md) · [十页 PDF](../floor-product-sums.pdf) · [最小和公式](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [证明路线](../03-unrestricted-dimension/proofs/README.md) · [大表的修正](../04-computations/corrections-through-one-trillion.md) · [复算方法](../lab/README.md)
+回到原题，[六行三列的表](../05-shifted-products/forward/six-rows.md)就能同时求出固定总和时的最大值、固定目标时的最小总和。如果 $c$ 和 $t^2$ 都是有理数，求平移后的最大值至多需要[六次整数开方](../05-shifted-products/forward/six-roots.md)。
+
+### 如果每次乘三个数呢？
+
+设非负实数的总和为 $t$，项数任意。把每三个不同下标对应的乘积分别向下取整，再求和。总和快到 5 时，最大值是多少？
+
+| $t$ | 4.95 | 4.99999 | 5 |
+|---|---:|---:|---:|
+| 项数不限时的最大值 | 6 | 7 | 10 |
+
+最大值直接跳过了 8 和 9。[最初几个跳点](../06-higher-products/zh/proofs/finite.md)的公式对**任意阶**都成立。总和充分大时，只需[比较至多六支](../06-higher-products/zh/proofs/all_orders.md)，就能求出最大值和一组最优解。其中一列门槛直到**第 360 阶**才出现。
+
+多大才算充分大？取第 1,000 阶，总和为 $5600/3$，[另一组构造](../06-higher-products/zh/proofs/dense_order.md)能比这张表多得 4.6% 以上。[有限算法](../06-higher-products/zh/proofs/finite.md)在理论上覆盖中间区间，[现有程序](../06-higher-products/zh/verification.md)会区分精确值和构造下界。
+
+[任意阶中文导读](../06-higher-products/zh/README.md) · [完整导读](../README.md) · [十页 PDF](../floor-product-sums.pdf) · [最小和公式](../03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) · [证明路线](../03-unrestricted-dimension/proofs/README.md) · [大表的修正](../04-computations/corrections-through-one-trillion.md) · [复算方法](../lab/README.md)
 
 > 这是一份 AI 参与研究、计算和写作的研究稿，尚未经过外部同行复核。欢迎指出具体的证明疑点、反例或相关文献。

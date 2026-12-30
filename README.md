@@ -1,6 +1,6 @@
 # Extremal sums of floored pairwise products
 
-English · [简体中文](#中文导读) · [Shifted products / 取整前平移](05-shifted-products/README.md)
+English · [简体中文](#中文导读) · [Shifted products / 取整前平移](05-shifted-products/README.md) · [Higher products / 任意阶乘积](06-higher-products/README.md)
 
 Let $n\ge2$, and let $x_1,\ldots,x_n$ be nonnegative real numbers with $x_1+\cdots+x_n=t$. **For fixed $t$, how large can the sum of the pairwise products be if we round each product down before adding? Which vectors attain the maximum?**
 
@@ -149,6 +149,22 @@ To list the three vectors, run this command from the repository root with Python
 python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
 ~~~
 
+For the original problem, [six rows and three columns](05-shifted-products/forward/six-rows.md) now give both the maximum at a fixed total and the minimum total at a fixed target. For rational $c$ and rational $t^2$, the shifted maximum takes at most [six integer square roots](05-shifted-products/forward/six-roots.md).
+
+A different surprise occurs when the shift varies. Let $\tau_1(M)$ be the first shift at which the winning label changes. Starting at $M=67$, list the targets satisfying $M\tau_1(M)\le1/8$. The first 242 contain no run of three consecutive integers. Then comes [a run whose length has 703 digits](05-shifted-products/inverse/sharp/critical.md).
+
+## What if we multiply three coordinates at a time?
+
+Allow any finite number of nonnegative coordinates with sum $t$. Add the floors of the products over all triples of distinct indices. Which maxima occur just before $t=5$?
+
+| $t$ | 4.95 | 4.99999 | 5 |
+|---|---:|---:|---:|
+| Maximum over all lengths | 6 | 7 | 10 |
+
+The maximum skips 8 and 9. The [first jumps](06-higher-products/README.md) have a formula for **every order**. For sufficiently large totals, [at most six branches](06-higher-products/higher-orders.md) give the maximum and an optimizer. One sequence of thresholds first appears at order **360**.
+
+How large is sufficiently large? At order 1,000 and total $5600/3$, [a different construction](06-higher-products/linear.md) beats the table by more than 4.6%. The [finite algorithm](06-higher-products/higher-orders.md) covers the remaining range in principle. The [calculator](06-higher-products/reproduce.md) distinguishes exact answers from lower bounds.
+
 ### Further reading
 
 [PDF introduction](floor-product-sums.pdf) · [Offline reader and calculator](reader.html) · [Guide to the proofs](03-unrestricted-dimension/proofs/README.md) · [Reproduce the examples](lab/README.md)
@@ -160,6 +176,7 @@ python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
 | [03 Unrestricted dimension](03-unrestricted-dimension/README.md) | The [general formula](03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md) computes $g(M)$ by comparing 52 families of constructions, with one extra case at $M=213$. [Attainment](03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md) and [counting](03-unrestricted-dimension/02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md) determine whether $N(M)$ vanishes and give its value. |
 | [04 Computations](04-computations/corrections-through-one-trillion.md) | [Exact results for the first 381 targets](04-computations/exact-results-through-381.md) and statistics for $M\le10^{12}$. The original candidate table overestimated $g(M)$ at 1,141 targets. |
 | [05 Shifted products](05-shifted-products/README.md) | [Maximum at a fixed sum](05-shifted-products/forward/README.md), [minimum at a fixed target](05-shifted-products/inverse/README.md), [proof guide](05-shifted-products/proofs.md) and [offline reader](05-shifted-products/reader.html). |
+| [06 Higher products](06-higher-products/README.md) | [Waiting times](06-higher-products/gaps.md), [integer layers](06-higher-products/stars.md), [probability](06-higher-products/probability.md), [deductions](06-higher-products/deductions.md), [proof guide](06-higher-products/proof-guide.md) and [offline reader](06-higher-products/reader.html). |
 
 ### Verification
 
@@ -327,6 +344,22 @@ g(381)=15\sqrt2+\frac{17}{\sqrt5},
 python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
 ~~~
 
+回到原题，[六行三列的表](05-shifted-products/forward/six-rows.md)就能同时求出固定总和时的最大值、固定目标时的最小总和。如果 $c$ 和 $t^2$ 都是有理数，求平移后的最大值至多需要[六次整数开方](05-shifted-products/forward/six-roots.md)。
+
+平移量变化时还有一个意外。记 $\tau_1(M)$ 为最优类型第一次改变时的平移量。从 $M=67$ 开始找满足 $M\tau_1(M)\le1/8$ 的目标。前 242 个里连三个连续整数都找不到。紧接着就出现一段连续整数，[这段的长度有 703 位](05-shifted-products/inverse/sharp/critical.md)。
+
+### 如果每次乘三个数呢？
+
+设非负实数的总和为 $t$，项数任意。把每三个不同下标对应的乘积分别向下取整，再求和。总和快到 5 时，最大值是多少？
+
+| $t$ | 4.95 | 4.99999 | 5 |
+|---|---:|---:|---:|
+| 项数不限时的最大值 | 6 | 7 | 10 |
+
+最大值直接跳过了 8 和 9。[最初几个跳点](06-higher-products/zh/proofs/finite.md)的公式对**任意阶**都成立。总和充分大时，只需[比较至多六支](06-higher-products/zh/proofs/all_orders.md)，就能求出最大值和一组最优解。其中一列门槛直到**第 360 阶**才出现。
+
+多大才算充分大？取第 1,000 阶，总和为 $5600/3$，[另一组构造](06-higher-products/zh/proofs/dense_order.md)能比这张表多得 4.6% 以上。[有限算法](06-higher-products/zh/proofs/finite.md)在理论上覆盖中间区间，[现有程序](06-higher-products/zh/verification.md)会区分精确值和构造下界。
+
 #### 继续阅读
 
 [数学导读 PDF](floor-product-sums.pdf) · [离线阅读与查询](reader.html) · [证明路线](03-unrestricted-dimension/proofs/README.md) · [复核算例](lab/README.md)
@@ -338,6 +371,7 @@ python -B -X utf8 05-shifted-products/inverse/inverse.py 79 1/5 --ties
 | [03　不限维数](03-unrestricted-dimension/README.md) | [统一公式](03-unrestricted-dimension/01-minimum-sum/minimum-sum-formula.md)将 $g(M)$ 的计算化为比较 52 类构造，另计 $M=213$ 的特例。[等式可行性](03-unrestricted-dimension/01-minimum-sum/when-exact-optimizers-do-not-exist.md)与[计数公式](03-unrestricted-dimension/02-counts-and-inverse-questions/from-the-minimum-sum-to-the-count.md)分别回答 $N(M)$ 是否为零、具体是多少。 |
 | [04　大计算表与发现](04-computations/corrections-through-one-trillion.md) | [前 381 个目标值的精确结果](04-computations/exact-results-through-381.md)与 $M\le10^{12}$ 的统计。旧候选表在 1,141 个目标值上高估了 $g(M)$。 |
 | [05　取整前平移](05-shifted-products/README.md#中文) | [固定总和求最大值](05-shifted-products/forward/README.md)、[固定目标求最小和](05-shifted-products/inverse/README.md#中文)、[证明目录](05-shifted-products/proofs.md)与[离线阅读版](05-shifted-products/reader.html)。 |
+| [06　任意阶乘积](06-higher-products/zh/README.md) | [最长等待](06-higher-products/zh/proofs/gaps.md)、[整数前的台阶](06-higher-products/zh/proofs/star_fixed.md)、[概率极值](06-higher-products/zh/proofs/iid_small.md)、[扣减问题](06-higher-products/zh/shift.md)、[中文证明目录](06-higher-products/zh/guide.md)与[离线读本](06-higher-products/reader.html)。 |
 
 #### 如何复核
 

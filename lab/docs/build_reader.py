@@ -33,6 +33,7 @@ from math_ai.theory.verify_unrestricted import Stage, RANGES, prove, critical
 
 TARGET = ROOT / "reader.html"
 SHIFTED = "05-shifted-products"
+HIGHER = "06-higher-products"
 GITHUB_INTRO = ".github/README.md"
 BUNDLE = ROOT / "发布" / "floor-product-sums.zip"
 STATES = ("Open", "Conjecture", "Proved", "Computer-assisted", "Finite check", "Conditional", "Disproved")
@@ -549,6 +550,12 @@ def publication_files():
         for path in sorted((ROOT / SHIFTED / section).rglob("*")):
             if path.is_file() and path.suffix in {".md", ".py", ".cs"}:
                 yield path.relative_to(ROOT).as_posix()
+    for name in ("orders.py", "triple.py", "verify.py", "reader.html", "reader/app.js",
+                 "reader/book.html", "reader/browser_check.py", "reader/build.py",
+                 "reader/calculator.js", "reader/check.py"):
+        yield f"{HIGHER}/{name}"
+    for path in sorted((ROOT / HIGHER).rglob("*.md")):
+        yield path.relative_to(ROOT).as_posix()
     yield from (
         ".gitignore", GITHUB_INTRO, TARGET.name, "floor-product-sums.pdf", "lab/.gitignore", "lab/pyproject.toml",
         "lab/docs/build_reader.py", "lab/docs/reader.html", "lab/docs/handbook.tex",
@@ -693,6 +700,8 @@ def check_sources():
     require(all(page in sections for _, page, _ in REPORTS), "historical category points to an unknown article")
     subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / SHIFTED / "reader/build.py"),
                     "--check"], check=True)
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / HIGHER / "reader/build.py"),
+                    "--sources"], check=True)
     print(f"All {len(listed)} articles reachable from the main guide. Checked {total:,} local links and {len(archive())} historical summaries.")
     print(f"Checked {intro_links} additional local links in the short GitHub introduction.")
     print(f"Checked syntax in {blocks} complete Python examples. Found {fragments} fragments. No code executed.")
@@ -705,7 +714,7 @@ def source_digest(files):
     digest = hashlib.sha256()
     for name in files:
         # The companion book checks its own digest. Its pages open in a separate book.
-        if name.startswith(SHIFTED + "/"):
+        if name.startswith((SHIFTED + "/", HIGHER + "/")):
             continue
         if name != TARGET.name and name.endswith((".md", ".py", ".json", ".html", ".cs")):
             digest.update(name.encode() + b"\0")

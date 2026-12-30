@@ -6,6 +6,8 @@ In `lab/`, run `python -B -X utf8 -m math_ai` to see six examples with full comm
 
 For products shifted by $c$ before rounding, use the [separate reproduction guide](../05-shifted-products/reproduce.md). From the repository root, run `python -B -X utf8 05-shifted-products/inverse/by_length.py 381 1/65`. The minimum is attained by a list of length 19, with multiplicities 15 and 3 and one additional entry.
 
+For products of three or more coordinates, see the [higher-order examples and verification guide](../06-higher-products/reproduce.md). From the repository root, run `python -B -X utf8 06-higher-products/orders.py 3 4.99999` for the exact answer 7. The same code labels unproved scores as lower bounds.
+
 ## Start with target 2,713
 
 Open PowerShell in the project root and paste the following lines in order. Run the first line once. All subsequent commands assume you are in `lab/`. In another shell you can replace the first line with `cd lab`. Substitute `python3` if that is the command for Python on your system.
@@ -185,7 +187,7 @@ When renaming an article, update its links and the topic paths in `report-index.
 
 The short GitHub home page is `.github/README.md`. The package includes it and checks its links separately. The offline reader starts from `README.md` in the project root. Check both entry points when changing a featured example.
 
-The shifted problem has its own [proof index](../05-shifted-products/proofs.md) and [reader](../05-shifted-products/reader.html). From `lab/` run `python -B -X utf8 ../05-shifted-products/reader/build.py` after editing that chapter. The main source check verifies the shifted reader as well. Both readers and their sources are in the reading package.
+The shifted problem has its own [proof index](../05-shifted-products/proofs.md) and [reader](../05-shifted-products/reader.html). From `lab/` run `python -B -X utf8 ../05-shifted-products/reader/build.py` after editing that chapter. The main source check verifies the shifted reader as well. The [higher-order reader](../06-higher-products/reader.html) combines the English articles with the full [Chinese proof collection](../06-higher-products/proof-guide.md). To update it from `lab/`, run `python -B -X utf8 ../06-higher-products/reader/build.py`. The main check validates its source digest. All three readers and their sources are in the reading package.
 
 Finally run `python -B -X utf8 docs/build_reader.py --pack` to create or replace the reading package under `发布/` in the project root. The builder checks the reader against the current articles and programs, then verifies the resulting archive. It includes the articles, reader, PDF, source code and historical summaries. It excludes `存档/`, `lab/data/`, build caches and experiment output. Packaging writes local files only. When adding a file type, check the inclusion rules in `publication_files`.
 
