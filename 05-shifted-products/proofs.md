@@ -42,6 +42,13 @@ removed. Local letters in an individual proof are defined there.
 The real optimization variable is a finite list of unrestricted length. Keep the sum units fixed within a comparison.
 
 - **Problem and algorithms**　[Forward overview](forward/README.md) · [Inverse overview](inverse/README.md) · [Evaluating a target or switch](inverse/queries.md)
+- **One table for the original problem**　[Six rows, three columns, both directions](forward/six-rows.md)
+- **Direct evaluation with a shift**　[Six roots for the maximum](forward/six-roots.md) · [Six costs and a short correction rule](inverse/compact.md) · [Both endpoints of a plateau](forward/plateau.md)
+- **Reusing the roots**　[Five initial roots and the price filter](inverse/roots.md) · [Four fixed radicals and repeated queries](forward/four-roots.md)
+- **From one target to all shifts**　[Shared indices and lengths](inverse/prepare.md) · [Bracketing the switches by tangents](inverse/sharp/tangent.md)
+- **A short alternative**　[Six pairs and two inverse comparisons](inverse/six-pairs.md)
+- **Error in the minimum**　[Sharp constant and two transitions](inverse/pair-error.md) · [Two scales in the distribution](inverse/pair-frequencies.md)
+- **Restricting the number of values**　[Sharp losses](forward/few-values.md) · [First example](forward/first-four-values.md) · [Frequencies](forward/few-values-density.md) · [Values required at a given target](inverse/required-values.md)
 - **Existence and inversion**　[Finite construction](inverse/finite-method.md) · [All targets and all minimizers](inverse/all-targets.md) · [Exact equality and perturbation](inverse/tailopt/exact-targets.md)
 - **The value at fixed sum**　[Direct theorem from row 45](forward/19-main.md) · [Extension to every row](forward/08-effective.md) · [Uniform catalogue and exact arithmetic](inverse/stability/uniform-catalogue.md)
 - **Integer labels**　[Two forward evaluations](inverse/cert/integer-menu.md) · [One inverse word](inverse/cert/inverse-menu.md) · [All longest partitions](inverse/sharp/longest-ties.md)
@@ -119,14 +126,26 @@ These lemmas reduce a large list to many exact copies of one value and a residua
 A switch of analytic formula can occur without a change of main label. The 32 typical paths and 64 possible descending paths concern different sets of targets.
 
 - **Label order**　[All targets above 66](inverse/sharp/all-paths.md) · [Seven labels and their occurrence](inverse/seven-rows.md) · [A path through every label](inverse/seven-example.md) · [The density-one result](inverse/plusone/inverse-switches.md)
+- **Where each path occurs**　[Three positions suffice](inverse/sharp/positions.md) · [One probability formula for every path](inverse/sharp/path-law.md)
+- **Timing of switches**　[How early can the labels change?](inverse/sharp/early-switches.md) · [The shortest span of six changes](inverse/sharp/seven-window.md)
+- **Very early first changes**　[Five equations and the first long run](inverse/sharp/critical.md) · [An exact count in logarithmically many steps](inverse/sharp/critical-count.md) · [Gaps between runs](inverse/sharp/critical-gaps.md) · [Five possible thresholds for growth](inverse/sharp/critical-thresholds.md)
 - **Shape of the minimum**　[Nine pieces and first example](inverse/sharp/pieces.md) · [Degree 16](inverse/sharp/degrees.md) · [Strict concavity and its sharp power](inverse/sharp/curvature.md)
 - **Other statistics can reverse**　[Eight actual scores](inverse/sharp/score-range.md) · [Largest individual pair score](inverse/maxgain/edge-reversal.md)
+- **The two roundings**　[Joint distribution of the scores](inverse/sharp/score-law.md) · [Independence of the phases](inverse/sharp/joint-rounding.md) · [Residues and common divisors](inverse/sharp/score-arithmetic.md)
+- **As the target moves**　[All 120 orders in short intervals](inverse/sharp/score-windows.md) · [How the crossings fluctuate](inverse/sharp/switch-fluctuations.md) · [Left and right moves](inverse/sharp/switch-motion.md)
+- **One function for many targets**　[Common plateaus](inverse/common.md) · [Counting distinct functions](inverse/sharp/common-count.md) · [Three exact scores](inverse/sharp/common-three.md)
+- **Finding its endpoints**　[At most three shifts, with three examples forcing the bound](inverse/sharp/three-shifts.md)
+- **How long can a common plateau be?**　[Odd and even lengths](inverse/sharp/square-steps.md) · [Two length scales](inverse/sharp/common-widths.md) · [The record and its error](inverse/sharp/common-records.md)
 
 ## 10. Ties and coordinates · 并列解与坐标数
 
 A count of lists at one minimum, a count of scores and a count of graphs on a plateau answer separate questions.
 
 - **Sharp bounds**　[The bounds 11, 8, 6](inverse/ties.md) · [Length, distinct values and 36 examples](inverse/sharp/coordinates.md) · [Rows 12–999](inverse/sharp/ties-middle.md)
+- **Distinct scores at one minimum**　[Four is sharp](inverse/sharp/four-hits.md) · [Which shifts and how often they repeat](inverse/sharp/four-hits-shifts.md) · [Counting the plateaus](inverse/sharp/four-hits-density.md)
+- **Four scores in detail**　[Gap patterns](inverse/sharp/four-hits-gaps.md) · [When the fourth repeats a score](inverse/sharp/four-hits-collisions.md) · [Overlapping plateaus](inverse/sharp/four-hits-overlap.md)
+- **Ties over an interval of shifts**　[The 19 progressions](inverse/sharp/persistent-ties.md) · [Frequencies at every threshold](inverse/sharp/tie-frequencies.md)
+- **When the bounds are attained**　[Rational shifts](inverse/sharp/rational-records.md) · [First occurrences](inverse/sharp/first-records.md) · [Their frequencies](inverse/sharp/record-density.md) · [Nonsquare terms](inverse/sharp/nonsquare-count.md)
 - **Examples attaining the bounds**　[Labels 7 and 6](inverse/sharp/seven-six.md) · [Labels 6 and 3](inverse/sharp/eleven-three.md) · [Six at a jump](inverse/sharp/endpoint-ties.md)
 - **Excluding a triple price**　[Large targets](inverse/sharp/row-ties.md) · [Rational shifts](inverse/sharp/rational-bounds.md) · [Irrational shifts](inverse/sharp/irrational-bounds.md)
 - **Finite improvements**　[Rational from 10,000](inverse/sharp/rational-small.md) · [Irrational from 10,000](inverse/sharp/irrational-small.md) · [Rational from 1,000](inverse/sharp/rational-thousand.md) · [Irrational from 1,000](inverse/sharp/irrational-thousand.md)
@@ -136,6 +155,8 @@ A count of lists at one minimum, a count of scores and a count of graphs on a pl
 Count one representative per target. Specify how many multiplicities may vary. The exact all-shift count uses inverse completeness, while several lower bounds need only the displayed witnesses.
 
 - **Results**　[Why 53 and 19 are both sharp](inverse/zero-shift.md) · [Full two-multiplicity count](inverse/closure.md) · [First target forcing all 36](inverse/sharp/first-thirty-six.md)
+- **Allowing a few points of loss**　[Sharp counts and constructions](inverse/additive.md) · [Lower bounds](inverse/sharp/additive-lower.md) · [The obstruction at 213](inverse/sharp/near-213.md) · [Allowances growing with the shift scale](inverse/scaling/additive-families.md)
+- **A fixed number of families**　[Least leading error](inverse/scaling/fixed-size.md) · [Lower bounds for arbitrary families](inverse/scaling/fixed-size-lower.md) · [Eleven points and nested radicals](inverse/scaling/family-staircase.md) · [Plateau lengths, degrees and limiting law](inverse/scaling/family-statistics.md)
 - **One integer parameter**　[Both counts from the length](inverse/by-length.md) · [How many rules without a target?](inverse/length-limits.md)
 - **One free multiplicity**　[Leading asymptotic](inverse/plusone/family-count.md) · [Counting error](inverse/scaling/family-error.md)
 - **Two free multiplicities**　[Common table](inverse/sharp/one-table.md) · [Thirty for a late range](inverse/sharp/two-multiplicities.md) · [Necessity at 34 targets](inverse/sharp/forced.md) · [Rotation argument](inverse/sharp/effective-lower.md)
@@ -172,7 +193,7 @@ For a fixed target, vary the positive shift and ask whether a minimizing list sc
 
 - **Exact set**　[At most three components](inverse/sharp/exact-components.md) · [Leading count](inverse/sharp/exact-density.md) · [Original holes persist](forward/23-zero.md)
 - **Double counting**　[Logarithmic correction](forward/24-count.md) · [Overlap of winning labels](forward/24-pairs.md) · [Certified integrals](forward/24-constants.md)
-- **Three components**　[Lower bound](forward/25-products.md) · [General upper bound](forward/25-determinant.md) · [First two targets in each row](forward/25-two.md) · [Equal offsets](forward/25-equal.md)
+- **Three components**　[Lower bound](forward/25-products.md) · [Determinant estimate](forward/25-determinant.md) · [Improved upper bound](forward/25-grouped.md) · [First two targets in each row](forward/25-two.md) · [Equal offsets](forward/25-equal.md)
 
 ## 16. All maximizing graphs · 全部最优图
 

@@ -8,12 +8,14 @@ Maximize $`\sum_{i<j}\lfloor x_i x_j+c\rfloor`$ over finite nonnegative lists of
 
 | Question | Where to start |
 |---|---|
+| Can I compute the maximum without searching through scores? | [Six integer square roots](six-roots.md), [four fixed radicals for rational sums](four-roots.md) and [both ends of a plateau](plateau.md). At zero shift use [one table for both directions](six-rows.md). |
+| What if there are only two or three distinct coordinate values? | [Sharp losses](few-values.md), [the first example](first-four-values.md) and [frequencies](few-values-density.md). |
 | How do the two stable jumps arise? | [Self-contained proof of the second threshold](00-second.md) and [full stable diagram](01-stable.md). |
 | What is the maximum at a given sum? | [Direct forward proof from row 45](19-main.md), [all rows, §8](08-effective.md) with the [inverse theorem](../inverse/all-targets.md), and [exact queries](shifted.py). |
 | When does stabilization begin? | [Last exceptional row](04-last.md), [inversion](05-inversion.md) and [onset for all maximizing graphs](03-graph-onset.md). |
 | What changes as the shift vanishes? | [Joint limit](02-transition.md), [original sums](06-original.md), [moving boundary](14-line.md) and [three competing lines](18-sharp.md). |
 | How often does the score change? | [Compressed queries](20-query.md), [maximum counts](21-max.md), [jump heights](22-height.md) and [the zero-shift singularity](23-zero.md). |
-| Which targets are attained exactly at minimum mass? | [Counting over all shifts](24-count.md), [three intervals](25-products.md) and the [upper bound](25-determinant.md). |
+| Which targets are attained exactly at the minimum sum? | [Counting over all shifts](24-count.md), [three intervals](25-products.md) and the [upper bound](25-grouped.md). |
 | How many optimizers coexist? | [Graphs and connected components](26-graphs.md), [the peak](27-peak.md), [the finite tables and five-value bound](28-lists.md). |
 
 The value and the first stable row are effective. The short graph tables and the 26-row peak theorem hold for sufficiently large rows and sufficiently small shifts respectively, with no explicit common cutoff. Some exceptional limits still depend on the distribution of particular Pell sequences. The order of the three-interval count remains open.
@@ -23,6 +25,10 @@ The value and the first stable row are effective. The short graph tables and the
 给定非负实数 $`t`$，在所有总和为 $t$ 的有限非负向量中，求 $`\sum_{i<j}\lfloor x_i x_j+c\rfloor`$ 的最大值。以下除标明原始总和外，一律用 $`x_i=\sqrt{1-c}\,y_i`$，把归一化总和写成 $`k+u`$，$`0\le u<1`$。设 $`C(k)=k(k-1)/2`$，$`a_j=(j-c)/(1-c)`$，$`z_j=\sqrt{a_j}`$。
 
 ## 主要结论
+
+**直接求最大值。** 原题用[六行三列表](six-rows.md)，同一张表可以反求最小总和。对平移版，若 $c$ 和 $t^2$ 是有理数，至多[六次整数开方](six-roots.md)即可得到精确最大值。若 $t$ 本身是有理数，可以只用[四个固定根号](four-roots.md)。给定目标，还可以一次求出[与它有相同最小总和的全部目标](plateau.md)。
+
+**先试六对数。** 取 $`d\in\{1,2,3,5,6,7\}`$，只用 $\sqrt{d-c}$ 和 $(1-c)/\sqrt{d-c}$，两个重数任意。六组中的最高分记为 $b$。真正的最高分在 $b$ 到 $b+3$ 之间，[比较两次](../inverse/six-pairs.md)就能确定。即使允许自由选择两种值，[最坏也会差三分](few-values.md)。首次达到这一差距的最高分是 1,899。
 
 **第二临界值为 $`(33-5\sqrt{41})/32=0.03076183790111739\ldots`$，端点不取。** 尾项 $`(z_2,z_2,a_3/z_2)`$ 对 1 的标签为 $`1,1,2`$，三条边得 $2,3,3$ 分，故超过 $C(4)$ 两分。$`c=1/65`$ 时，这组三项的归一化总和比 4 只多 $`113/(2\sqrt{129})-4=0.9745476207\ldots`$，四个相同的 $z_5$ 此时已经不能用。只要归一化总和增加不到 1，即便允许尾项为任意非负实数，也无法多得三分。[独立短证](00-second.md)覆盖任意实数尾项，并证明归约对整行一致有效。[第一篇](01-stable.md)还给出所有得两分的图型。
 
@@ -123,7 +129,7 @@ $1.419738867251\ldots X^{3/4}$ 个（渐近等价）。先对每个目标令 $c\
 \begin{aligned}
  X-N_0(X)&=K_*X^{3/4}-C_*\sqrt X\log X+O(\sqrt X),\\
  N_2(X)&=C_2\sqrt X\log X+O(\sqrt X),\\
- X^{1/4}(\log X)^4&\ll N_3(X)\ll_\epsilon X^{1/2-1/896+\epsilon},
+ X^{1/4}(\log X)^4&\ll N_3(X)\ll_\epsilon X^{15/32+\epsilon},
 \end{aligned}
 ```
 其中 $`K_*\approx1.450567136886`$，$`C_*\approx0.00762451383437`$，$`C_2\approx0.00005628742577`$。重复恰取大多发生在相邻两个主值上，只有被未恰取的主值隔开才分成两段。三段下界由七、五、二三个主值分别命中，中间六、三两个主值超额得分的构造给出。每行第一个目标 $C(k)+1$ 不会出现三段，第二个目标 $C(k)+2$ 单独贡献的三段数渐近于 $`0.00000176246919966X^{1/4}\log X`$。全部目标三段数的精确阶仍待确定。
@@ -148,7 +154,7 @@ $1.419738867251\ldots X^{3/4}$ 个（渐近等价）。先对每个目标令 $c\
 | 行内跳数与恰取数 | [XX A](20-hits.md) 处理并列最优解、交错和截断。[B](20-law.md) 给出联合分布、累积计数以及 $X\asymp c^{-3}$ 的第二次计数过渡。[C](20-mean.md) 认证积分常数，[D](20-local.md) 求每种整数跳幅出现多少次。[窗口](20-window.md)与[全区间](20-full.md)证明线性修正仍有算术振荡。[G](20-query.md) 给出压缩查询。 |
 | 哪一行跳得最多 | [XXI A](21-collisions.md) 把重合情况归约到分离格点，[B](21-max.md) 求三个极值，[C](21-local.md)刻画接近极值的行。[D](21-rates.md) 给出收敛速度、两端概率和矩，[E](21-large.md)求非单位跳数的加法上极限。 |
 | 跳幅与原题漏值 | [XXII](22-height.md) 给出最大跳幅的主项、通常取整公式及极限集判据。[XXIII](23-zero.md) 证明原题漏值在所有正平移下保持，求右极限恰取数和跳数的二阶项。 |
-| 同一目标的多段恰取 | [XXIV A](24-count.md) 给出总数的对数修正与两段数的主项，[B](24-pairs.md) 计两个主值同时命中的目标，[C](24-constants.md) 认证积分常数。[XXV A](25-products.md) 构造三段恰取的目标，[B](25-determinant.md) 给出一般上界，[C](25-two.md) 解出每行前两个目标，[D](25-equal.md) 改进三种偏移相同时的上界。 |
+| 同一目标的多段恰取 | [XXIV A](24-count.md) 给出总数的对数修正与两段数的主项，[B](24-pairs.md) 计两个主值同时命中的目标，[C](24-constants.md) 认证积分常数。[XXV A](25-products.md) 构造三段恰取的目标，[B](25-determinant.md) 给出行列式估计，[C](25-two.md) 解出每行前两个目标，[D](25-equal.md) 讨论三种偏移相同的情况，[E](25-grouped.md) 改进一般上界。 |
 | 给定总和的全部最优图 | [XXVI A](26-graphs.md)给出连通分支、对所有总和的有限程序、$`k\ge10^{12}`$ 的显式分类和极限形状。[B](26-mixed.md)处理五个混合族，[C](26-four.md)处理第四根，[D](26-ordinary.md)与[E](26-extra.md)处理普通和额外整数标签和。 |
 | 哪个总和上最优图最多 | [XXVII A](27-peak.md)给出主项、26 行算法与典型分布，[B](27-returns.md)给出候选行的间距。[C](27-two.md)、[D](27-three.md)处理第二、第三根并列，[E](27-sparse.md)和[H](27-determinant.md)证明稀疏性。[F](27-pell.md)与[G](27-cluster.md)处理佩尔轨道、上极限与聚点集。 |
 | 固定最优图所需的正值种数 | [XXVIII](28-lists.md)汇总五值锐界、有限表和各列同时可取数。分证见[第二根](28-two.md)、[第三根](28-three.md)、[第四根](28-four.md)、[第五根](28-five.md)、[第六、七根](28-high.md)。 |

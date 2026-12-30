@@ -14,7 +14,7 @@ shows $0\le j\le3$. All logarithms are natural.
  Y-N_0(Y)&=K_*Y^{3/4}-C_*\sqrt Y\log Y+O(\sqrt Y),\\
  N_1(Y)&=K_*Y^{3/4}-(C_*+C_2)\sqrt Y\log Y+O(\sqrt Y),\\
  N_2(Y)&=C_2\sqrt Y\log Y+O(\sqrt Y),\\
- Y^{1/4}(\log Y)^4&\ll N_3(Y)\ll_\epsilon Y^{1/2-1/896+\epsilon}.
+ Y^{1/4}(\log Y)^4&\ll N_3(Y)\ll_\epsilon Y^{15/32+\epsilon}.
 \end{aligned}                                                     \tag{1}
 ```
 Here $Y-N_0$ may of course be replaced by $\lfloor Y\rfloor-N_0$.
@@ -290,10 +290,11 @@ The same holds for a fixed tail or an exceptional offset on these
 rows, since the path and switch theorems still apply above the
 bounded initial range. The three marked labels all have the
 representations used in [Part XXV B](25-determinant.md), including
-bounded remainders for fixed tails. Thus the stated upper bound
-applies. For $j=1,2,k$, three runs need at least one nonsquare
-hit, and the target itself has a label-1 representation of bounded
-remainder. The two-label bound in that part gives
+bounded remainders for fixed tails. The [grouped Fourier estimate](25-grouped.md)
+in Part XXV E gives the stated upper bound, using the Subspace
+Theorem and the Weil bound. For $j=1,2,k$, three runs need at least
+one nonsquare hit, and the target itself has a label-1 representation
+of bounded remainder. The two-label bound in Part XXV B gives
 $O_\epsilon(Y^{1/4+\epsilon})$ for these cases. The lower bound is
 the [eight-factor construction](25-products.md). The
 [first two targets](25-two.md) have a separate, sharper law.

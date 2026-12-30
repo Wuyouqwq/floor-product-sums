@@ -9,6 +9,7 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import gcd, isqrt
 
+from compact import index, integer_length
 from inverse import compare, describe, price
 from stability.query_catalogue import group, pair_score, rational, score, triangular as C
 
@@ -22,33 +23,6 @@ DIGITS = (
     (7, 1, ""), (7, 1, "24"), (7, 1, "224"),
     (7, 4, "22"), (7, 3, "5"), (7, 4, "222"), (7, 4, "2"),
 )
-
-
-def index(d, M):
-    """Ceiling of (d + sqrt(max(0,8dM-kappa_d))) / 2, including perfect squares."""
-    x = 8*d*M - (0, 0, 0, 0, 0, 15, 60, 63)[d]
-    return 1 + (d + isqrt(x-1))//2 if x > 0 else (d+1)//2
-
-
-def integer_length(d, M):
-    """Length of a longest qualifying integer partition, for M > 66."""
-    if d not in (2, 3, 5, 6, 7) or M <= 66:
-        raise ValueError("This shortcut requires an integer row and M > 66.")
-    p = index(d, M)
-    r = p % d
-    X = (2*p-d)**2 - 8*d*M
-    U = r + d*max(0, (d-2*r+isqrt(max(0,X)))//(2*d))
-    R = (p-U)//d
-    g = ((2*U+d)**2-X)//(8*d)
-    if d <= 3:
-        delta = 0
-    elif d == 5:
-        delta = int(g == 1)
-    elif g <= U:
-        delta = max(0, 3-g) + int(g == min(U,3) and U <= 10-d)
-    else:
-        delta = max(4-g, 5-d)
-    return R + U + delta
 
 
 def first_hit(A, B, D, limit):

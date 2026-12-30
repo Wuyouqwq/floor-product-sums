@@ -17,6 +17,14 @@ extra cost. The [exact-score lemma](tailopt/exact-targets.md) proves
 that $S_c(M)$ is always the infimum for exact score $M$, attained
 precisely when $`E>0`$.
 
+For the [first occurrence of each bound](sharp/first-records.md) and
+the [number of targets attaining it](sharp/record-density.md), one
+can describe both sides of a switch by quadratic forms. Restricting
+to [rational shifts](sharp/rational-records.md) lowers all three
+maxima. See also the [19 quadratic sequences](sharp/persistent-ties.md)
+for large ties lasting over an interval and the
+[table of frequencies](sharp/tie-frequencies.md) for every threshold.
+
 ## Sharp bounds
 
 **Theorem.** For every $`0<c<1`$ and every positive integer $M$,

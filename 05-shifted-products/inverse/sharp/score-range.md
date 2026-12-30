@@ -282,95 +282,38 @@ and score at most $`D_d(R_d-1)+3<M`$. Thus the baseline minimizes
 when the row wins. Its excess eventually exceeds two and is less
 than the excess of pure ones, of order $n$ off the boundaries.
 
-### Distribution of a single rounding
+### Distribution of the roundings
 
-Let $Q$ be any fixed product of distinct primes at least 11 and set
-$L=30Q$. Put
+In fact the four residuals $R_d-\rho_d$ become **independent
+uniforms**, also independent of all five limiting gaps. Put
+$L=30$, $y_{d,n}=\{t\sqrt d/L\}$, including $d=1$.
+Their rotation steps are $\sqrt{7d}/L$, rationally independent
+with 1. Then $p_d\bmod L$ is given by
+$\lceil L y_{d,n}\rceil\bmod L$. Expanding the radical gives
 ```math
-y_{d,n}=\{t\sqrt d/L\},\qquad
-y_n=(y_{6,n},y_{5,n},y_{3,n},y_{2,n},y_{1,n}).
-```
-Again $y_n$ is uniformly distributed. Each $p_d$ modulo $L$ is
-given by $\lceil L y_{d,n}\rceil$ modulo $L$, so the five residues
-are jointly uniform. For each $d=6,5,3,2$, expanding the radical gives
-```math
-\rho_d/Q=\frac{p_d}{dQ}-\frac1{2Q}-\sqrt n\,f_d(y_{d,n})+O(n^{-1/2}),
-\quad f_d(u)=\frac{7^{1/4}}{Q\sqrt d}
+ \rho_d=\frac{p_d}d-\frac12-\sqrt n\,f_d(y_{d,n})+O(n^{-1/2}),
+ \qquad f_d(u)=\frac{7^{1/4}}{\sqrt d}
       \sqrt{\sqrt7-\sqrt d+2(\lceil Lu\rceil-Lu)/\sqrt d}.
 ```
-We claim that $`(y_n,\{\sqrt n f_d(y_{d,n})\})`$ is uniformly
-distributed for each $d$ separately. Since $dQ$ divides $L$,
-$\rho_d$ is then uniform modulo $Q$ in the limit even conditional
-on all five residues. In particular $R_d$ is uniform modulo $Q$
-under that condition. No joint assertion about two roundings is
-needed.
-
-Here is a proof of the claim. Write $f=f_d$ and $e(z)=\exp(2\pi i z)$.
-By the Fourier criterion, on $`N<n\le2N`$ consider the mean of
-```math
-z_n=e(m\cdot y_n+s\sqrt n f(y_{d,n})),
-\qquad m\in\mathbb Z^5,\quad 0\ne s\in\mathbb Z .
-```
-The frequency $s=0$, $m\ne0$ already follows by a geometric sum.
-For $\alpha=\sqrt{7d}/L$ choose $1\le h\le\sqrt N$ with
-$h\alpha$ differing from an integer by $\epsilon=O(N^{-1/2})$
-by the pigeonhole principle. Also $h\gg\sqrt N$, since
-$`|7dh^2-L^2a^2|\ge1`$ for the nearest integer $a$ to $h\alpha$.
-Along a subsequence let $`h/\sqrt N\to A>0`$ and
-$\epsilon\sqrt N\to B$. Such a subsequence exists inside any
-sequence tending to infinity.
-
-For fixed positive $j$ the absolute value of the correlation,
-$`\left|N^{-1}\sum z_{n+jh}\overline{z_n}\right|`$, tends to
-```math
-I_j=\left|\int_1^2\int_0^1
-e\left(js\left(\frac{A f(u)}{2\sqrt x}
-                 +B\sqrt x f'(u)\right)\right)\,du\,dx\right|.
-```
-Indeed the linear phase contributes a constant factor of modulus
-one. Taylor expansion at $x=n/N$, $u=y_{d,n}$ gives the stated
-phase uniformly except within $O_j(N^{-1/2})$ of one of the
-finitely many jumps at multiples of $1/L$, affecting $o(N)$ terms.
-The pair $(n/N,y_{d,n})$ is uniformly distributed on this rectangle
-by applying the rotation estimate on each subinterval
-of $`[1,2]`$. For fixed $u$, the phase inside parentheses has at
-most one stationary point in $x$ since $`A f(u)>0`$. Splitting there
-and integrating away from it gives decay as $j\to\infty$. Hence
-$I_j\to0$ by dominated convergence. Averaging the $J$ translates
-by $0,h,\ldots,(J-1)h$ changes the mean by $o(1)$ for fixed $J$.
-Cauchy–Schwarz bounds the limiting upper squared modulus by
-$`1/J+(2/J)\sum_{j=1}^{J-1}I_j`$, which tends to zero. This proves
-the claim on these blocks and hence on initial intervals.
+Apply the [joint rounding lemma](joint-rounding.md) to the four
+square-root functions. Since $d\mid L$, the term $p_d/d$ modulo
+one only translates the uniform variable in each bin. This proves
+the assertion.
 
 ### Excluding equal scores
 
-Inside the six-label region it remains to distinguish the four
-integers $`D_d(R_d)`$. We bound collisions even without conditioning
-on this region. For a prime $\ell\mid Q$ complete the square modulo
-$\ell$ to get
+At fixed limiting phases the four excesses divided by $\sqrt n$
+have independent continuous limits. Indeed
 ```math
-8D_d(R_d)\equiv a_d-dx_d^2,\qquad
-a_d=(2p_d-d)^2/d,\qquad x_d=2R_d+1-2p_d/d .
+ \frac{D_d(R_d)-M}{\sqrt n}
+   = d f_d(y_{d,n})(R_d-\rho_d)+O(n^{-1/2})
 ```
-For distinct $d,e$ among $6,5,3,2$, equality requires
-$`d x_d^2-e x_e^2=a_d-a_e`$ in this field.
-When $`a_d\ne a_e`$, at most $(\ell+3)/2$ residues of $R_d$ can
-work even allowing $R_e$ to vary freely. Indeed the conic has
-at most $\ell+1$ points. If it has a point, the tangent there
-contributes no other point and the other $\ell$ lines through it
-each contribute at most one, since the conic is nonsingular.
-At most two $x_d$ admit $x_e=0$ and other admissible $x_d$ give
-two points each.
-
-By the single-rounding result, $`(p_d,p_e,R_d)`$ is jointly uniform
-modulo $Q$ in the limit. The exceptional event $`a_d=a_e`$ occupies
-at most $2/\ell$ of the residue pairs, by fixing $p_d$ and solving
-the quadratic in $p_e$. Thus the fraction of triples passing this
-necessary test modulo $\ell$ is at most
-$2/\ell+(\ell+3)/(2\ell)\le9/11$. The Chinese remainder theorem
-bounds the upper density of a collision by $(9/11)^s$ if $Q$
-has $s$ prime factors. Taking $s$ arbitrarily large proves density
-zero for each of the six pairs.
+by the exact quadratic and every $f_d$ is positive.
+Thus each equality has limiting probability zero, also within
+the six-label region. One may enclose each equality in an
+arbitrarily thin closed neighborhood before taking the limit.
+Every strict order of the four scores occurs on a positive
+fraction of this region.
 
 The four distance conditions together fail on an upper proportion
 at most $8\eta$. Letting $\eta\downarrow0$ now gives density $P$

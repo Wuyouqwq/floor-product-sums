@@ -232,8 +232,156 @@ def minimum(offers, c):
                point(x, y, c.numerator, c.denominator)))
 
 
+def _tangent_pieces(M):
+    """Certify the full path by disjoint intervals. See sharp/tangent.md."""
+    from compact import prepare
+
+    plan = prepare(M)
+    k = plan._k
+    if k < 64 or M <= C(k)+2:
+        return
+    # Insert in increasing order. The earliest winning price is last.
+    span = F(4, k)
+    pure = (210*(k+1))**2
+    prices = [((1, k, 'P', k+1), pure, pure)]
+    crossings = []
+    for d, p in plan._indices:
+        if d <= 6 and M <= (2*p-2-d)**2//(8*d)+3:
+            return  # A short correction can compete one index below.
+        if d not in plan._lengths:
+            continue
+        n = plan._lengths[d][0]
+        x = (d, p, 'I', n)
+        v = p*(210//d)
+        a, b = d*v*v, v*(420*n-v)
+        while True:
+            y, f, g = prices[-1]
+            gap, rate = f-a, g-b
+            if rate <= 80*210**2:
+                return
+            if gap <= 0:
+                break  # Already beaten at zero, then falls farther behind.
+            lo = F(gap, rate+40*210**2)
+            hi = F(gap, rate-40*210**2)
+            poly = primitive(equation(x, y))
+            if hi < span or sign(poly, span) > 0:
+                cut = Root(poly, lo, min(hi, span))
+                order = cut.order(crossings[-1]) if crossings else -1
+                if order < 0:
+                    prices.append((x, a, b))
+                    crossings.append(cut)
+                    break
+                if not order:
+                    return  # Coincident crossings use the general calculation.
+            if not crossings:
+                return
+            prices.pop()
+            crossings.pop()
+    return [item[0] for item in reversed(prices)], crossings[::-1]
+
+
+def _in_interval(P, l, r):
+    q = l.denominator*r.denominator
+    return shift(P, l.numerator*r.denominator, r.numerator*l.denominator, q)
+
+
+def _pair_cut(x, y, a, b):
+    """Find one genuine crossing with x cheaper at a and y cheaper at b."""
+    P = equation(x, y)
+    if P == ZERO:
+        P = diff(x, y)[0]
+    P = primitive(P)
+    steps = 0
+    while True:
+        v = _in_interval(P, a, b)
+        z = [t for t in v if t]
+        if v[0] and v[-1] and sum(t*u < 0 for t, u in zip(z, z[1:])) == 1:
+            if not a:
+                # Keep the lower bound strictly positive, even for a tiny root.
+                a = F(abs(P[0]), 2*sum(abs(t) for t in P[1:]))
+            return Root(P, a, b)
+        t = (a+b)/2
+        s = point(x, y, t.numerator, t.denominator)
+        if not s:
+            return Root(P, t, t)
+        if s < 0:
+            a = t
+        else:
+            b = t
+        steps += 1
+        if steps == 5:
+            # A conjugate factor may give a repeated root.
+            P = squarefree(P)
+
+
+def _divide_path(prices, a, b):
+    """The prices are in possible time order. The endpoints win strictly."""
+    if len(prices) == 1:
+        return prices, []
+    x, y = prices[0], prices[-1]
+    r = _pair_cut(x, y, a, b)
+    if not any(_cheaper(r, z, x) for z in prices[1:-1]):
+        return [x, y], [r]
+
+    # Some intervening price wins strictly on an open interval near r.
+    left = a
+    while True:
+        if r.lo == r.hi:
+            left = t = (left+r.lo)/2
+        else:
+            t = (r.lo+r.hi)/2
+            r.narrow()
+        z = minimum(prices, t)
+        if z != x and z != y and all(
+                h == z or point(z, h, t.numerator, t.denominator) < 0 for h in prices):
+            break
+    j = prices.index(z)
+    v, s = _divide_path(prices[:j+1], a, t)
+    w, u = _divide_path(prices[j:], t, b)
+    return v[:-1]+w, s+u
+
+
+def _ordered_pieces(M):
+    """Use the descending path to isolate crossings only as needed."""
+    if M <= 66:
+        return _subdivide(M)
+    k = row(M)
+    data = tests(M)
+    j = M-C(k)
+    # The table starts with pure, then the two stable branches if present.
+    m = 3 if j <= 2 else 1
+    prices = list(reversed(data[m:]))+list(data[1:m])+[data[0]]
+    first = prices.index(minimum(prices, F(0)))
+    if k < 1200:
+        return _divide_path(prices[first:], F(0), F(1, 4))
+
+    # Stability holds by 3.2/k, before either internal change of label 1.
+    path, cuts = _divide_path(prices[first:len(prices)-m+1], F(0), F(16, 5*k))
+    # The last two roots depend on j alone. See queries.md.
+    if j == 1:
+        path.extend((data[2], data[0]))
+        cuts.extend((Root((-9, 897, -554, 115, -8), F(1, 100), F(11, 1000)),
+                     Root((-1, 5), F(1, 5), F(1, 5))))
+    if j == 2:
+        path.extend((data[2], data[0]))
+        cuts.extend((Root((-31, 11308, -13290, 4812, -495), F(27, 10000), F(28, 10000)),
+                     Root((-1, 33, -16), F(3, 100), F(31, 1000))))
+    return path, cuts
+
+
 def pieces(M):
     """Return consecutive formulas and, between them, isolating intervals."""
+    if type(M) is int and M > C(64):
+        result = _tangent_pieces(M)
+        if result is not None:
+            return result
+    if type(M) is int and M > 66:
+        return _ordered_pieces(M)
+    return _subdivide(M)
+
+
+def _subdivide(M):
+    """General calculation including fixed tails and close crossings."""
     prices = tests(M)
     roots = cuts(prices)
     winners, changes = [], []
@@ -312,6 +460,147 @@ def lists_at(M, previous, following=None):
     return sorted(out)
 
 
+def shared_end(M, winners=None):
+    """Last target with the same minimum for every shift, including zero."""
+    if winners is None:
+        winners, _ = pieces(M)
+    return min(max(score for score, _ in witness_lists(M, w)) for w in winners)
+
+
+def _root_sign(root, P):
+    """Sign of an integer polynomial at an isolated simple root."""
+    if len(P) == 1:
+        return (P[0] > 0) - (P[0] < 0)
+    checked = False
+    while root.lo < root.hi:
+        a, b = root.lo, root.hi
+        coeff = _in_interval(P, a, b)
+        if min(coeff) >= 0:
+            return 1
+        if max(coeff) <= 0:
+            return -1
+        if not checked:
+            D = common(P, root.poly)
+            if len(D) > 1 and sign(D, a)*sign(D, b) <= 0:
+                return 0
+            checked = True
+        root.narrow()
+    return sign(P, root.lo)
+
+
+def _cheaper(root, x, y):
+    """Strict price comparison at the switch, without rounding the shift."""
+    a, v, z, w = diff(x, y)
+    h = _root_sign(root, a)
+    if v is None:
+        return h < 0
+    if h == 0:
+        return _root_sign(root, v) < 0
+    if h < 0:
+        return _root_sign(root, z) > 0 or _root_sign(root, w) < 0
+    return _root_sign(root, v) <= 0 and _root_sign(root, w) > 0
+
+
+def _probes(prices):
+    """Indices in (0, switch 1, switch 2, ...). See sharp/three-shifts.md."""
+    ranks = [(7, 6, 5, 3, 2, 1).index(t[0]) for t in prices]
+    gaps = {i for i, (a, b) in enumerate(zip([-1]+ranks, ranks)) if b > a+1}
+    for n in range(1, 4):
+        for picks in reversed(list(combinations(range(len(prices)), n))):
+            if gaps.issubset(picks) and all(
+                    i+1 in picks or (i and i in picks) for i in range(len(prices)-1)):
+                return picks
+    raise AssertionError("No three-shift cover")
+
+
+def _corner_start(M, k, low, root, price):
+    """Update a lower bound for the first target using one exact switch."""
+    from compact import solve
+    from sharp.count_below import CELLS, H, first
+
+    if k < 104:
+        # Fewer than 104 targets. No uniformity estimates on the short rows.
+        high = M
+        while low < high:
+            mid = (low+high)//2
+            if any(_cheaper(root, t, price) for t in tests(mid)):
+                low = mid+1
+            else:
+                high = mid
+        return low
+
+    while root.hi > F(1, 20) or 64*k*(root.hi-root.lo) > root.lo:
+        root.narrow()
+    low = max(low, solve(M, root.hi).first)
+    if low == M or root.lo == root.hi:
+        return low
+    # A strictly cheaper list at the corner can use just one length
+    # per digit index. Other possible prices are the fixed tails.
+    for d, cells in CELLS.items():
+        for p in range(first(d, low)-1, first(d, M)+1):
+            if H(d, p)+3 < low:
+                continue
+            for g, w in enumerate(cells[p%d].split(), 1):
+                N = H(d, p)+g
+                if w != 'I' and low <= N < M and _cheaper(root, (d, p, w, 0), price):
+                    low = N+1
+            if low == M:
+                return M
+            options = longest(d, p, low)
+            if options:
+                t = (d, p, 'I', sum(options[0]))
+                if t != price and _cheaper(root, t, price):
+                    low = 1+max(score for score, _ in witness_lists(low, t))
+                    if low == M:
+                        return M
+    return low
+
+
+def shared_start(M, curve=None):
+    """First target with the same minimum at every shift. One curve suffices."""
+    from compact import solve
+
+    prices, switches = pieces(M) if curve is None else curve
+    k = row(M)
+    if k >= 104 and M <= C(k)+2:
+        return M
+    picks = _probes(prices) if k >= 104 else range(min(3, len(prices)))
+    low = C(k)+(3 if k >= 104 else 1)
+    for i in picks:
+        if low == M:
+            break
+        if not i:
+            low = max(low, solve(M).first)
+        else:
+            low = _corner_start(M, k, low, switches[i-1], prices[i-1])
+    return low
+
+
+def shared_block(M):
+    """Maximal interval of identical curves, and exact hits at positive shifts."""
+    return _shared(M, *pieces(M))
+
+
+def _shared(M, winners, switches):
+    low = shared_start(M, (winners, switches))
+    end = shared_end(low, winners)
+    hits = {score for w in winners for score, _ in witness_lists(low, w) if score <= end}
+    for a, b in zip(winners, winners[1:]):
+        hits.update(s for s, _ in lists_at(low, a, b) if s <= end)
+    return low, end, tuple(sorted(hits))
+
+
+def shared_blocks(first, last):
+    """Yield start, end, prices, switches for each block clipped to [first,last]."""
+    if type(first) is not int or type(last) is not int or not 1 <= first <= last:
+        raise ValueError('Use positive integers first <= last.')
+    while first <= last:
+        winners, changes = pieces(first)
+        end = min(last, shared_end(first, winners))
+        yield first, end, winners, changes
+        first = end+1
+
+
 def show_lists(lists):
     for total, blocks in lists:
         entries = ', '.join(f'{name} (×{m})' if m != 1 else name for name, m in blocks if m)
@@ -324,11 +613,16 @@ def main():
     parser.add_argument('--digits', default=14, type=int, help='significant digits')
     parser.add_argument('--exact', action='store_true', help='also give rational isolating intervals')
     parser.add_argument('--ties', action='store_true', help='give all minimizers and scores on every piece and switch')
+    parser.add_argument('--shared', action='store_true', help='same curve at every shift, and exact hits for some positive shift')
     args = parser.parse_args()
     if args.M <= 0 or args.digits < 1:
         parser.error('M and --digits must be positive integers.')
     prices, boundaries = pieces(args.M)
     print(f'M = {args.M}, 0 < c < 1, pieces = {len(prices)}')
+    if args.shared:
+        L, J, hits = _shared(args.M, prices, boundaries)
+        print(f'Same minimum at every shift for targets [{L}, {J}]')
+        print('Exact for some positive shift:', *hits)
     if args.ties:
         print('Original units with ui = i−c and si = √(i−c).')
     ends = ['0', *(f'r{i+1}' for i in range(len(boundaries))), '1']

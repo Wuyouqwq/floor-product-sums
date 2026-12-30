@@ -1,5 +1,10 @@
 # XXV B. Three integer representations and a determinant estimate
 
+[Part XXV E](25-grouped.md) uses Sections 1–2 below to improve
+the general three-row exponent to $15/32$ and the exponent with
+exactly two equal offsets to $11/24$. The argument on this page
+also gives a self-contained bound without the Subspace Theorem.
+
 Let $`\mathcal D=\{1,2,3,5,6,7\}`$. A representation of $M$ in
 row $d\in\mathcal D$ means
 ```math

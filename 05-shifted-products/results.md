@@ -39,6 +39,20 @@ $(19-11c)/\sqrt{2-c}$ and its list scores 80. On the right the minimum is
 $14\sqrt{1-c}$ and its list scores 91. Only at the crossing does the
 79-point list appear. A graph of the minimum alone would hide it.
 
+**Try to get a fourth score.** This is impossible at every positive
+rational shift. Now take the smaller root of $19-30264c+5040c^2=0$.
+The targets from 15,263 through 15,400 all require the same sum.
+At that sum exactly four of those 138 targets can be attained.
+
+| Score | 15,263 | 15,264 | 15,265 | 15,400 |
+|:---|---:|---:|---:|---:|
+| Number of lists | 5 | 3 | 1 | 1 |
+
+[Four is the limit](inverse/sharp/four-hits.md). The first three
+scores must include the first two targets and one of the next two.
+[Every allowed pattern](inverse/sharp/four-hits-gaps.md) occurs
+infinitely often. Four consecutive scores first occur at 3,831,673,120.
+
 ## What inversion preserves
 
 Allowing $\sum x_i\le t$ gives the same maximum. Add any unused sum to
@@ -69,6 +83,92 @@ $\epsilon$ the losses occur one at a time, since the sums
 $2^{-i}+2^{-j}$ are distinct. Thus exact scores approach the same sum.
 An actual minimum exists precisely when one of the original minimizers
 scores $M$. See the [perturbation proof](inverse/tailopt/exact-targets.md).
+
+## One function for 16,500 targets
+
+Now ask for a much stronger coincidence. Can distinct targets
+have the same minimum sum **at every shift**?
+They can. The functions for 79 and 80 agree everywhere, even
+though their sets of lists differ at $1/5$.
+For a larger example take every target from
+$2\,940\,013\,377\,868\,492\,853$ through
+$2\,940\,013\,377\,868\,509\,352$. One [six-piece function](inverse/common.md)
+works for the entire interval. Only the endpoints can be hit
+exactly at a positive shift, even if it may depend on the target.
+
+To find the last target sharing a function, take the highest
+score on each open piece and then the **smallest** of those scores.
+To find the first, [at most three shifts](inverse/sharp/three-shifts.md)
+suffice. For the six-piece example these are the first, third
+and fifth switches. Both endpoints use the same curve calculation.
+Through $X$ the number of
+[distinct functions](inverse/sharp/common-count.md) is
+```math
+  1.091412028870\ldots X^{3/4}
+  -0.00725900571564\ldots\sqrt X\log X+O(\sqrt X).
+```
+Keeping all minimum-sum lists at every positive shift can split a
+common interval into at most three parts. An interval containing
+at least five targets has no interior exact hit at any positive shift.
+
+The [last interval in each triangular row](inverse/sharp/common-widths.md)
+has length of order $\sqrt M$. Together these cover about 48.87%
+of targets. Among all **other** completed intervals through $X$
+the [record length](inverse/sharp/common-records.md) is
+```math
+ R(X)=\sqrt{6\sqrt2-3\sqrt3}\,(2X)^{1/4}+O_\epsilon(X^{1/12+\epsilon}).
+```
+On a set of density one the record falls short of its leading
+term by $X^{1/12+o(1)}$. The proof reduces close records to
+simultaneous approximation of $1/\sqrt3$ and $\sqrt{2/3}$.
+
+**How does one ordinary interval split?** The minimum at zero is
+$1393/\sqrt2$ throughout $484\,221\le M\le484\,416$. Requiring
+equality at every shift divides those 196 targets into **14**
+intervals. Going down from the top their lengths are
+$1,3,5,\ldots,27$. The endpoints are $696^2-r^2$ for $0\le r\le13$.
+[Odd and even lengths](inverse/sharp/square-steps.md) occur in
+arbitrarily long runs. Allowing the final interval to be cut short,
+the two formulas account for about **33.27%** of all targets.
+
+## How many values does the maximum need?
+
+In all three lists for 79 we used at most two distinct values.
+Suppose we impose that restriction at every sum, with no limit on
+multiplicities. How much can we lose?
+
+At $c=1/1000$ and $t=(154-30c)/\sqrt{6-c}$ the answers are
+
+| Distinct positive values allowed | 2 | 3 | 4 | Unrestricted |
+|:---|---:|---:|---:|---:|
+| Maximum | 1,896 | 1,897 | 1,899 | 1,899 |
+
+The fourth value buys **two** points. These are the largest possible
+losses for two and three values at any shift, and 1,899 is the
+[first maximum](forward/first-four-values.md) where either occurs.
+For $c=0$ the sharp losses are smaller by one. With one value the
+loss is unbounded even at zero shift. [Proof and constructions](forward/few-values.md).
+
+There is an arithmetic restriction on the middle column. For three
+values to lose two points, the unrestricted maximum must be
+$3R^2+R-1$ for some positive integer $R$. Here $R=25$. A
+[positive fraction](forward/few-values-density.md) of all $R$ work
+for a suitable choice of shift and sum.
+
+Now fix a target and ask how many distinct values are necessary to
+minimize the sum. This count can go **down, then up** as the shift
+increases. Put $M=2\,940\,013\,377\,875\,652\,441$.
+
+| $10^{12}c$ | 30 | 34 | 40 | 70 | 110 | 120 |
+|:---|---:|---:|---:|---:|---:|---:|
+| Least number of values at $M$ | 3 | 2 | 4 | 2 | 2 | 1 |
+| At $M-1$ | 2 | 2 | 2 | 2 | 2 | 1 |
+
+The same six main labels win in the same order. At two of them the
+one extra point forces a change of small entries. Among targets up
+to $X$ where two values fail for some positive shift, the proportion
+where even three fail for some positive shift tends to **99.14%**
+to two decimal places. See [the two factorizations and counting law](inverse/required-values.md).
 
 ## A row of the staircase
 
@@ -147,6 +247,66 @@ with an exact minimum is therefore
 
 ## Computing either direction at any size
 
+**Start with the original problem.** At zero shift the same
+[six-row table](forward/six-rows.md) gives both $F_0(t)$ and $S_0(M)$.
+In row $d$ the baseline and its three possible increments are
+```math
+ H_d(p)=\left\lfloor\frac{(2p-d)^2}{8d}\right\rfloor,
+ \qquad H_d(p)+1,\ H_d(p)+2,\ H_d(p)+3 .
+```
+For the maximum, use $p=\lfloor t\sqrt d\rfloor$ and check how many
+thresholds the fractional part reaches. For the minimum, use
+$p=\lfloor(d+\sqrt{8dM-1})/2\rfloor$ and read the threshold for
+the required increment. The earlier count of 53 families concerns
+the descriptions of the lists.
+
+**With a shift.** The [direct rule](forward/six-roots.md) uses
+the same six rows. For rational $c$ and $t^2$, at most **six integer
+square roots** give the maximum. For intuition, choose a
+number $`d\in\{1,2,3,5,6,7\}`$ and use any counts of
+```math
+\sqrt{d-c},\qquad\frac{1-c}{\sqrt{d-c}}.
+```
+Let $b$ be the best score with these choices within sum $t$.
+For $d\ge2$ we just maximize $dC(n)+nm$ in the two counts.
+The [six-pair bound](inverse/six-pairs.md) leaves only four answers
+$b,b+1,b+2,b+3$. Compare $S_c(b+2)$ with $t$, then try $b+1$ or
+$b+3$ according to the outcome. At $t=28.72,c=1/65$ the pairs give
+380. The two comparisons rule out 382 and allow 381.
+
+In reverse, using only these pairs raises the minimum by strictly
+less than $(\sqrt2-\sqrt5/2)\sqrt{1-c}$. The coefficient cannot be
+improved. [The sharp bound](inverse/pair-error.md) and
+[the distribution of errors](inverse/pair-frequencies.md) explain
+why a uniform error bound and a typical error look so different.
+
+For the **exact** inverse value, compute one cost per label and
+apply [a short correction rule](inverse/compact.md). For rational $c$
+[at most ten integer square roots](inverse/roots.md) determine
+the minimum and the last target at this sum. The calculator uses
+at most sixteen for [both endpoints](forward/plateau.md), or just
+five at zero shift. [Four higher-precision roots](forward/four-roots.md)
+suffice for the maximum at rational $t$. With the same idea the two
+endpoints together take at most ten roots. At fixed $M$ the roots
+can be reused for **every** rational shift.
+Only $O(\sqrt X)$ of the first $X$ targets can require
+the additional tests, even when the shift is chosen separately
+for each target. This counts arithmetic operations. The number of
+families needed to describe the lists is a different quantity.
+
+When the shift varies, [`prepare(M)`](inverse/prepare.md) computes
+indices and lengths once. The limiting mean is **2.91905** integer
+square roots per target. Each further rational shift takes no new
+roots for the minimum and the last score. To get the entire function,
+compare the [tangents to the squared costs](inverse/sharp/tangent.md).
+For all but $O(\sqrt X)$ targets through $X$, this gives rational
+isolating intervals for the exact switches without general polynomial
+subdivision. For the remaining large targets the [order of winners](inverse/queries.md#follow-the-winners-in-order)
+reduces the calculation to at most eleven pair intersections
+and a known ending.
+
+### Underlying formulas
+
 **Given $t$.** The [direct forward proof](forward/19-main.md) works
 for $k\ge45$ at every positive shift. Take the greatest feasible score
 among the stable construction, five integer-label tests with
@@ -192,6 +352,23 @@ shift. The [sharp tie theorem](inverse/ties.md) gives all three bounds.
 | Among these, lists scoring exactly $M$ | 8 |
 | Minimum-sum lists when $`S_c(M)\lt S_c(M+1)`$ | 6 |
 
+The sharp bounds fall to **9, 6, 5** for [rational shifts](inverse/sharp/rational-records.md).
+In fact eleven lists can meet only at a cubic irrational. The first
+such target is $2\,254\,595\,376\,659$. After subtracting the target
+the eleven scores read
+```math
+0,0,0,0,0,0,\quad 1,1,1,\quad 2,\quad 2251 .
+```
+See the [first occurrences](inverse/sharp/first-records.md) for the
+two crossing formulas and the proof of minimality.
+
+The [frequency table](inverse/sharp/tie-frequencies.md) reveals a
+second distinction. The number of targets up to $X$ at which some
+positive shift gives at least ten minimizers grows like a constant
+times $\sqrt X$. For eleven, [the count](inverse/sharp/record-density.md)
+has order $X^{1/4}\log X$. A tie of four or more lasting over an
+open interval comes from [one of 19 quadratic progressions](inverse/sharp/persistent-ties.md).
+
 At $M=15263$ and $c=10^{-6}$ the nine minimizers split into five
 scoring 15263, three scoring 15264 and one scoring 15265. Only the last
 is a forward maximizer. Some of the nine use five distinct positive
@@ -226,6 +403,40 @@ occur as the shift varies. The count even rises from 23 to 24 twice.
 At $c=10^{-6}$, 35 families suffice for all targets through
 76,952,194,971. The [next target](inverse/sharp/first-thirty-six.md)
 forces 36, with a unique minimizer of 392,305 entries of three sizes.
+
+### The price of the last three points
+
+Allow a loss of at most $a$ points at every sum bound. We must
+choose the families once for the given shift. Here are the
+[sharp counts](inverse/additive.md) for any fixed allowance.
+
+| Free multiplicities and shift | Exact | Loss 1 | Loss 2 | Loss at most $a\ge3$ |
+|:---|---:|---:|---:|---:|
+| One, $c=0$ | 53 | 33 | 27 | 24 |
+| Two, $c=0$ | 19 | 11 | 7 | 6 |
+| Two, sufficiently small $c\gt0$ | 36 | 15 | 9 | 6 |
+
+For positive shifts the last line gives the sharp **uniform**
+bounds as well. In particular, going from five to six families
+reduces the worst loss from asymptotically $0.01167966\ldots/c$
+to just three points. All 36 families are needed to recover the
+last three points for every sufficiently small positive shift.
+
+With one free multiplicity, the leading coefficient of $1/\sqrt c$
+in the number of families drops from $8.267677$ to $6.170363$
+to $5.027964$ at losses zero, one and two. It stays there for
+every fixed higher allowance. For [growing losses](inverse/scaling/additive-families.md)
+the answer has another change of scale near $1/\sqrt c$.
+
+**Fix the number of families instead.** With one free multiplicity
+and $K$ families the smallest worst loss is asymptotic to $D_K/c$
+as $c\downarrow0$. The [eleven-point rule](inverse/scaling/family-staircase.md)
+gives $D_K$ for every $K$. The first coefficient requiring a nested
+square root occurs at $K=149,150$. For $K=2277$ through $2283$ all
+seven coefficients are equal. Adding another family strictly improves
+the coefficient for [37.42% of the integers](inverse/scaling/family-statistics.md).
+
+[Fixed-size theorem](inverse/scaling/fixed-size.md) · [Why arbitrary real families cannot do better](inverse/scaling/fixed-size-lower.md) · [Numerical examples](reproduce.md#leading-error-at-a-fixed-number-of-families)
 
 ### A single integer for both counts
 
@@ -408,6 +619,71 @@ Target 213 has one additional path starting at its exceptional list.
 The [32 typical paths](inverse/plusone/inverse-switches.md) omit
 label 4. They suffice on a set of targets of natural density one.
 
+**Where should we look for each path?** Write $M=C(k)+j$.
+Among rows $k\ge12$, position 1 has 15 possible paths, position 2
+has 61, and [positions 2, 3 and 5 together](inverse/sharp/positions.md)
+give every path, including the exception at 213. Position 5 supplies
+the pure path just once, at $M=158$. The [path probability formula](inverse/sharp/path-law.md)
+gives every limiting frequency. Under uniform sampling of all targets,
+**96.90%** have at most one change of label in the limit.
+
+**How early can the changes happen?** The earliest $m$-th change
+among targets through $X$ is [of order $X^{-(m+1)/(2m)+o(1)}$](inverse/sharp/early-switches.md)
+for $1\le m\le5$. In particular all five changes can happen
+arbitrarily close to zero on the scale $kc$. With a sixth change,
+the [least limiting span](inverse/sharp/seven-window.md) on this scale
+is $0.1006262188\ldots$. The proof includes exact examples of both
+behaviors.
+
+**Can three consecutive targets change by $c=1/(8M)$?**
+Let $\tau_1(M)$ be the first change of label. Among $M\gt66$
+the first 242 targets with $M\tau_1(M)\le1/8$ appear as 238
+singletons and two pairs. The next qualifying target starts
+[a run of length about $5.37\times10^{702}$](inverse/sharp/critical.md).
+Every one changes from 7 to 3. The interval comes from
+$7q^2-3p^2=1$. The other digit equation at this threshold,
+$5q^2-p^2=1$, can contribute at most the last target of a
+sufficiently large interval.
+
+For fixed rational $h\gt0$ the [interval formula](inverse/sharp/critical-count.md)
+finds **all** runs satisfying $M\tau_1(M)\le h$ through $X$ in
+$O_h(\log(2X))$ integer arithmetic operations, including square
+roots. For $h\lt1/3$ the [gaps between runs](inverse/sharp/critical-gaps.md)
+eventually exceed $M^{1-\epsilon}$ for every fixed $\epsilon\gt0$.
+
+## When the labels go down, what happens to the scores?
+
+At $M=2\,940\,013\,377\,868\,499\,602$ increase the shift through
+the following six values. Each minimum-sum list is unique.
+The label $d$ gives its largest entry $\sqrt{d-c}$.
+
+| $10^{12}c$ | 30 | 34 | 40 | 70 | 110 | 120 |
+|:---|---:|---:|---:|---:|---:|---:|
+| Label | 7 | 6 | 5 | 3 | 2 | 1 |
+| Points above $M$ | 33,650 | 23,438 | 13,979 | 11,408 | 9,750 | 2,351,796,674 |
+
+The score falls four times in succession. At the very same shifts,
+changing the target can give [all 120 orders](inverse/sharp/score-windows.md)
+of the first five scores. [Two successive roundings](inverse/sharp/score-law.md)
+explain why every order occurs with positive density. The first picks
+the index in each row, the second fixes the two multiplicities.
+The second rounding also leaves a measurable trace in the
+[location of each switch](inverse/sharp/switch-fluctuations.md).
+
+For example condition on a typical path and a strict order of the
+scores before the final piece. In each of these pieces the limiting
+chance that the two multiplicities are coprime is $6/\pi^2$,
+independently across pieces. The actual score is divisible by 3
+with limiting probability $5/9$. Its excess over the target is
+divisible by 3 with probability $1/3$. [Arithmetic of the scores](inverse/sharp/score-arithmetic.md).
+
+Increase the target by one. When the function changes, typically
+one or two switches move. Sometimes **all five move** in alternating
+directions. Even the motion of a single switch has structure.
+On short intervals the [limiting sequence of moves](inverse/sharp/switch-motion.md)
+between two nonpure labels, grouped by baseline, has exactly
+$n+1$ different strings of length $n$.
+
 ## Exact scores become rare
 
 Let $E_M$ be the set of positive shifts below one where at least one
@@ -442,6 +718,15 @@ integer. Yet 389 targets strictly between the adjacent triangular numbers
 have an exact minimum. Several scores can share the same minimum sum,
 and the upper endpoint can also contribute. [Counting rule](forward/20-hits.md).
 
+Counting **four-score plateaus** instead gives a different scale.
+The number of possible first targets through $X$ is asymptotic to
+$0.02560552649\ldots\sqrt X$. Nevertheless [the intervals they cover](inverse/sharp/four-hits-overlap.md)
+have density $0.00938447017\ldots$. The [degree of the shift](inverse/sharp/four-hits-density.md)
+explains this difference. Typically the last score is a distance
+of order $\sqrt M$ away at a quadratic shift and $M^{1/4}$ away at
+a cubic shift. A shift producing two such intervals forces the
+[ratio of the two minima](inverse/sharp/four-hits-shifts.md) to be $6:5$.
+
 ## Open questions
 
 The following questions concern distributions or the fine structure of
@@ -449,8 +734,9 @@ ties. The exact formulas for individual sums and targets do not require
 answers to them.
 
 1. **How many targets have three separated intervals of exact attainment?**
-   For $N_3(X)$ the current [bounds](forward/24-count.md) are
-   $`X^{1/4}(\log X)^4\ll N_3(X)\ll_\epsilon X^{1/2-1/896+\epsilon}`$.
+   For $N_3(X)$ the [construction](forward/25-products.md) and
+   [upper bound](forward/25-grouped.md) give
+   $`X^{1/4}(\log X)^4\ll N_3(X)\ll_\epsilon X^{15/32+\epsilon}`$.
    The [first two positions in a row](forward/25-two.md) behave differently.
    $C(k)+1$ never gives three components. The count from $C(k)+2$ alone
    is asymptotic to $0.00000176246919966\ldots X^{1/4}\log X$.
@@ -468,5 +754,20 @@ answers to them.
    generic range. The [limit-point analysis](forward/27-cluster.md)
    and [sparsity bound](forward/27-determinant.md) leave open the
    exact upper limit and whether the extra ties occur infinitely often.
+5. **How close do the longest common plateaus come to their leading term?**
+   The [exceptional count](inverse/sharp/common-records.md) gives a
+   power law for every tolerance $X^\gamma$ with $0\lt\gamma\lt1/12$.
+   Is the difference bounded along an infinite subsequence?
+   Does it have a limiting distribution on the scale $X^{1/12}$?
+6. **Do the long runs at $1/8$ recur infinitely often?** For
+   $M\tau_1(M)\le h$ the [count through $X$](inverse/sharp/early-switches.md#3-exactly-at-the-first-critical-scale)
+   is $O_h(\log(2X))$ below $1/8$ and $\Theta_h(\sqrt X)$ above
+   $1/2$. At $1/8$ the question reduces to
+   [four explicit fractional-part inequalities](inverse/sharp/critical.md#4-one-recurrence-and-four-fractional-parts)
+   along a single recurrence. Infinitely many visits would give
+   runs of length $M^{1/2-o(1)}$. With only finitely many visits
+   the logarithmic upper bound persists. More generally the
+   [threshold for growth beyond this bound](inverse/sharp/critical-thresholds.md)
+   can only be $1/8$, $1/5$, $1/4$, $1/3$ or $1/2$. Which is it?
 
 [Proof guide and dependencies](proofs.md) · [Reproduction guide](reproduce.md) · [Home](README.md)
